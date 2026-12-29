@@ -86,6 +86,10 @@ Two things follow.
 - **Prefill passes the threshold easily.** A prompt of a few hundred tokens is enough.
 - **Decode rarely does.** It would need hundreds of sequences generating at once, each with its own cache. The cache both fills memory and adds to the bytes read per step.
 
+![Animation: decode step time as the batch grows past the crossover](../../animations/gifs/hardware-engineering/02-inference-optimisation/decode-crossover-batch.gif)
+
+Animation: one decode step of an 8-billion-parameter model at 16 bits on an H100, counting the weights alone as the formula above does. Reading the weights takes a fixed 4.8 ms, and the arithmetic takes 0.016 ms per sequence. Up to a batch of 295 the step time does not move, so the total tokens per second climb while each user still gets 209. Past it the arithmetic sets the step time: the total stays near 62,000 and each user slows down. Cache reads are left out here. The worked example further down adds them, and with them decode rarely reaches this point. Source: [inference_arithmetic.py](../../animations/src/hardware-engineering/02-inference-optimisation/inference_arithmetic.py).
+
 ## The metrics
 
 | Metric | Definition | Set by |
