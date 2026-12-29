@@ -28,6 +28,10 @@ Two facts about this loop are easy to miss.
 - **The model has no state between steps other than the text.** The only thing passed from one step to the next is the growing token sequence. (The KV cache, covered below, is a saved copy of work already done, not extra information.)
 - **Choosing is outside the model.** The network produces scores. A separate piece of code decides which token to take. That is why temperature can be changed per request without touching the model.
 
+![Animation: the generation loop adding one token per trip until the end token appears](../../animations/gifs/theory/04-generation/generation-loop-append.gif)
+
+Animation: the prompt "the dog" goes round the loop six times. Each trip the model gives a score for every token in a ten-token vocabulary, a separate step takes the top one, and that token joins the sequence that is fed back in. The sixth choice is `<eos>`, so the loop stops with the stop reason `end_turn`. The scores come from the toy model in [The loop in code](#the-loop-in-code). Two hardware animations start from this picture: [KV caching](../../hardware-engineering/02-inference-optimisation/kv-caching.md#how-it-works-step-by-step) shows what is saved between trips, and [speculative decoding](../../hardware-engineering/02-inference-optimisation/speculative-decoding.md#how-it-works-step-by-step) shows several tokens accepted in one trip. Source: [autoregressive_generation_loop.py](../../animations/src/theory/04-generation/autoregressive_generation_loop.py).
+
 ## Training and generation are different procedures
 
 The same network is used in two ways.
@@ -40,6 +44,8 @@ The same network is used in two ways.
 | Parallel across positions | Yes | No |
 
 Feeding in the true earlier tokens during training is called **teacher forcing**, covered in [language modelling objective](../01-foundations/language-modelling-objective.md).
+
+The training column is animated in that note, under [One sequence gives many training examples](../01-foundations/language-modelling-objective.md#one-sequence-gives-many-training-examples): one pass, with a prediction and a loss at every position.
 
 The gap between the two columns has a name, **exposure bias**. In training the model never sees its own mistakes. In generation it must continue from them. [Bengio et al. (2015)](https://arxiv.org/abs/1506.03099) described how this lets errors accumulate along a sequence.
 

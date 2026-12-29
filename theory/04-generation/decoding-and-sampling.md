@@ -19,6 +19,8 @@ The model outputs a probability for every possible next token, and the decoding 
 
 Everything in this file is about step 3.
 
+The loop itself is animated in [Autoregressive generation loop](autoregressive-generation-loop.md#the-loop).
+
 ## Strategy 1: greedy
 
 - Pick the single most likely token every time.
@@ -69,6 +71,10 @@ Worked example with logits $[4.0, 3.5, 1.0, 0.5, -2.0]$:
 
 Lowering $t$ would push more mass onto A. Raising it would spread mass towards C, D and E.
 
+![Animation: the five probabilities changing shape as the temperature slider moves](../../animations/gifs/theory/04-generation/temperature-reshapes-distribution.gif)
+
+Animation: the same five logits at four temperatures. At $t = 0.5$ token A rises from 0.592 to 0.729. Near $t = 0$ it takes everything, which is greedy decoding. At $t = 2$ the bars flatten to 0.449, 0.350, 0.100, 0.078 and 0.022, and one of eight samples lands on token C. The order of the bars never changes. Source: [decoding_and_sampling.py](../../animations/src/theory/04-generation/decoding_and_sampling.py).
+
 ## Top-k
 
 - Keep only the $k$ most likely tokens, set the rest to zero, renormalise, then sample.
@@ -89,6 +95,10 @@ With the example above and $p = 0.9$: A and B together hold 0.951, so only A and
 - [Nguyen et al. (2025)](https://arxiv.org/pdf/2407.01082) designed it for high temperatures, where top-p lets in too many weak tokens. They suggest $p_{\text{base}}$ of 0.05 to 0.1 as a starting point.
 
 With the example and $p_{\text{base}} = 0.1$: the threshold is $0.0592$, so again only A and B survive.
+
+![Animation: top-k, top-p and min-p each cutting the tail of five probability bars and rescaling what is left](../../animations/gifs/theory/04-generation/top-p-truncate-renormalise.gif)
+
+Animation: the five bars from the temperature animation above. Top-k 2, top-p 0.9 and min-p 0.1 all keep only A and B here, and the two survivors are rescaled to 0.622 and 0.378 so that they sum to 1. The distribution is then flattened (temperature 1.4, a setting the note does not print): top-p and min-p both widen to let C in, while top-k still keeps exactly two. The line beside each rule shows what it keeps. Source: [decoding_and_sampling.py](../../animations/src/theory/04-generation/decoding_and_sampling.py).
 
 ## Comparison
 

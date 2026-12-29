@@ -48,6 +48,10 @@ The allowed tokens keep their relative proportions. The forbidden ones vanish.
 
 The model itself is untouched. No weights change, and the model does not know the mask exists. All the work is in step 2.
 
+![Animation: a mask removing every token that would break the format, step by step](../../animations/gifs/theory/04-generation/constrained-decoding-mask.gif)
+
+Animation: the format `{"age": N}` drawn as a chain of states, and a vocabulary of 33 tokens with random scores. At each step the tokens that keep the output valid stay green, every other score is set to minus infinity, and one survivor is sampled. A token that covers several characters moves the marker several states. The output is `{"age": 938}`. This is the first run of the code in [Constrained decoding from scratch](#constrained-decoding-from-scratch), which also gives the tallies of 1,000 valid outputs out of 1,000 with the mask and none without. Source: [structured_output_and_constrained_decoding.py](../../animations/src/theory/04-generation/structured_output_and_constrained_decoding.py).
+
 ## Why step 2 is hard
 
 Deciding which characters may come next is a textbook parsing problem. Three things make the token version harder.
