@@ -158,6 +158,10 @@ In the backward pass, per unit:
 
 Finally, each rank's optimiser updates its shard of the weights using its shard of the gradients. The optimiser state is therefore sharded too, with no extra effort.
 
+![Animation: four GPUs gathering, using and freeing one layer at a time, with a memory bar under each](../../animations/gifs/hardware-engineering/04-training-systems/fsdp-gather-use-free.gif)
+
+Animation: the forward pass on four GPUs for a model of four layers. At rest each GPU stores one quarter of every layer. For each layer in turn, every GPU collects the other shards into a working copy, computes the layer, and frees the copy. The memory bar shows a quarter of the model at rest and a peak of the shards plus one full layer. With only four layers that peak is 50%; with many layers, one layer is a far smaller addition. Source: [data_parallelism_and_fsdp.py](../../animations/src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp.py).
+
 ### What sets the peak memory
 
 The paper states it directly: memory is proportional to the size of the sharded model plus the size of the largest fully gathered unit.
