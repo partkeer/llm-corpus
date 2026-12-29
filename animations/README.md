@@ -17,12 +17,16 @@ animations/
   common/
     style.py       Shared colours, font, helpers and the LoopScene base class
   src/             Manim source, mirroring the corpus folders
+    hardware-engineering/01-compute-fundamentals/interconnects.py
     hardware-engineering/01-compute-fundamentals/number_formats.py
     hardware-engineering/02-inference-optimisation/kv_caching.py
     hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py
     hardware-engineering/03-gpu-kernels/swizzling.py
     hardware-engineering/04-training-systems/collective_communication.py
     hardware-engineering/04-training-systems/data_parallelism_and_fsdp.py
+    hardware-engineering/05-serving-systems/multi_tenant_serving.py
+    hardware-engineering/05-serving-systems/scheduling_and_service_levels.py
+    hardware-engineering/06-hardware-landscape/cluster_networking.py
     ...
   gifs/            Rendered GIFs, mirroring the corpus folders
     hardware-engineering/02-inference-optimisation/kv-caching-with-vs-without.gif
@@ -132,4 +136,8 @@ Lessons from the scenes built so far:
 - **Numbers that change width should be re-anchored every frame.** Pair `ChangeDecimalToValue` with an `UpdateFromFunc` that keeps the left edge fixed, as the counters do.
 - **Freeze redrawn objects before `loop_back()`.** Text and bars that are rebuilt every frame should have their updaters cleared once the motion ends, so the closing fade sees ordinary objects. See the percentage and the bar in `gpu_architecture_and_roofline.py`.
 - **Keep a number that changes out of the opening picture's moving parts.** Restoring a counter after `set_value` can leave it a pixel away from where it started. Hide the opening number and show a fresh one for each new value, as `graph_compilation_and_operator_fusion.py` does, or create the counter after `mark_loop_start()`.
+- **Rebuild changing text with `become`, anchored on one edge.** For a readout driven by a tracker, give the text an updater that builds a fresh one at the same right or left edge each frame. See the four readouts in `inference_arithmetic.py`.
+- **Do not nest `Succession` inside `LaggedStart` for objects that enter and then move.** The later steps can start from the wrong place. Use two flat phases, fade in and then move, as `cluster_networking.py` does.
+- **A group rebuilt from a tracker needs a member that is always there.** When bars grow from nothing, the group is empty on the first frame, so keep one invisible shape in it. Clear the updater once the motion ends. See the three timelines in `checkpointing_and_fault_tolerance.py`.
+- **Keep a label out of the way of anything drawn later.** A cut line or a route drawn through the middle of a box will strike through a label centred there. Put the label above the box or to one side, as `interconnects.py` and the second scene of `tensor_pipeline_and_expert_parallelism.py` do.
 - **Draw ticks and crosses as shapes, not as text.** Symbols such as a tick mark are missing from some monospace fonts, so they would differ between machines.
