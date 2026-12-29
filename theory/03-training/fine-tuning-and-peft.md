@@ -82,6 +82,10 @@ $$W = W_0 + \frac{\alpha}{r} B A$$
 3. **Which matrices.** The original paper adapts only the attention query and value projections. Later practice often adapts every linear layer.
 4. **Merging.** After training, compute $W_0 + \frac{\alpha}{r}BA$ once and store it as an ordinary weight. The deployed model has the same shape and speed as the original.
 
+![Animation: a frozen square weight with two thin matrices on a side path, later folded into it](../../animations/gifs/theory/03-training/lora-low-rank-update.gif)
+
+Animation: the layer from the code below. $W_0$ is 512 × 512 and frozen. $A$ (8 × 512) and $B$ (512 × 8) sit on a side path and together hold 8,192 numbers, 3.1% of the 262,144 in $W_0$. $B$ starts at zero, so at first the side path adds nothing and the output is unchanged. Training changes only $A$ and $B$. Afterwards $BA$ is a full-size square that is added into $W_0$, leaving one matrix of the original size. The drawing leaves out the constant $\alpha / r$, and the strips are drawn thicker than true scale. For many adapters kept separate and served on one base model, see the animation in [Multi-tenant serving](../../hardware-engineering/05-serving-systems/multi-tenant-serving.md#the-fix-keep-the-adapter-separate). Source: [fine_tuning_and_peft.py](../../animations/src/theory/03-training/fine_tuning_and_peft.py).
+
 ### In code
 
 ```python

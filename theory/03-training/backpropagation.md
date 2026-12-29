@@ -37,6 +37,10 @@ Take $f = (x + y) \cdot z$, with $x = -2$, $y = 5$, $z = -4$.
 
 Each operation only needs to know its own **local** rule. It multiplies the signal arriving from above by its local gradient and passes the result down.
 
+![Animation: values flow forwards through an add gate and a multiply gate, then gradients flow backwards along the same wires](../../animations/gifs/theory/03-training/backprop-chain-rule-graph.gif)
+
+Animation: the example above. Values move forwards along the wires in blue: $-2$ and $5$ give $q = 3$, then $3$ and $-4$ give $f = -12$. Gradients move backwards in yellow, starting from 1 at the output. The multiply gate sends each input the signal times the other input's value: $-4$ to $q$ and $3$ to $z$. The add gate copies $-4$ unchanged to $x$ and $y$. Source: [backpropagation.py](../../animations/src/theory/03-training/backpropagation.py).
+
 ### Local rules worth remembering
 
 These come from [CS231n](https://cs231n.github.io/optimization-2/):
@@ -169,6 +173,8 @@ The backward signal is multiplied by a local factor at every layer. Over many la
 - Factors mostly above 1: the signal blows up and training diverges (exploding).
 
 Transformers manage this with residual connections, normalisation, [careful initialisation](initialisation-and-stability.md) and [gradient clipping](optimisers-and-schedules.md).
+
+An animation of a signal fading, exploding or holding steady across 50 layers is under [Seeing it happen](initialisation-and-stability.md#seeing-it-happen). It shows the forward signal; the gradient going backwards behaves the same way.
 
 ## Common confusions
 

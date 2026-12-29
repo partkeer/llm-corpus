@@ -70,6 +70,10 @@ Walking through it:
 
 The point of the example: forgetting is not caused by lack of capacity. It is caused by the training signal containing no information about the old task.
 
+![Animation: loss curves for two tasks: task A is learnt, training on B alone lifts A's loss to 0.214, and training on B mixed with A leaves both at zero](../../animations/gifs/theory/03-training/forgetting-and-replay.gif)
+
+Animation: the demonstration above as loss curves, recorded at every step of the same code. Task A is learnt first. Training on B alone then drives B's loss to zero while A's rises to 0.214. The second phase is rewound and run again with A's examples mixed in, and both losses end at zero. Only the first 500 of each phase's 2,000 steps are drawn, on a stretched time axis, because everything happens in the first 50 or so. B's loss during the first phase is left out. Source: [catastrophic_forgetting.py](../../animations/src/theory/03-training/catastrophic_forgetting.py).
+
 ## Where it shows up with LLMs
 
 The [survey by Shi et al. (2024)](https://arxiv.org/pdf/2404.16789) separates two directions:

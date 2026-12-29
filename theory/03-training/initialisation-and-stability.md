@@ -78,6 +78,10 @@ Walking through it:
 
 A factor of $\sqrt{2}$ in the starting scale is the difference between a working network and a dead one.
 
+![Animation: the size of a signal after each of 50 layers for three weight scales, on a logarithmic chart](../../animations/gifs/theory/03-training/signal-through-50-layers.gif)
+
+Animation: the code above, recording the signal's size after every layer rather than only at the end. With a multiplier of 1.0 it fades to 2.72e-08, with 2.0 it grows to 3.07e+07, and with $\sqrt{2}$ (He) it stays near 1 and ends at 0.913. Source: [initialisation_and_stability.py](../../animations/src/theory/03-training/initialisation_and_stability.py).
+
 ## What transformers do in practice
 
 Transformers lean less on exact initialisation, because normalisation layers rescale the signal at every block.

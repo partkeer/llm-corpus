@@ -141,6 +141,10 @@ Two things to notice:
 - At 20 tokens per parameter, the two terms are almost equal. That is what "balanced" means.
 - Gopher's data term is more than twice its model-size term. It was starved of data, not parameters.
 
+![Animation: a slider moving from Gopher to Chinchilla while two bars, the model-size term and the data term, become nearly equal and the predicted loss falls](../../animations/gifs/theory/03-training/chinchilla-budget-split.gif)
+
+Animation: the last two rows of the table as a slider. At Gopher's setting the terms are 0.050 and 0.132 and the predicted loss is 2.00. Trading parameters for tokens shrinks the data term faster than the model-size term grows, until at Chinchilla's setting they are 0.081 and 0.075, the loss is 1.97, and there are 20 tokens per parameter. The points in between are computed from the same formula and are not in the table. Compute is only roughly constant along the way: $6ND$ is $5.0 \times 10^{23}$ for Gopher and $5.9 \times 10^{23}$ for Chinchilla. Source: [scaling_laws.py](../../animations/src/theory/03-training/scaling_laws.py).
+
 ## How solid are these numbers?
 
 The replication by [Besiroglu et al. (2024)](https://arxiv.org/pdf/2404.10102) found problems with the published fit:

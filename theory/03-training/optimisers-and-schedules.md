@@ -46,6 +46,10 @@ What this buys:
 
 The paper's suggested defaults are $\eta = 0.001$, $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\epsilon = 10^{-8}$. LLM recipes usually lower $\beta_2$ (see the table further down).
 
+![Animation: two weights with gradients of 100 and 0.001 stepping under plain gradient descent and under Adam](../../animations/gifs/theory/03-training/adam-per-weight-steps.gif)
+
+Animation: the two-weight example from the code further down, with a learning rate of 0.01. Plain descent moves the first weight by 1.0, far off the chart, and the second by 0.00001. Adam divides each gradient by that weight's own typical gradient size, so both step by exactly 0.01. Source: [optimisers_and_schedules.py](../../animations/src/theory/03-training/optimisers_and_schedules.py).
+
 ## From Adam to AdamW
 
 **Weight decay** shrinks every weight slightly towards zero at each step. It discourages the model from relying on a few very large weights.

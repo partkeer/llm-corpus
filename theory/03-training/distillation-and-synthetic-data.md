@@ -45,7 +45,7 @@ Reading it:
 - At $T = 1$, "cat" takes 97.6% and the rest are close to zero.
 - At $T = 4$, the ranking is unchanged but the structure shows: dog and fox are plausible alternatives, car is not.
 
-This is the same temperature used in [sampling](../04-generation/decoding-and-sampling.md), applied for a different purpose.
+This is the same temperature used in [sampling](../04-generation/decoding-and-sampling.md), applied for a different purpose. That note has an animation of a distribution sharpening and flattening as the temperature changes, under [Temperature](../04-generation/decoding-and-sampling.md#temperature).
 
 ### The training recipe
 
