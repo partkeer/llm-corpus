@@ -40,6 +40,11 @@ hardware-engineering/
   04-training-systems/            Parallelism and memory at training time
   05-serving-systems/             Engines, scheduling, deployment
   06-hardware-landscape/          Chips, memory and networking generations
+animations/
+  PLAN.md                         Which animations are planned, and for which notes
+  common/                         Shared style for every animation
+  src/                            Manim source, mirroring the folders above
+  gifs/                           Rendered looping GIFs, mirroring the folders above
 ```
 
 Folders are created when their first file is written.
@@ -402,6 +407,15 @@ Safety and misuse:
 | 13 | GPU kernels (done) | Shared memory, bank conflicts and coalescing; attention kernels in practice; profiling and utilisation |
 | 14 | Serving systems (done) | Model file formats and loading, scheduling and service levels, multi-GPU inference, multi-tenant serving, inference economics, on-device inference |
 | 15 | Hardware landscape (done) | NVIDIA GPU generations, memory roadmap, inference-specialised chips |
+
+## Animations
+
+Selected notes carry a short looping animation made with Manim. The list of planned animations, their target notes and their status is kept in [animations/PLAN.md](animations/PLAN.md), and the build instructions are in [animations/README.md](animations/README.md).
+
+| Track | Planned | Done |
+|---|---|---|
+| Hardware engineering | 34 animations across 30 notes, in three tiers | 18: all of tier 1 and half of tier 2. Tier 1 has seven in six inference-optimisation notes: [KV caching](hardware-engineering/02-inference-optimisation/kv-caching.md), [batching and PagedAttention](hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md) (two), [FlashAttention](hardware-engineering/02-inference-optimisation/flash-attention.md), [quantisation](hardware-engineering/02-inference-optimisation/quantisation.md), [speculative decoding](hardware-engineering/02-inference-optimisation/speculative-decoding.md), [prompt and prefix caching](hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md). Three in three GPU-kernel notes: [bank conflicts](hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md), [swizzling](hardware-engineering/03-gpu-kernels/swizzling.md), [tiling for matrix multiplication](hardware-engineering/03-gpu-kernels/tiling-for-matrix-multiplication.md). One in a compute-fundamentals note: [the roofline](hardware-engineering/01-compute-fundamentals/gpu-architecture-and-roofline.md). One in a training-systems note: [ring all-reduce](hardware-engineering/04-training-systems/collective-communication.md). Tier 2 so far has six: [asynchronous data movement](hardware-engineering/03-gpu-kernels/asynchronous-data-movement.md), [number formats](hardware-engineering/01-compute-fundamentals/number-formats.md), [operator fusion](hardware-engineering/02-inference-optimisation/graph-compilation-and-operator-fusion.md), [the CUDA execution model](hardware-engineering/03-gpu-kernels/cuda-execution-model.md), [coalescing](hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md) (a second animation in that note), [FSDP](hardware-engineering/04-training-systems/data-parallelism-and-fsdp.md) |
+| Theory | To be planned after the hardware track | 0 |
 
 ## Core references
 
