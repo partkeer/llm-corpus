@@ -52,6 +52,10 @@ Modern RAG is simpler than that paper's version. Lewis et al. fine-tuned the ret
 
 The sections below follow that order.
 
+![Animation: a document chunked and stored in a vector index, then a question retrieving, reranking and assembling chunks into a prompt](../../animations/gifs/theory/05-capabilities/rag-pipeline-flow.gif)
+
+Animation: the two lists above as two lanes. On top, a document is split into chunks and each chunk is embedded and stored as a point in the index. Below, the question is embedded into the same space, its nearest chunks are retrieved, a reranker reorders them and keeps the best two, and the prompt is built from instructions, chunks and question. The chunks, the points and the reranker's order are illustrative, and a real system retrieves a few dozen candidates, not four. Source: [retrieval_augmented_generation.py](../../animations/src/theory/05-capabilities/retrieval_augmented_generation.py).
+
 ## Chunking
 
 Documents are split because an embedding squeezes a whole text into one vector. The longer the text, the more detail is averaged away.

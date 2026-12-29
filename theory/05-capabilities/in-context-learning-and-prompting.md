@@ -80,6 +80,8 @@ It takes two attention heads working together, in different layers:
 1. An earlier "previous token head" writes, into each position, a note of which token came just before it.
 2. The induction head, sitting at the current `A`, searches for positions whose "previous token" note says `A`. That lands on `B`. It then copies `B` to the output.
 
+Both steps are animated on a six-token prompt in [Residual stream and circuits](../06-interpretability/residual-stream-and-circuits.md#worked-example-an-induction-circuit-built-by-hand).
+
 Key findings from the paper:
 
 - Induction heads cannot form in a one-layer model, because they need this composition across layers.

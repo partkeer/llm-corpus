@@ -54,7 +54,7 @@ Every coding agent runs the same cycle:
 3. The harness executes the call and appends the result to the conversation.
 4. Repeat until the model says it is finished or a limit is reached.
 
-See [tool use and function calling](tool-use-and-function-calling.md) for how a tool call is represented.
+See [tool use and function calling](tool-use-and-function-calling.md) for how a tool call is represented. Two trips round this loop are animated there, under [The round trip, step by step](tool-use-and-function-calling.md#the-round-trip-step-by-step).
 
 ### Tools
 
