@@ -58,6 +58,10 @@ Two lessons come out of it, both shown numerically in the worked example below:
 
 This is why a serving fleet cannot be planned to run at 100% utilisation and still be responsive. The gap is the price of low latency, and it is a main term in [Inference economics](inference-economics.md).
 
+![Animation: waiting time against load for a single server](../../animations/gifs/hardware-engineering/05-serving-systems/queueing-knee.gif)
+
+Animation: one server with requests arriving at random. The load steps through 50%, 80%, 90% and 95%, and the work waiting ahead of a new request grows from 1 service time to 4, 9 and 19. The dot traces the curve load / (1 - load), which turns sharply upwards near full load. Source: [scheduling_and_service_levels.py](../../animations/src/hardware-engineering/05-serving-systems/scheduling_and_service_levels.py).
+
 ### What makes LLM queues different
 
 **A slot is not a fixed thing.** With [continuous batching](../02-inference-optimisation/batching-and-paged-attention.md), a GPU serves many requests at once, and the limit is memory for the [KV cache](../02-inference-optimisation/kv-caching.md), not a count. A long conversation takes more room than a short one.

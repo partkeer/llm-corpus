@@ -49,6 +49,10 @@ Measurements from [TetriInfer](https://arxiv.org/pdf/2401.11181):
 
 DistServe adds that the two phases also want different parallelism, and that the best layout for each depends on its own latency target. A shared deployment has to pick one layout for both.
 
+![Animation: a long prompt freezing other users on one GPU, and not on two](../../animations/gifs/hardware-engineering/05-serving-systems/prefill-decode-interference.gif)
+
+Animation: the example above on a 600 ms timeline, with three of the users shown. On one GPU the 4,000-token prompt joins a step, that step takes 200 ms, and every stream freezes until it ends. With prefill on a second GPU the streams keep their 25 ms beat. The new request's KV cache is sent across, and its tokens start once it lands. Source: [disaggregated_prefill_and_decode.py](../../animations/src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode.py).
+
 ## The idea, step by step
 
 Give each phase its own GPUs. A request then flows as follows, in the three steps [NVIDIA Dynamo's documentation](https://docs.nvidia.com/dynamo/knowledge-base/concepts/system-architecture/disaggregated-serving) lists:

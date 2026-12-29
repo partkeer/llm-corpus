@@ -27,7 +27,7 @@ The [vLLM documentation](https://docs.vllm.ai/en/latest/serving/parallelism_scal
 
 The first rung matters most. If a model fits on one GPU with enough room for the cache, more GPUs should be used as replicas behind a router (see [Scheduling and service levels](scheduling-and-service-levels.md)). Replicas scale throughput linearly and have no communication cost.
 
-The mechanics of tensor and pipeline parallelism are explained step by step, from the training side, in [Tensor, pipeline and expert parallelism](../04-training-systems/tensor-pipeline-and-expert-parallelism.md). This note covers what changes for serving.
+The mechanics of tensor and pipeline parallelism are explained step by step, from the training side, in [Tensor, pipeline and expert parallelism](../04-training-systems/tensor-pipeline-and-expert-parallelism.md). This note covers what changes for serving. That note also has an animation of a [feed-forward block cut between two GPUs](../../animations/gifs/hardware-engineering/04-training-systems/tensor-parallel-split.gif).
 
 ## Tensor parallelism for serving
 
