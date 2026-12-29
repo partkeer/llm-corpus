@@ -138,6 +138,10 @@ For images, diffusion adds and removes continuous noise. Text is discrete, so th
 
 If this looks like BERT's masked language modelling, it is. The difference is that the masking rate varies from 0 to 100% during training, which is what turns a fill-in-the-blank model into a generator.
 
+![Animation: one sentence written twice: one token per pass from left to right, then from all masks in four passes that each keep several tokens](../../animations/gifs/theory/02-architecture/masked-diffusion-unmasking.gif)
+
+Animation: the generation step above beside the autoregressive loop. The top row writes a twelve-word sentence one token per pass, as in the [generation loop animation](../04-generation/autoregressive-generation-loop.md#the-loop). The bottom row starts as all masks, predicts every position, keeps the confident ones and masks the others again, finishing in four passes. One early guess, "dog", is replaced once more of the sentence is fixed. The sentence, the kept positions and the wrong guesses are illustrative. The closing line is Part 4 of [Seeing it in numbers](#seeing-it-in-numbers): 256 passes against 12 for a 256-token block. A diffusion pass costs more than an autoregressive step, so the animation compares passes, not seconds. Source: [alternative_sequence_models.py](../../animations/src/theory/02-architecture/alternative_sequence_models.py).
+
 ### How the field got here
 
 - **D3PM** ([Austin et al., 2021](https://arxiv.org/abs/2107.03006)) set out diffusion for discrete data and showed that the "absorbing state" (mask) version links diffusion to both masked and autoregressive models.

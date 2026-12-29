@@ -178,9 +178,13 @@ Walking through it:
 1. `weight_on_needle` models one attention head. The needle has a fixed score. Filler tokens get random scores centred on zero. The softmax turns scores into weights.
 2. With the needle at score 10, it holds 93% of the attention among 1,000 filler tokens. Among a million, it holds about 1%. Nothing about the needle changed. It was outvoted.
 3. The second block gives the score needed to keep half the attention. Going from 1,000 to a million tokens raises it from 7.4 to 14.3. A thousand times more text needs only about 7 more units of score.
-4. The third block adds rivals scoring 9, just below the needle's 10. Sixteen rivals among 10,000 filler tokens do more damage than raising the filler from 10,000 to 100,000.
+4. The third block adds rivals scoring 9, just below the needle's 10. Sixteen rivals among 10,000 filler tokens leave the needle with 0.131. That is almost as low as the 0.118 left by raising the filler from 10,000 to 100,000: sixteen near-matches cost about as much as 90,000 extra tokens of filler.
 
 This is a model of one head with made-up scores, not a measurement of a real LLM. Real models have many heads and layers and can sharpen their scores. It illustrates why length alone costs little and competition costs a lot.
+
+![Animation: a bar of total attention 1 in which the needle's share shrinks as filler grows and as rivals are added](../../animations/gifs/theory/02-architecture/softmax-budget-dilution.gif)
+
+Animation: the simulation above as one bar of length 1. Growing the filler from 1,000 to 1,000,000 tokens squeezes the needle's share from 0.931 to 0.013. Back at 10,000 filler tokens, sixteen rivals scoring 9 leave it with 0.131, close to what 100,000 filler tokens left (0.118). The red slice is the rivals' share, which the code does not print: the number of rivals times $e^{-1}$ times the needle's share. Source: [context_window_behaviour.py](../../animations/src/theory/02-architecture/context_window_behaviour.py).
 
 ### Training exposure
 

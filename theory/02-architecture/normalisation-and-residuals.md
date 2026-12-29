@@ -28,6 +28,8 @@ $$y = x + F(x)$$
 
 The shortcut adds no parameters and almost no compute.
 
+The shortcut also helps training. In the backward pass an add copies the gradient unchanged to both of its inputs, so the gradient reaches $x$ directly, however deep the stack. The animation in [Backpropagation](../03-training/backpropagation.md#the-chain-rule-on-a-graph) shows that rule on a small graph.
+
 ### The residual stream view
 
 In a transformer, every attention block and every feed-forward block is wrapped this way. This suggests a useful picture:
@@ -37,6 +39,10 @@ In a transformer, every attention block and every feed-forward block is wrapped 
 3. No block overwrites the stream. Later blocks see the sum of everything written so far.
 
 This is why the tensor shape never changes between layers (see [Transformer overview](transformer-overview.md)).
+
+![Animation: attention and feed-forward blocks reading from one token's residual stream and adding their outputs back](../../animations/gifs/theory/02-architecture/residual-stream-read-write.gif)
+
+Animation: one token's stream as a track running up from the embedding. Each block reads the track and adds its output back at a plus sign, so the track gains a stripe and nothing is overwritten. On the way back, the gradient runs straight down the track, with a copy turning off into each block. Source: [normalisation_and_residuals.py](../../animations/src/theory/02-architecture/normalisation_and_residuals.py).
 
 ## Normalisation
 

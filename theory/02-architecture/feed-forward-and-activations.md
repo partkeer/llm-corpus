@@ -28,6 +28,10 @@ The same weights are applied to every token position independently. No informati
 
 Two matrix multiplications in a row collapse into one matrix. Without step 2, the whole block would be a single linear map, and stacking layers would add no expressive power.
 
+![Animation: a vector of 4 cells widened to 16, part of it switched off by ReLU and narrowed back to 4; then, with ReLU removed, the two matrices merge into one](../../animations/gifs/theory/02-architecture/feed-forward-expand-contract.gif)
+
+Animation: the three steps above, then the reason for step 2. $W_1$ widens the vector to four times its width, ReLU sets the negative entries to zero, and $W_2$ narrows it again. With ReLU taken away the output changes, and the two matrices fold into the single matrix $W_2 W_1$, which gives exactly that output. The drawing uses $D = 4$ and a hidden width of 16 where the 2017 transformer used 512 and 2,048. The numbers in $x$, $W_1$ and $W_2$ are illustrative. Source: [feed_forward_and_activations.py](../../animations/src/theory/02-architecture/feed_forward_and_activations.py).
+
 ## Parameter share
 
 With the classic design and $D$ equal to heads × head size:

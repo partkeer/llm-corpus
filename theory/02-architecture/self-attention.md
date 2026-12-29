@@ -85,6 +85,10 @@ Reading the output:
 - The upper-right triangle is all zeros. That is the causal mask at work.
 - The first token can only attend to itself.
 
+![Animation: a four-by-four table of attention scores is masked, turned into weights, and used to blend four value vectors](../../animations/gifs/theory/02-architecture/self-attention-score-mask-blend.gif)
+
+Animation: the example above, one step at a time. Every query is scored against every key, the scores for later tokens are replaced by minus infinity, and softmax turns each row into weights that sum to 1. The last row's weights (0.08, 0.40, 0.29, 0.22) then squash the four value vectors into slices that stack into one output vector. The token names are labels for the four rows of random input, so the pattern itself means nothing. Source: [self_attention.py](../../animations/src/theory/02-architecture/self_attention.py).
+
 ## Multi-head attention
 
 One set of weights can only express one kind of relationship at a time. So the model runs several attention operations in parallel, called **heads**.
