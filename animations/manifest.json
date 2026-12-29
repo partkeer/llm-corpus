@@ -1,0 +1,148 @@
+{
+  "animations": [
+    {
+      "id": "kv-caching-with-vs-without",
+      "source": "src/hardware-engineering/02-inference-optimisation/kv_caching.py",
+      "scene": "KVCachingWithVsWithout",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/kv-caching-with-vs-without.gif",
+      "note": "hardware-engineering/02-inference-optimisation/kv-caching.md",
+      "status": "done"
+    },
+    {
+      "id": "batching-static-vs-continuous",
+      "source": "src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py",
+      "scene": "BatchingStaticVsContinuous",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/batching-static-vs-continuous.gif",
+      "note": "hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md",
+      "status": "done"
+    },
+    {
+      "id": "paged-attention-block-table",
+      "source": "src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py",
+      "scene": "PagedAttentionBlockTable",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/paged-attention-block-table.gif",
+      "note": "hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md",
+      "status": "done"
+    },
+    {
+      "id": "flash-attention-tiles",
+      "source": "src/hardware-engineering/02-inference-optimisation/flash_attention.py",
+      "scene": "FlashAttentionTiles",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/flash-attention-tiles.gif",
+      "note": "hardware-engineering/02-inference-optimisation/flash-attention.md",
+      "status": "done"
+    },
+    {
+      "id": "quantisation-grid-and-outlier",
+      "source": "src/hardware-engineering/02-inference-optimisation/quantisation.py",
+      "scene": "QuantisationGridAndOutlier",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/quantisation-grid-and-outlier.gif",
+      "note": "hardware-engineering/02-inference-optimisation/quantisation.md",
+      "status": "done"
+    },
+    {
+      "id": "speculative-decoding-draft-verify",
+      "source": "src/hardware-engineering/02-inference-optimisation/speculative_decoding.py",
+      "scene": "SpeculativeDecodingDraftVerify",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/speculative-decoding-draft-verify.gif",
+      "note": "hardware-engineering/02-inference-optimisation/speculative-decoding.md",
+      "status": "done"
+    },
+    {
+      "id": "prefix-caching-hash-chain",
+      "source": "src/hardware-engineering/02-inference-optimisation/prefix_caching.py",
+      "scene": "PrefixCachingHashChain",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/prefix-caching-hash-chain.gif",
+      "note": "hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md",
+      "status": "done"
+    },
+    {
+      "id": "bank-conflicts-stride",
+      "source": "src/hardware-engineering/03-gpu-kernels/bank_conflicts_and_coalescing.py",
+      "scene": "BankConflictsStride",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/bank-conflicts-stride.gif",
+      "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
+      "status": "done"
+    },
+    {
+      "id": "swizzle-xor-rows",
+      "source": "src/hardware-engineering/03-gpu-kernels/swizzling.py",
+      "scene": "SwizzleXorRows",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif",
+      "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
+      "status": "done"
+    },
+    {
+      "id": "matmul-tiling-levels",
+      "source": "src/hardware-engineering/03-gpu-kernels/tiling.py",
+      "scene": "MatmulTilingLevels",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/matmul-tiling-levels.gif",
+      "note": "hardware-engineering/03-gpu-kernels/tiling-for-matrix-multiplication.md",
+      "status": "done"
+    },
+    {
+      "id": "roofline-sliding-dot",
+      "source": "src/hardware-engineering/01-compute-fundamentals/gpu_architecture_and_roofline.py",
+      "scene": "RooflineSlidingDot",
+      "gif": "gifs/hardware-engineering/01-compute-fundamentals/roofline-sliding-dot.gif",
+      "note": "hardware-engineering/01-compute-fundamentals/gpu-architecture-and-roofline.md",
+      "status": "done"
+    },
+    {
+      "id": "ring-all-reduce",
+      "source": "src/hardware-engineering/04-training-systems/collective_communication.py",
+      "scene": "RingAllReduce",
+      "gif": "gifs/hardware-engineering/04-training-systems/ring-all-reduce.gif",
+      "note": "hardware-engineering/04-training-systems/collective-communication.md",
+      "status": "done"
+    },
+    {
+      "id": "async-load-pipeline",
+      "source": "src/hardware-engineering/03-gpu-kernels/asynchronous_data_movement.py",
+      "scene": "AsyncLoadPipeline",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/async-load-pipeline.gif",
+      "note": "hardware-engineering/03-gpu-kernels/asynchronous-data-movement.md",
+      "status": "done"
+    },
+    {
+      "id": "float-spacing",
+      "source": "src/hardware-engineering/01-compute-fundamentals/number_formats.py",
+      "scene": "FloatSpacing",
+      "gif": "gifs/hardware-engineering/01-compute-fundamentals/float-spacing.gif",
+      "note": "hardware-engineering/01-compute-fundamentals/number-formats.md",
+      "status": "done"
+    },
+    {
+      "id": "operator-fusion-trips",
+      "source": "src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion.py",
+      "scene": "OperatorFusionTrips",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/operator-fusion-trips.gif",
+      "note": "hardware-engineering/02-inference-optimisation/graph-compilation-and-operator-fusion.md",
+      "status": "done"
+    },
+    {
+      "id": "cuda-hierarchy-zoom",
+      "source": "src/hardware-engineering/03-gpu-kernels/cuda_execution_model.py",
+      "scene": "CudaHierarchyZoom",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/cuda-hierarchy-zoom.gif",
+      "note": "hardware-engineering/03-gpu-kernels/cuda-execution-model.md",
+      "status": "done"
+    },
+    {
+      "id": "coalescing-transactions",
+      "source": "src/hardware-engineering/03-gpu-kernels/bank_conflicts_and_coalescing.py",
+      "scene": "CoalescingTransactions",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/coalescing-transactions.gif",
+      "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
+      "status": "done"
+    },
+    {
+      "id": "fsdp-gather-use-free",
+      "source": "src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp.py",
+      "scene": "FsdpGatherUseFree",
+      "gif": "gifs/hardware-engineering/04-training-systems/fsdp-gather-use-free.gif",
+      "note": "hardware-engineering/04-training-systems/data-parallelism-and-fsdp.md",
+      "status": "done"
+    }
+  ]
+}
