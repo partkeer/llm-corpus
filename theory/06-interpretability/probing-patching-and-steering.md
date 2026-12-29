@@ -96,6 +96,10 @@ Patching differs from ablation (zeroing a component out). An ablation can push t
 
 The idea comes from causal mediation analysis. [Vig et al. (2020)](https://arxiv.org/abs/2004.12265) applied it to gender bias in transformers, treating neurons and attention heads as mediators between input and output, and found the effect concentrated in a small part of the network.
 
+![Animation: one activation at a time copied from a clean run into a corrupted run, with the cells that flip the answer staying lit](../../animations/gifs/theory/06-interpretability/activation-patching-clean-to-corrupted.gif)
+
+Animation: the five steps above on a toy model, not a real network. In the toy, layer 2 copies the country from its own token to the last position. Patching the country token at layer 3 comes too late, and the answer stays "Rome". Patching it at layer 1 flips the answer to "Paris". Sweeping every cell leaves four lit: the country token before the copy, and the last position after it. The size of the grid and the lit cells are illustrative; maps from real models are measured, and their cells are graded, not simply on or off. Source: [probing_patching_and_steering.py](../../animations/src/theory/06-interpretability/probing_patching_and_steering.py).
+
 ### An influential use: locating facts
 
 [Meng et al. (2022)](https://arxiv.org/abs/2202.05262) used causal tracing to ask where a model stores facts. They found that middle-layer feed-forward modules, acting at the subject's tokens, were decisive for factual predictions. They then built ROME, a method that edits a single fact by modifying those feed-forward weights.

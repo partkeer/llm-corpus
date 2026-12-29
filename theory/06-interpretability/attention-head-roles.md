@@ -111,7 +111,7 @@ More recent work defines roles by what the head contributes to a task, with less
 
 ## Worked example: scoring six heads
 
-The script below builds a two-layer, attention-only model by hand, in the same style as the induction circuit in [Residual stream and circuits](residual-stream-and-circuits.md). This time there are three heads per layer:
+The script below builds a two-layer, attention-only model by hand, in the same style as the induction circuit in [Residual stream and circuits](residual-stream-and-circuits.md#worked-example-an-induction-circuit-built-by-hand), which has an animation of the two heads at work. This time there are three heads per layer:
 
 - two that form a working induction circuit (1.0 and 2.0);
 - one that works against it (2.1);

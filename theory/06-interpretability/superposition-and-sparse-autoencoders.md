@@ -55,6 +55,12 @@ The experiments train tiny networks to squeeze synthetic features through a narr
 | ReLU output, dense features | The same: top features only |
 | ReLU output, sparse features | More features than dimensions, on non-perpendicular directions |
 
+The paper opens with the smallest version of this: five features and a layer with two dimensions. With dense features the model keeps the two most important ones, one per axis, and the other three are not represented. As the features become sparser it fits in more: first four, as two pairs pointing in opposite directions, and then all five, as five directions 72° apart (a pentagon).
+
+![Animation: five feature directions in a plane, two on the axes when dense and all five in a pentagon when sparse](../../animations/gifs/theory/06-interpretability/superposition-five-features-two-dims.gif)
+
+Animation: the five-features-in-two-dimensions case. Dense features: two get an axis each and three are dropped. Sparse features: all five fit, as a pentagon (the step with two opposite pairs is skipped). Switching one feature on leaves a shadow on each neighbour, because their directions are not perpendicular to it; the shadow is the active arrow projected onto the neighbour, about 0.31 of its length. When two neighbours are on together, each one reads too high (the red extensions). That collision is rare when features are sparse. The two far features would get a negative reading, which the ReLU removes, so it is not drawn. Source: [superposition_and_sparse_autoencoders.py](../../animations/src/theory/06-interpretability/superposition_and_sparse_autoencoders.py).
+
 Further findings:
 
 - The switch between "not represented", "in superposition" and "given its own dimension" is abrupt. The paper describes it as a phase change.

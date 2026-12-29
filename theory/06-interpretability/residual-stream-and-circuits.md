@@ -45,6 +45,8 @@ The authors were candid about the third claim. They called their evidence for it
 
 > "The residual stream is simply the sum of the output of all the previous layers and the original embedding."
 
+The architecture note has an animation of blocks reading from the stream and adding back to it, under [The residual stream view](../02-architecture/normalisation-and-residuals.md#the-residual-stream-view).
+
 In symbols, for a model with components $c_1, \dots, c_n$ (heads and MLP blocks), the vector at one position after the last layer is:
 
 $$x_{\text{final}} = x_{\text{embed}} + \sum_{i=1}^{n} \text{out}_i$$
@@ -157,6 +159,10 @@ The script below builds a two-layer, attention-only transformer with hand-chosen
 - The residual stream is divided into four labelled regions, so it is visible who writes where. A trained model uses overlapping directions instead.
 - There is one head per layer, no MLP and no normalisation, which is the setting of the framework paper.
 - A weak bigram habit is wired into the direct path ("the" tends to be followed by "cat"), so there is something for the circuit to override.
+
+![Animation: two attention heads passing a note through the residual stream to predict a repeated token](../../animations/gifs/theory/06-interpretability/induction-circuit-two-heads.gif)
+
+Animation: the model built by the script below, on the prompt `<bos> the dog sat on the`. Head 1 writes each token's previous token into `PREV` (nothing is written for `<bos>`). Head 2, at the last "the", looks for the position whose `PREV` note is "the", finds "dog" with weight 1.0 and copies "dog" into `OUT`. The logits are 5.00 for "dog" against 2.00 for "cat", so the prediction is "dog". With head 1 switched off there are no notes, head 2 rests on `<bos>`, the "dog" logit falls to 0.00 and the prediction reverts to "cat". Source: [residual_stream_and_circuits.py](../../animations/src/theory/06-interpretability/residual_stream_and_circuits.py).
 
 ```python
 import numpy as np
