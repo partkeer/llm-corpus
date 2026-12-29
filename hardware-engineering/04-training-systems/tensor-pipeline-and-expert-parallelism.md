@@ -152,6 +152,8 @@ In a [mixture-of-experts (MoE)](../../theory/02-architecture/mixture-of-experts.
 
 Since each token uses only a few experts, the experts can live on different GPUs. That is expert parallelism: with $E$ experts and degree $EP$, each GPU holds $E/EP$ experts.
 
+The theory note has an animation of the routing itself, one token at a time, under [How one MoE layer works, step by step](../../theory/02-architecture/mixture-of-experts.md#how-one-moe-layer-works-step-by-step).
+
 ### How it works, step by step
 
 From the [Megatron Core MoE report](https://arxiv.org/html/2603.07685v1):

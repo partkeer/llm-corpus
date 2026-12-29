@@ -26,6 +26,8 @@ The idea itself, and what it guarantees, is covered in [structured output and co
 
 At each step the engine must decide, for every token in the vocabulary, whether appending it keeps the output valid.
 
+The theory note has an animation of this decision on a 33-token vocabulary, under [The key idea: mask the logits](../../theory/04-generation/structured-output-and-constrained-decoding.md#the-key-idea-mask-the-logits).
+
 Three things make this harder than it sounds.
 
 - **Vocabulary size.** Around 128,000 tokens in current models.
