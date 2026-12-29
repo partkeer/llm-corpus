@@ -7,6 +7,7 @@ A structured set of notes for understanding large language models in depth, from
 - [PLAN.md](PLAN.md) lists every concept, its status and a suggested reading order.
 - [GLOSSARY.md](GLOSSARY.md) gives one-line definitions of recurring terms.
 
+See [styles](styles/heading-colours.css) to customise heading colours in VSCode (for easier reading).
 ## Layout
 
 | Folder | Contents |
