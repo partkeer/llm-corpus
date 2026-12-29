@@ -61,6 +61,10 @@ Fusion is the pass that matters most for transformers.
 
 A run of operations that each act on one number at a time can become a single loop: read the input once, do all the arithmetic in registers, write the output once. The seven kernels above become one.
 
+![Animation: a chain of three elementwise operations run as three kernels with six trips to memory, then as one fused kernel with two](../../animations/gifs/hardware-engineering/02-inference-optimisation/operator-fusion-trips.gif)
+
+Animation: a shorter chain than the seven-kernel activation, $y = \tanh(c \times h + 1)$. Run eagerly, each of the three operations reads a whole tensor from GPU memory and writes one back: six trips, and two temporaries stored in memory. Fused, the tensor is read once, all three operations happen in registers, and the result is written once: two trips and no temporaries. Source: [graph_compilation_and_operator_fusion.py](../../animations/src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion.py).
+
 ### Prologues and epilogues
 
 The large kernels, matrix multiply and attention, usually come from tuned libraries, and compilers leave them alone. But small operations around them can be folded in:
