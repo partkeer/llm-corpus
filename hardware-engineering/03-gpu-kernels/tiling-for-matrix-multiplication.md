@@ -85,6 +85,10 @@ Reading it:
 3. The two warp loops are again parallelism, across the warps of the block.
 4. The innermost loops are a short, fixed sequence of instructions inside each warp.
 
+![Animation: one block tile of C stepping along K, with counters for values loaded and multiply-adds, then the three nested tile sizes](../../animations/gifs/hardware-engineering/03-gpu-kernels/matmul-tiling-levels.gif)
+
+Animation: the sizes used in the simulation below. One thread block owns a $64 \times 64$ tile of $C$ and walks along $K$ in 8 steps. Each step loads 1,024 values from main memory and does 32,768 multiply-adds, so the block does 32 multiply-adds per value loaded, against 0.5 for the naive kernel. The second half shows the three nested tiles from the table above. The $64 \times 64$ block tile is the one from the simulation. The $32 \times 32$ warp tile is chosen for illustration, and $16 \times 8$ is the output shape of the `m16n8k16` [tensor core instruction](tensor-core-instructions.md). Source: [tiling.py](../../animations/src/hardware-engineering/03-gpu-kernels/tiling.py).
+
 ## A runnable simulation
 
 NumPy only, no GPU. It carries out a block-tiled and thread-tiled multiplication, checks the answer, and counts loads from each level of memory.

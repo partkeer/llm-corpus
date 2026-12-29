@@ -30,6 +30,10 @@ Names to know:
 - **Global memory** is the GPU's main memory (HBM). **Shared memory** is the small, fast scratch space inside each SM.
 - Clusters exist only on Hopper (compute capability 9.0) and later.
 
+![Animation: four panels showing a grid of thread blocks, one block made of warps, one warp of 32 threads, and one thread](../../animations/gifs/hardware-engineering/03-gpu-kernels/cuda-hierarchy-zoom.gif)
+
+Animation: the table read from the bottom row up, leaving out the optional cluster level. Each panel is an enlargement of the highlighted piece of the panel to its left. The example launch has 36 blocks of 256 threads, so each block holds 8 warps, and the launch has $36 \times 8 \times 32 = 9{,}216$ threads. The blue line under each name is the hardware that level maps to. Source: [cuda_execution_model.py](../../animations/src/hardware-engineering/03-gpu-kernels/cuda_execution_model.py).
+
 ## Step 1: a kernel and its launch
 
 A kernel is written from the point of view of a single thread. This is the standard first example, adding two vectors (not compiled here):

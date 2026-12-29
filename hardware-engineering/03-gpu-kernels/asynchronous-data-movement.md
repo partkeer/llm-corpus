@@ -84,6 +84,10 @@ About TMA:
 
 The CUDA guide adds a caution: whether a given copy really proceeds in the background is up to the hardware. The instructions permit overlap; they do not promise it.
 
+![Animation: two timelines for three tiles, with one shared-memory buffer and with two](../../animations/gifs/hardware-engineering/03-gpu-kernels/async-load-pipeline.gif)
+
+Animation: the toy model from later in this note, for three tiles that each take one unit of time to load and one to multiply. With one buffer the kernel alternates, the tensor cores sit idle during every load, and the work ends at time 6. With two buffers the next tile loads while the current one is multiplied, so the multiplies run back to back and the work ends at time 4. Pale blue marks a tile waiting in its buffer. Source: [asynchronous_data_movement.py](../../animations/src/hardware-engineering/03-gpu-kernels/asynchronous_data_movement.py).
+
 ## Step 3: barriers that separate "arrive" from "wait"
 
 The classic barrier, `__syncthreads()`, does two things at once: a thread announces it has reached the barrier and then stops until every other thread of the block has too.

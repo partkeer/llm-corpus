@@ -80,6 +80,10 @@ Where logical sector 3 ends up, row by row:
 
 Reading column 3 from all eight rows now touches eight different sectors, so eight different groups of banks. No conflict.
 
+![Animation: an 8 by 8 tile of sectors before and after each row is reordered by XOR with its row number](../../animations/gifs/hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif)
+
+Animation: the tile above, with each cell showing its logical sector number and the banks it occupies marked along the top. Reading sector 3 from all eight rows first hits banks 12 to 15 eight times, so the read takes 8 cycles. Then each row is reordered by "sector XOR row", with the binary sum from the table shown as the row moves. The same read now lands in eight different groups of banks and takes 1 cycle. Every row still holds the same eight sectors, so no space is added. Source: [swizzling.py](../../animations/src/hardware-engineering/03-gpu-kernels/swizzling.py).
+
 ### Why XOR
 
 | Property | Why it is useful |
