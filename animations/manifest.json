@@ -143,6 +143,134 @@
       "gif": "gifs/hardware-engineering/04-training-systems/fsdp-gather-use-free.gif",
       "note": "hardware-engineering/04-training-systems/data-parallelism-and-fsdp.md",
       "status": "done"
+    },
+    {
+      "id": "pipeline-bubble",
+      "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py",
+      "scene": "PipelineBubble",
+      "gif": "gifs/hardware-engineering/04-training-systems/pipeline-bubble.gif",
+      "note": "hardware-engineering/04-training-systems/tensor-pipeline-and-expert-parallelism.md",
+      "status": "done"
+    },
+    {
+      "id": "activation-checkpointing-sawtooth",
+      "source": "src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation.py",
+      "scene": "ActivationCheckpointingSawtooth",
+      "gif": "gifs/hardware-engineering/04-training-systems/activation-checkpointing-sawtooth.gif",
+      "note": "hardware-engineering/04-training-systems/activation-checkpointing-and-gradient-accumulation.md",
+      "status": "done"
+    },
+    {
+      "id": "prefill-decode-interference",
+      "source": "src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode.py",
+      "scene": "PrefillDecodeInterference",
+      "gif": "gifs/hardware-engineering/05-serving-systems/prefill-decode-interference.gif",
+      "note": "hardware-engineering/05-serving-systems/disaggregated-prefill-and-decode.md",
+      "status": "done"
+    },
+    {
+      "id": "queueing-knee",
+      "source": "src/hardware-engineering/05-serving-systems/scheduling_and_service_levels.py",
+      "scene": "QueueingKnee",
+      "gif": "gifs/hardware-engineering/05-serving-systems/queueing-knee.gif",
+      "note": "hardware-engineering/05-serving-systems/scheduling-and-service-levels.md",
+      "status": "done"
+    },
+    {
+      "id": "ecmp-collisions",
+      "source": "src/hardware-engineering/06-hardware-landscape/cluster_networking.py",
+      "scene": "EcmpCollisions",
+      "gif": "gifs/hardware-engineering/06-hardware-landscape/ecmp-collisions.gif",
+      "note": "hardware-engineering/06-hardware-landscape/cluster-networking.md",
+      "status": "done"
+    },
+    {
+      "id": "decode-crossover-batch",
+      "source": "src/hardware-engineering/02-inference-optimisation/inference_arithmetic.py",
+      "scene": "DecodeCrossoverBatch",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/decode-crossover-batch.gif",
+      "note": "hardware-engineering/02-inference-optimisation/inference-arithmetic.md",
+      "status": "done"
+    },
+    {
+      "id": "matmul-shape-decides",
+      "source": "src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators.py",
+      "scene": "MatmulShapeDecides",
+      "gif": "gifs/hardware-engineering/01-compute-fundamentals/matmul-shape-decides.gif",
+      "note": "hardware-engineering/01-compute-fundamentals/matrix-multiplication-on-accelerators.md",
+      "status": "done"
+    },
+    {
+      "id": "memory-sweep-per-token",
+      "source": "src/hardware-engineering/01-compute-fundamentals/memory_technology.py",
+      "scene": "MemorySweepPerToken",
+      "gif": "gifs/hardware-engineering/01-compute-fundamentals/memory-sweep-per-token.gif",
+      "note": "hardware-engineering/01-compute-fundamentals/memory-technology.md",
+      "status": "done"
+    },
+    {
+      "id": "loss-scaling-underflow",
+      "source": "src/hardware-engineering/04-training-systems/mixed_precision_training.py",
+      "scene": "LossScalingUnderflow",
+      "gif": "gifs/hardware-engineering/04-training-systems/loss-scaling-underflow.gif",
+      "note": "hardware-engineering/04-training-systems/mixed-precision-training.md",
+      "status": "done"
+    },
+    {
+      "id": "sparsity-patterns",
+      "source": "src/hardware-engineering/02-inference-optimisation/pruning_and_sparsity.py",
+      "scene": "SparsityPatterns",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/sparsity-patterns.gif",
+      "note": "hardware-engineering/02-inference-optimisation/pruning-and-sparsity.md",
+      "status": "done"
+    },
+    {
+      "id": "tensor-core-fragments",
+      "source": "src/hardware-engineering/03-gpu-kernels/tensor_core_instructions.py",
+      "scene": "TensorCoreFragments",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/tensor-core-fragments.gif",
+      "note": "hardware-engineering/03-gpu-kernels/tensor-core-instructions.md",
+      "status": "done"
+    },
+    {
+      "id": "threadblock-swizzle-order",
+      "source": "src/hardware-engineering/03-gpu-kernels/swizzling.py",
+      "scene": "ThreadblockSwizzleOrder",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/threadblock-swizzle-order.gif",
+      "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
+      "status": "done"
+    },
+    {
+      "id": "lora-multiplexing",
+      "source": "src/hardware-engineering/05-serving-systems/multi_tenant_serving.py",
+      "scene": "LoraMultiplexing",
+      "gif": "gifs/hardware-engineering/05-serving-systems/lora-multiplexing.gif",
+      "note": "hardware-engineering/05-serving-systems/multi-tenant-serving.md",
+      "status": "done"
+    },
+    {
+      "id": "young-daly-interval",
+      "source": "src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance.py",
+      "scene": "YoungDalyInterval",
+      "gif": "gifs/hardware-engineering/04-training-systems/young-daly-interval.gif",
+      "note": "hardware-engineering/04-training-systems/checkpointing-and-fault-tolerance.md",
+      "status": "done"
+    },
+    {
+      "id": "tensor-parallel-split",
+      "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py",
+      "scene": "TensorParallelSplit",
+      "gif": "gifs/hardware-engineering/04-training-systems/tensor-parallel-split.gif",
+      "note": "hardware-engineering/04-training-systems/tensor-pipeline-and-expert-parallelism.md",
+      "status": "done"
+    },
+    {
+      "id": "rdma-kernel-bypass",
+      "source": "src/hardware-engineering/01-compute-fundamentals/interconnects.py",
+      "scene": "RdmaKernelBypass",
+      "gif": "gifs/hardware-engineering/01-compute-fundamentals/rdma-kernel-bypass.gif",
+      "note": "hardware-engineering/01-compute-fundamentals/interconnects.md",
+      "status": "done"
     }
   ]
 }
