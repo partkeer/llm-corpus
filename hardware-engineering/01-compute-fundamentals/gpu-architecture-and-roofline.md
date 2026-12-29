@@ -79,6 +79,10 @@ This is the central result. For the weight matrices in an LLM:
 
 The crossover is a batch of a few hundred tokens: about 208 on an A100 by the figures above.
 
+![Animation: a roofline plot for one H100, with a dot for a decode step climbing the memory slope to the knee as the batch size grows](../../animations/gifs/hardware-engineering/01-compute-fundamentals/roofline-sliding-dot.gif)
+
+Animation: the roofline of one H100, using the figures in the table above. Both axes are logarithmic. The sloped line is the limit set by memory bandwidth and the flat line is the limit set by peak arithmetic. They meet at the critical intensity, about 295 operations per byte. A decode step at batch 1 sits at the bottom of the slope and uses about 0.3% of the arithmetic. As the batch grows, each loaded weight is reused more and the dot climbs to the knee at a batch of 295. A 1,000-token prefill sits on the flat roof from the start. The picture takes intensity as equal to the batch size, which is the rough rule above. Source: [gpu_architecture_and_roofline.py](../../animations/src/hardware-engineering/01-compute-fundamentals/gpu_architecture_and_roofline.py).
+
 ## Part 3: what this means for LLMs
 
 ### Prompt processing is efficient, generation is not

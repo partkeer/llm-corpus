@@ -117,6 +117,10 @@ Consequences that show up in practice:
 - **Long sums lose accuracy**, because the running total grows while the terms stay small.
 - **Subtracting nearly equal numbers** leaves mostly rounding error, which Goldberg calls catastrophic cancellation.
 
+![Animation: the values of a float with two fraction bits between 1 and 16, with gaps that double at every power of two](../../animations/gifs/hardware-engineering/01-compute-fundamentals/float-spacing.gif)
+
+Animation: a float with 2 fraction bits (the FP8 E5M2 layout) between 1 and 16. Every power-of-two interval holds four values, so the gap doubles each time: 0.25, 0.5, 1, then 2. Integers, on the lower line, keep a gap of 1 everywhere. Rounding shows the consequence: 2.7 becomes 2.5 (off by 0.2), while 10.8, a number four times larger, becomes 10 (off by 0.8). Source: [number_formats.py](../../animations/src/hardware-engineering/01-compute-fundamentals/number_formats.py).
+
 ## The formats used for LLMs
 
 Relative step is $2^{-f}$ and decimal digits are derived from it (my arithmetic). Ranges are in the table in [Mixed precision training](../04-training-systems/mixed-precision-training.md).
