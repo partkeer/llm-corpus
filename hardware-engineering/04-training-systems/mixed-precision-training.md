@@ -53,6 +53,10 @@ In practice the factor is chosen automatically. NVIDIA's guide describes dynamic
 - If any gradient overflows to infinity or NaN, skip that update and halve $S$.
 - After a run of clean steps (2,000 in their example), double $S$.
 
+![Animation: a tiny gradient falling below the smallest 16-bit value, then surviving after loss scaling](../../animations/gifs/hardware-engineering/04-training-systems/loss-scaling-underflow.gif)
+
+Animation: values laid out by size, each mark 10,000 times the one before. The 32-bit format covers the whole line. The 16-bit format has a red zone at each end: values below about 0.00000006 become 0 and values above 65,504 become infinity. A gradient of 0.00000002 falls in the left red zone and is stored as 0. Multiplying by 1,024 first moves it to 0.00002, which fits. Dividing by 1,024 afterwards, in 32 bits, recovers the original value. Source: [mixed_precision_training.py](../../animations/src/hardware-engineering/04-training-systems/mixed_precision_training.py).
+
 ### Problem 2: small updates vanish when added to a large weight
 
 Even when an update is representable on its own, adding it to a much larger weight can lose it. FP16 carries about 11 bits of precision, so once a weight is more than about $2^{11} = 2{,}048$ times larger than its update, the sum can round back to the old weight.

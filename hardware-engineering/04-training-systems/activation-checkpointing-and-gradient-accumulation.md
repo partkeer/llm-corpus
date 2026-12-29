@@ -38,6 +38,10 @@ The name is unfortunate. It has nothing to do with saving a training run to disk
 
 At any moment, memory holds the checkpoints plus the activations of one segment.
 
+![Animation: tensors held during backpropagation, with and without checkpoints](../../animations/gifs/hardware-engineering/04-training-systems/activation-checkpointing-sawtooth.gif)
+
+Animation: a 12-layer network trained two ways, with a plot of how many layer inputs are held at each moment. Storing everything peaks at 12. With a checkpoint every fourth layer, only 3 inputs are kept on the way forward. On the way back each segment is rebuilt from its checkpoint, used and freed, so the trace is a sawtooth that peaks at 6: the 3 checkpoints plus 3 rebuilt inputs. The price is 9 extra layer runs. Source: [activation_checkpointing_and_gradient_accumulation.py](../../animations/src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation.py).
+
 ### A runnable check
 
 The sketch below uses a toy 16-layer network. It computes the gradient the ordinary way and with checkpointing, then compares them.

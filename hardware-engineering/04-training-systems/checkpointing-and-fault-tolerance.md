@@ -86,6 +86,10 @@ This is Young's formula. [Daly (2006)](https://graal.ens-lyon.fr/~lmarchal/sched
 
 The square root has a useful consequence. If failures become four times as frequent, checkpoint twice as often, not four times.
 
+![Animation: two hours of a job saved every 3, 15 and 60 minutes with one failure, beside the curve of average time lost](../../animations/gifs/hardware-engineering/04-training-systems/young-daly-interval.gif)
+
+Animation: a job that fails about every 108 minutes and takes 1 minute to save, the 16,384-GPU row of the calculator below. Left: two hours of the job with a save every 3, 15 and 60 minutes, and one failure at minute 86. Work is blue, saving is violet, and the work since the last save turns red when the failure hits. The totals are 29 + 2, 7 + 6 and 1 + 25 minutes. Right: the average time lost against the interval. The time spent saving falls, the work lost to failures rises, and their sum is lowest at $\sqrt{2 \times 1 \times 108} \approx 14.7$ minutes, where 13.6% is lost. At 3 minutes it is 35% and at 60 minutes 29%. Source: [checkpointing_and_fault_tolerance.py](../../animations/src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance.py).
+
 ### A calculator
 
 ```python
