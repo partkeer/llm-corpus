@@ -179,6 +179,10 @@ In the same Microsoft study, the 99th-percentile latency was 90 microseconds wit
 
 The catch: the classic RDMA transport assumes packets are almost never dropped. So the network underneath has to be **lossless**. The next two sections are two ways of delivering that.
 
+![Animation: data sent between two servers through both operating systems with TCP, then directly between memories with RDMA](../../animations/gifs/hardware-engineering/01-compute-fundamentals/rdma-kernel-bypass.gif)
+
+Animation: two servers, each drawn as application memory, operating system and network card. With TCP (red) the data is copied into the sender's operating system, crosses the network and is copied again by the receiver's operating system: 2 copies. With RDMA (green) the sender's card reads the application's memory directly and the receiver's card writes straight into the other application's memory: 0 copies, and neither operating system is involved. Source: [interconnects.py](../../animations/src/hardware-engineering/01-compute-fundamentals/interconnects.py).
+
 ## InfiniBand: built for RDMA
 
 InfiniBand is a complete network standard designed around RDMA from the start.

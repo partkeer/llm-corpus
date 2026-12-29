@@ -141,6 +141,10 @@ When one side of the multiplication is a single row, every weight is loaded from
 
 It is also why [batching](../02-inference-optimisation/batching-and-paged-attention.md) is so effective: each weight loaded is reused for every sequence in the batch.
 
+![Animation: the same weight matrix multiplied by one token and by eight tokens](../../animations/gifs/hardware-engineering/01-compute-fundamentals/matmul-shape-decides.gif)
+
+Animation: the same 6 by 6 weight matrix used two ways. With one token (decode), each weight is read from memory, used in one multiplication and dropped: 36 weights read, 36 multiplications. With eight tokens (prefill), each weight read is used eight times: the same 36 weights read, 288 multiplications. The memory traffic for the weights is the same, so the work done per byte moved is eight times higher, which is what moves an operation from the memory limit towards the arithmetic limit. Source: [matrix_multiplication_on_accelerators.py](../../animations/src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators.py).
+
 ## BLAS: the standard interface
 
 **BLAS** (Basic Linear Algebra Subprograms) is the long-standing interface for these routines. It has three levels ([netlib](https://www.netlib.org/blas/)):
