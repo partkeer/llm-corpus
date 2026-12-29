@@ -116,3 +116,109 @@ class SwizzleXorRows(LoopScene):
         self.wait(1.3)
         self.say("Same data, same space: only the order changed", HOT)
         self.loop_back(hold=2.0)
+
+
+# ---- Meaning 2: threadblock swizzle ----
+
+TB_TILES, TB_CELL, TB_TOP, TB_GAP = 9, 0.27, 2.6, 0.2
+TB_PANELS = [(-3.6, "row by row"), (3.6, "grouped 3 × 3")]
+TB_GROUP = 3
+
+
+def tb_orders():
+    """The first nine output tiles (tile row, tile column) in the two launch orders of the note."""
+    row_major = [(i // TB_TILES, i % TB_TILES) for i in range(TB_TILES)]
+    grouped = [(i % TB_GROUP, i // TB_GROUP) for i in range(TB_TILES)]
+    return [row_major, grouped]
+
+
+class ThreadblockSwizzleOrder(LoopScene):
+    """Swizzling, meaning 2: launch order decides how many strips of A and B must be loaded.
+
+    A 9 x 9 grid of output tiles. The tile in tile row m and tile column n needs strip m of A
+    and strip n of B, each 9 blocks long. The first nine tiles are computed in two orders.
+    Row by row they share one strip of A but need nine strips of B: 90 blocks loaded. Grouped
+    into a 3 x 3 patch they need three strips of each: 54 blocks. The counts are the note's.
+
+    Embedded in hardware-engineering/03-gpu-kernels/swizzling.md
+    Render with:  python animations/render.py threadblock-swizzle-order
+    """
+
+    def construct(self):
+        heading = T("9 × 9 output tiles: each needs one strip of A and one strip of B from memory",
+                    size=SIZE_SMALL, color=MUTED).move_to([-6.95, 3.55, 0], aligned_edge=LEFT)
+        self.add(heading)
+        size = TB_TILES * TB_CELL
+        panels = []
+        for cx, title in TB_PANELS:
+            left = cx - size - TB_GAP / 2
+            right_block = cx + TB_GAP / 2                      # left edge of B (above) and C (below)
+            low_top = TB_TOP - size - TB_GAP                   # top edge of A and C
+
+            def block(x0, y0, row, col):
+                return [x0 + (col + 0.5) * TB_CELL, y0 - (row + 0.5) * TB_CELL, 0]
+
+            for x0, y0 in ((left, low_top), (right_block, TB_TOP), (right_block, low_top)):
+                self.add(*[Square(TB_CELL - 0.03, stroke_color=MUTED, stroke_width=1).set_stroke(opacity=0.6)
+                           .move_to(block(x0, y0, r, c)) for r in range(TB_TILES) for c in range(TB_TILES)])
+            self.add(T(title, size=SIZE_LABEL).move_to([left, TB_TOP + 0.38, 0], aligned_edge=LEFT),
+                     T("blocks loaded", size=SIZE_SMALL, color=MUTED).move_to([left, TB_TOP - 0.75, 0], aligned_edge=LEFT),
+                     T("A", size=SIZE_SMALL, color=MUTED).move_to([left + size / 2, low_top - size - 0.28, 0]),
+                     T("output tiles", size=SIZE_SMALL, color=MUTED).move_to([right_block + size / 2, low_top - size - 0.28, 0]),
+                     T("B", size=SIZE_SMALL, color=MUTED).move_to([right_block + size + 0.25, TB_TOP - size / 2, 0]))
+            panels.append({"left": left, "right": right_block, "low": low_top, "block": block})
+        self.mark_loop_start()
+        self.wait(0.4)
+
+        def count_text(panel, value, colour=HOT):
+            return T(str(value), size=SIZE_TITLE, color=colour).move_to([panel["left"], TB_TOP - 1.3, 0], aligned_edge=LEFT)
+
+        def strip_shape(panel, kind, index, **style):
+            if kind == "a":                                    # a row strip of A
+                centre = [panel["left"] + size / 2, panel["low"] - (index + 0.5) * TB_CELL, 0]
+                return Rectangle(width=size - 0.03, height=TB_CELL - 0.03, **style).move_to(centre)
+            centre = [panel["right"] + (index + 0.5) * TB_CELL, TB_TOP - size / 2, 0]
+            return Rectangle(width=TB_CELL - 0.03, height=size - 0.03, **style).move_to(centre)
+
+        self.say("The first 9 output tiles, in two launch orders")
+        for panel in panels:
+            panel.update(count=0, text=count_text(panel, 0), loaded=set(), last=None)
+        self.play(*[FadeIn(panel["text"]) for panel in panels], run_time=0.3)
+
+        for step in range(TB_TILES):
+            enter, flash = [], []
+            for panel, order in zip(panels, tb_orders()):
+                m, n = order[step]
+                tile = Square(TB_CELL - 0.03, stroke_width=0, fill_color=HOT, fill_opacity=1)
+                tile.move_to(panel["block"](panel["right"], panel["low"], m, n))
+                if panel["last"] is not None:
+                    panel["last"].set_fill(PRIMARY)
+                panel["last"] = tile
+                enter.append(FadeIn(tile))
+                for kind, index in (("a", m), ("b", n)):
+                    if (kind, index) in panel["loaded"]:           # already in the cache: nothing to load
+                        ring = strip_shape(panel, kind, index, stroke_color=GOOD, stroke_width=4)
+                        flash.append(ring)
+                        enter.append(FadeIn(ring, rate_func=there_and_back))
+                    else:
+                        panel["loaded"].add((kind, index))
+                        panel["count"] += TB_TILES
+                        enter.append(FadeIn(strip_shape(panel, kind, index, stroke_width=0, fill_color=PRIMARY, fill_opacity=0.9)))
+            self.play(*enter, run_time=0.55)
+            self.remove(*flash)
+            for panel in panels:
+                self.remove(panel["text"])
+                panel["text"] = count_text(panel, panel["count"])
+                self.add(panel["text"])
+            self.wait(0.15 if step else 0.6)
+        for panel in panels:
+            panel["last"].set_fill(PRIMARY)
+
+        self.say("Row by row: 1 strip of A, 9 strips of B, 90 blocks", BAD)
+        self.play(panels[0]["text"].animate.set_color(BAD), run_time=0.4)
+        self.wait(0.8)
+        self.say("Grouped: 3 strips of each, only 54 blocks", GOOD)
+        self.play(panels[1]["text"].animate.set_color(GOOD), run_time=0.4)
+        self.wait(0.8)
+        self.say("A compact patch reuses what the cache already holds")
+        self.loop_back(hold=2.4)

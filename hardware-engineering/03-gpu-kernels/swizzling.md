@@ -199,6 +199,10 @@ The [Triton matrix-multiplication tutorial](https://triton-lang.org/main/getting
 | Row by row | 90 |
 | Grouped | 54 |
 
+![Animation: the first nine output tiles computed row by row and in a 3 by 3 group, with a count of blocks loaded](../../animations/gifs/hardware-engineering/03-gpu-kernels/threadblock-swizzle-order.gif)
+
+Animation: the 9 by 9 grid of output tiles twice, with $A$ to the left and $B$ above, so that a tile's strip of $A$ is in its row and its strip of $B$ is in its column. The first nine tiles are computed in each order. A strip that has to be loaded fills in blue and adds 9 to the counter, and a strip that is already in the cache flashes green. Row by row needs 1 strip of $A$ and 9 of $B$: 90 blocks. Grouped 3 by 3 needs 3 strips of each: 54 blocks. Source: [swizzling.py](../../animations/src/hardware-engineering/03-gpu-kernels/swizzling.py).
+
 ### A runnable check
 
 ```python
