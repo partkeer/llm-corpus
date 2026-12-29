@@ -68,6 +68,10 @@ $$z = \frac{g - \gamma T}{\sqrt{T\,\gamma\,(1-\gamma)}}$$
 
 The paper works through the threshold $z > 4$: "the probability of a false positive is" $3 \times 10^{-5}$, about one in 30,000. That number comes from the test, not from an experiment, which is the special thing about a watermark. The authors call these "interpretable p-values".
 
+![Animation: a keyed green list raising half the vocabulary's bars during generation, then a detector's z-score climbing with text length](../../animations/gifs/theory/08-safety/watermark-green-list.gif)
+
+Animation: generation, then detection. The previous token and the key pick a green list, every green token's logit gets $\delta = 2$ added, and a token is sampled; the next position gets a new list. The detector re-hashes the text and counts the green tokens. The scores are block A of the worked example below, which uses $\gamma = 0.5$: 3.6 at 25 tokens, still under the threshold, then 5.1, 7.1 and 9.9 at 50, 100 and 200. The twelve-word vocabulary, its probabilities and the pattern of green squares are illustrative. Source: [watermarking_and_provenance.py](../../animations/src/theory/08-safety/watermarking_and_provenance.py).
+
 ### Two knobs
 
 | Knob | Raising it | Cost |
