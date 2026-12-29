@@ -70,6 +70,10 @@ Both matrices have the shape $V \times D$, with one row per token. So one matrix
 
 Not every model ties. The published configurations of [Mistral 7B](https://huggingface.co/mistralai/Mistral-7B-v0.1/blob/main/config.json) and [Qwen2.5-7B](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json) both set `tie_word_embeddings` to false.
 
+![Animation: a token id picking one row of the embedding table, and the final vector scored against every row of the unembedding table](../../animations/gifs/theory/01-foundations/embedding-lookup-and-unembed.gif)
+
+Animation: the 6-token, 4-number tables from the code above. Going in, token id 3 picks row 3 of $W_E$. Coming out, the final vector $h$ is dotted with every row of $W_U$ to give six logits, and the row most aligned with $h$ scores highest (row 0, with 2.60; the code does not print the logits). With weight tying the two tables are one. Brighter blue means a larger number. Source: [embeddings_and_unembedding.py](../../animations/src/theory/01-foundations/embeddings_and_unembedding.py).
+
 ### How much is at stake?
 
 A worked estimate from those two configurations (my arithmetic):

@@ -89,6 +89,8 @@ A product of many similar matrices behaves like a number raised to a power:
 - If each factor shrinks things slightly, the product heads to zero. This is the **vanishing gradient**. The model cannot learn that a word 50 steps back mattered.
 - If each factor grows things slightly, the product blows up. This is the **exploding gradient**. Training becomes unstable.
 
+The same effect across the layers of a deep network is animated under [Seeing it happen](../03-training/initialisation-and-stability.md#seeing-it-happen).
+
 Pascanu and co-authors proposed **gradient norm clipping** for the exploding case: if the gradient is longer than a threshold, rescale it. That trick is still standard in LLM training (see [optimisers and schedules](../03-training/optimisers-and-schedules.md)). Vanishing gradients had no such simple fix.
 
 The same post by Karpathy notes the practical symptom: the model may forget which LaTeX environment it opened by the time it has to close it.
@@ -232,6 +234,10 @@ This is recognisably the attention in [self-attention](../02-architecture/self-a
 - The RNNs were still there, still reading one word at a time.
 
 Attention-equipped LSTMs went into production. Google's neural translation system used 8 encoder and 8 decoder LSTM layers with attention and residual connections, and cut translation errors by an average of 60% against the earlier phrase-based system in human evaluations ([Wu et al., 2016](https://arxiv.org/abs/1609.08144)). It also used wordpieces, an early form of [subword tokenisation](tokenisation.md).
+
+![Animation: an encoder-decoder squeezing a sentence through one vector, then attention letting the decoder look back at every source word](../../animations/gifs/theory/01-foundations/seq2seq-bottleneck-to-attention.gif)
+
+Animation: first, only the encoder's last state reaches the decoder, so the whole sentence must fit in one vector. With attention every encoder state is kept, and for each output word the decoder weighs all of them and blends them into a context vector. The sentence and the weights are illustrative, chosen so that the word order differs between the two languages. Source: [before_transformers.py](../../animations/src/theory/01-foundations/before_transformers.py).
 
 ## Stage 6: remove the recurrence
 

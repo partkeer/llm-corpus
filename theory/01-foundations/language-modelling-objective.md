@@ -63,6 +63,10 @@ sees ['The', 'cat', 'sat', 'on', 'the']  ->  must predict 'mat'
 
 All five predictions come from a single forward pass. This is a large part of why transformers train efficiently.
 
+![Animation: a six-token sentence is copied into inputs and targets, the targets slide one place left, and one pass through the model gives a loss at each of five positions](../../animations/gifs/theory/01-foundations/next-token-shifted-targets.gif)
+
+Animation: the sentence is copied into inputs and targets, and the targets slide one place left so that each sits above the input that must predict it. Position 3 sees only `The cat sat` and must predict `on`. One pass through the model does the same at all five positions. Each position then gets a loss from the probability the model gave its target, and the five losses are averaged into one number. The bar heights are made up for the drawing; the next section works through real numbers. Source: [language_modelling_objective.py](../../animations/src/theory/01-foundations/language_modelling_objective.py).
+
 ## Cross-entropy loss, with numbers
 
 Why the negative logarithm? It turns a probability into a measure of surprise.

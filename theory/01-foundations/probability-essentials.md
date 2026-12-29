@@ -37,7 +37,7 @@ Three properties worth knowing:
 
 - **Only differences matter.** Adding the same constant to every logit changes nothing.
 - **Gaps are multiplicative.** A logit that is larger by 1 means a probability larger by a factor of $e \approx 2.72$.
-- **Temperature.** Dividing the logits by $T$ before the softmax sharpens the distribution when $T < 1$ and flattens it when $T > 1$. [Hinton et al. (2015)](https://arxiv.org/pdf/1503.02531) use a raised temperature to produce softer targets for distillation, and [Decoding and sampling](../04-generation/decoding-and-sampling.md) uses it to control randomness.
+- **Temperature.** Dividing the logits by $T$ before the softmax sharpens the distribution when $T < 1$ and flattens it when $T > 1$. [Hinton et al. (2015)](https://arxiv.org/pdf/1503.02531) use a raised temperature to produce softer targets for distillation, and [Decoding and sampling](../04-generation/decoding-and-sampling.md) uses it to control randomness, with an animation of the bars changing shape under [Temperature](../04-generation/decoding-and-sampling.md#temperature).
 
 ## Step 2: work in log-probabilities
 
