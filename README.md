@@ -14,7 +14,7 @@ See [styles](styles/heading-colours.css) to customise heading colours in VSCode 
 |---|---|
 | [theory/](theory/) | What the model computes: tokens, architecture, training, generation, behaviour, interpretability, evaluation, safety |
 | [hardware-engineering/](hardware-engineering/) | How it runs: GPUs, memory, caching, batching, quantisation, kernels, training systems, networking, serving |
-| [animations/](animations/) | Manim source code and rendered GIFs for the looping animations embedded in the notes, with their own [plan](animations/PLAN.md) |
+| [animations/](animations/) | Manim source code and rendered GIFs for the looping animations embedded in the notes, with a plan for each track: [hardware engineering](animations/PLAN-hardware.md) and [theory](animations/PLAN-theory.md) |
 
 Each track is split into numbered subfolders that follow a natural learning order.
 
