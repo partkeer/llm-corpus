@@ -5,6 +5,7 @@ Every scene should subclass LoopScene so that its last frame equals its first fr
 and the exported GIF loops without a visible jump.
 """
 
+import numpy as np
 from manim import *
 import manimpango
 
@@ -58,6 +59,73 @@ def cell(width, height, color=MUTED, fill=None, fill_opacity=0.0, stroke_width=2
                            stroke_color=color, stroke_width=stroke_width)
     box.set_fill(fill if fill is not None else color, opacity=fill_opacity)
     return box
+
+
+DARK_BLUE = "#22343A"   # the low end of the scale used to shade a cell by its value
+
+
+def shade(value, low, high):
+    """A colour between dark blue and PRIMARY for a value between low and high: brighter means larger."""
+    t = min(max((float(value) - low) / (high - low), 0.0), 1.0)
+    return interpolate_color(ManimColor(DARK_BLUE), ManimColor(PRIMARY), t)
+
+
+def strip(values, low, high, cell_width=0.6, cell_height=0.5):
+    """A vector as a row of shaded cells, one per number. Brighter blue means a larger number."""
+    cells = VGroup(*[Rectangle(width=cell_width, height=cell_height, stroke_color=BG, stroke_width=1.5)
+                     .set_fill(shade(v, low, high), 1.0) for v in values])
+    return cells.arrange(RIGHT, buff=0)
+
+
+class Bars(VGroup):
+    """A set of labelled bars on a shared baseline that can be resized together.
+
+    vertical=True: the bars stand in a row, with their labels underneath.
+    vertical=False: the bars lie in a column, with their labels on the left.
+    `start` is the foot of the first bar and `full` is the length of a bar whose value is 1.
+    Parts: .bars, .labels, .baseline.
+    """
+
+    def __init__(self, labels, values, start, pitch, thickness, full, vertical=True,
+                 color=PRIMARY, label_size=SIZE_SMALL, label_color=INK):
+        super().__init__()
+        self.start = np.array(start, dtype=float)
+        self.pitch, self.thickness, self.full, self.vertical = pitch, thickness, full, vertical
+        along = RIGHT if vertical else DOWN
+        self.bars = VGroup(*[self.shape(i, v).set_fill(color, 1.0) for i, v in enumerate(values)])
+        self.labels = VGroup()
+        for i, text in enumerate(labels):
+            foot = self.start + along * pitch * i
+            if vertical:
+                slot = Rectangle(width=pitch, height=0.4).move_to(foot + DOWN * 0.35)
+                self.labels.add(label_in(slot, text, size=label_size, color=label_color))
+            else:
+                slot = Rectangle(width=0.4, height=thickness).move_to(foot)
+                label = label_in(slot, text, size=label_size, color=label_color)
+                self.labels.add(label.align_to(foot + LEFT * 0.15, RIGHT))
+        ends = (self.start - along * pitch * 0.55, self.start + along * pitch * (len(labels) - 0.45))
+        self.baseline = Line(*ends, color=MUTED, stroke_width=2)
+        self.add(self.baseline, self.bars, self.labels)
+
+    def shape(self, i, value):
+        """The rectangle for bar i at a given value. A zero bar is drawn as a thin sliver."""
+        length = max(float(value) * self.full, 0.02)
+        if self.vertical:
+            bar = Rectangle(width=self.thickness, height=length, stroke_width=0)
+            return bar.move_to(self.start + RIGHT * self.pitch * i + UP * length / 2)
+        bar = Rectangle(width=length, height=self.thickness, stroke_width=0)
+        return bar.move_to(self.start + DOWN * self.pitch * i + RIGHT * length / 2)
+
+    def resize(self, values):
+        """Animations that take every bar to a new value. Each bar keeps its colour."""
+        return [bar.animate.become(self.shape(i, v).match_style(bar))
+                for i, (bar, v) in enumerate(zip(self.bars, values))]
+
+    def set_values(self, values):
+        """Set every bar at once, for use inside an updater."""
+        for i, (bar, v) in enumerate(zip(self.bars, values)):
+            bar.become(self.shape(i, v).match_style(bar))
+        return self
 
 
 class LoopScene(Scene):

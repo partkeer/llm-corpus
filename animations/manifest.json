@@ -1,6 +1,7 @@
 {
   "animations": [
     {
+      "number": "H1",
       "id": "kv-caching-with-vs-without",
       "source": "src/hardware-engineering/02-inference-optimisation/kv_caching.py",
       "scene": "KVCachingWithVsWithout",
@@ -9,78 +10,7 @@
       "status": "done"
     },
     {
-      "id": "batching-static-vs-continuous",
-      "source": "src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py",
-      "scene": "BatchingStaticVsContinuous",
-      "gif": "gifs/hardware-engineering/02-inference-optimisation/batching-static-vs-continuous.gif",
-      "note": "hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md",
-      "status": "done"
-    },
-    {
-      "id": "paged-attention-block-table",
-      "source": "src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py",
-      "scene": "PagedAttentionBlockTable",
-      "gif": "gifs/hardware-engineering/02-inference-optimisation/paged-attention-block-table.gif",
-      "note": "hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md",
-      "status": "done"
-    },
-    {
-      "id": "flash-attention-tiles",
-      "source": "src/hardware-engineering/02-inference-optimisation/flash_attention.py",
-      "scene": "FlashAttentionTiles",
-      "gif": "gifs/hardware-engineering/02-inference-optimisation/flash-attention-tiles.gif",
-      "note": "hardware-engineering/02-inference-optimisation/flash-attention.md",
-      "status": "done"
-    },
-    {
-      "id": "quantisation-grid-and-outlier",
-      "source": "src/hardware-engineering/02-inference-optimisation/quantisation.py",
-      "scene": "QuantisationGridAndOutlier",
-      "gif": "gifs/hardware-engineering/02-inference-optimisation/quantisation-grid-and-outlier.gif",
-      "note": "hardware-engineering/02-inference-optimisation/quantisation.md",
-      "status": "done"
-    },
-    {
-      "id": "speculative-decoding-draft-verify",
-      "source": "src/hardware-engineering/02-inference-optimisation/speculative_decoding.py",
-      "scene": "SpeculativeDecodingDraftVerify",
-      "gif": "gifs/hardware-engineering/02-inference-optimisation/speculative-decoding-draft-verify.gif",
-      "note": "hardware-engineering/02-inference-optimisation/speculative-decoding.md",
-      "status": "done"
-    },
-    {
-      "id": "prefix-caching-hash-chain",
-      "source": "src/hardware-engineering/02-inference-optimisation/prefix_caching.py",
-      "scene": "PrefixCachingHashChain",
-      "gif": "gifs/hardware-engineering/02-inference-optimisation/prefix-caching-hash-chain.gif",
-      "note": "hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md",
-      "status": "done"
-    },
-    {
-      "id": "bank-conflicts-stride",
-      "source": "src/hardware-engineering/03-gpu-kernels/bank_conflicts_and_coalescing.py",
-      "scene": "BankConflictsStride",
-      "gif": "gifs/hardware-engineering/03-gpu-kernels/bank-conflicts-stride.gif",
-      "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
-      "status": "done"
-    },
-    {
-      "id": "swizzle-xor-rows",
-      "source": "src/hardware-engineering/03-gpu-kernels/swizzling.py",
-      "scene": "SwizzleXorRows",
-      "gif": "gifs/hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif",
-      "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
-      "status": "done"
-    },
-    {
-      "id": "matmul-tiling-levels",
-      "source": "src/hardware-engineering/03-gpu-kernels/tiling.py",
-      "scene": "MatmulTilingLevels",
-      "gif": "gifs/hardware-engineering/03-gpu-kernels/matmul-tiling-levels.gif",
-      "note": "hardware-engineering/03-gpu-kernels/tiling-for-matrix-multiplication.md",
-      "status": "done"
-    },
-    {
+      "number": "H2",
       "id": "roofline-sliding-dot",
       "source": "src/hardware-engineering/01-compute-fundamentals/gpu_architecture_and_roofline.py",
       "scene": "RooflineSlidingDot",
@@ -89,6 +19,88 @@
       "status": "done"
     },
     {
+      "number": "H3",
+      "id": "batching-static-vs-continuous",
+      "source": "src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py",
+      "scene": "BatchingStaticVsContinuous",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/batching-static-vs-continuous.gif",
+      "note": "hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md",
+      "status": "done"
+    },
+    {
+      "number": "H4",
+      "id": "paged-attention-block-table",
+      "source": "src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py",
+      "scene": "PagedAttentionBlockTable",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/paged-attention-block-table.gif",
+      "note": "hardware-engineering/02-inference-optimisation/batching-and-paged-attention.md",
+      "status": "done"
+    },
+    {
+      "number": "H5",
+      "id": "flash-attention-tiles",
+      "source": "src/hardware-engineering/02-inference-optimisation/flash_attention.py",
+      "scene": "FlashAttentionTiles",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/flash-attention-tiles.gif",
+      "note": "hardware-engineering/02-inference-optimisation/flash-attention.md",
+      "status": "done"
+    },
+    {
+      "number": "H6",
+      "id": "quantisation-grid-and-outlier",
+      "source": "src/hardware-engineering/02-inference-optimisation/quantisation.py",
+      "scene": "QuantisationGridAndOutlier",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/quantisation-grid-and-outlier.gif",
+      "note": "hardware-engineering/02-inference-optimisation/quantisation.md",
+      "status": "done"
+    },
+    {
+      "number": "H7",
+      "id": "speculative-decoding-draft-verify",
+      "source": "src/hardware-engineering/02-inference-optimisation/speculative_decoding.py",
+      "scene": "SpeculativeDecodingDraftVerify",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/speculative-decoding-draft-verify.gif",
+      "note": "hardware-engineering/02-inference-optimisation/speculative-decoding.md",
+      "status": "done"
+    },
+    {
+      "number": "H8",
+      "id": "prefix-caching-hash-chain",
+      "source": "src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching.py",
+      "scene": "PrefixCachingHashChain",
+      "gif": "gifs/hardware-engineering/02-inference-optimisation/prefix-caching-hash-chain.gif",
+      "note": "hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md",
+      "status": "done"
+    },
+    {
+      "number": "H9",
+      "id": "bank-conflicts-stride",
+      "source": "src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing.py",
+      "scene": "BankConflictsStride",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/bank-conflicts-stride.gif",
+      "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
+      "status": "done"
+    },
+    {
+      "number": "H10",
+      "id": "swizzle-xor-rows",
+      "source": "src/hardware-engineering/03-gpu-kernels/swizzling.py",
+      "scene": "SwizzleXorRows",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif",
+      "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
+      "status": "done"
+    },
+    {
+      "number": "H11",
+      "id": "matmul-tiling-levels",
+      "source": "src/hardware-engineering/03-gpu-kernels/tiling_for_matrix_multiplication.py",
+      "scene": "MatmulTilingLevels",
+      "gif": "gifs/hardware-engineering/03-gpu-kernels/matmul-tiling-levels.gif",
+      "note": "hardware-engineering/03-gpu-kernels/tiling-for-matrix-multiplication.md",
+      "status": "done"
+    },
+    {
+      "number": "H12",
       "id": "ring-all-reduce",
       "source": "src/hardware-engineering/04-training-systems/collective_communication.py",
       "scene": "RingAllReduce",
@@ -97,6 +109,7 @@
       "status": "done"
     },
     {
+      "number": "H13",
       "id": "async-load-pipeline",
       "source": "src/hardware-engineering/03-gpu-kernels/asynchronous_data_movement.py",
       "scene": "AsyncLoadPipeline",
@@ -105,6 +118,7 @@
       "status": "done"
     },
     {
+      "number": "H14",
       "id": "float-spacing",
       "source": "src/hardware-engineering/01-compute-fundamentals/number_formats.py",
       "scene": "FloatSpacing",
@@ -113,6 +127,7 @@
       "status": "done"
     },
     {
+      "number": "H15",
       "id": "operator-fusion-trips",
       "source": "src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion.py",
       "scene": "OperatorFusionTrips",
@@ -121,6 +136,7 @@
       "status": "done"
     },
     {
+      "number": "H16",
       "id": "cuda-hierarchy-zoom",
       "source": "src/hardware-engineering/03-gpu-kernels/cuda_execution_model.py",
       "scene": "CudaHierarchyZoom",
@@ -129,14 +145,16 @@
       "status": "done"
     },
     {
+      "number": "H17",
       "id": "coalescing-transactions",
-      "source": "src/hardware-engineering/03-gpu-kernels/bank_conflicts_and_coalescing.py",
+      "source": "src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing.py",
       "scene": "CoalescingTransactions",
       "gif": "gifs/hardware-engineering/03-gpu-kernels/coalescing-transactions.gif",
       "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
       "status": "done"
     },
     {
+      "number": "H18",
       "id": "fsdp-gather-use-free",
       "source": "src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp.py",
       "scene": "FsdpGatherUseFree",
@@ -145,6 +163,7 @@
       "status": "done"
     },
     {
+      "number": "H19",
       "id": "pipeline-bubble",
       "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py",
       "scene": "PipelineBubble",
@@ -153,6 +172,7 @@
       "status": "done"
     },
     {
+      "number": "H20",
       "id": "activation-checkpointing-sawtooth",
       "source": "src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation.py",
       "scene": "ActivationCheckpointingSawtooth",
@@ -161,6 +181,7 @@
       "status": "done"
     },
     {
+      "number": "H21",
       "id": "prefill-decode-interference",
       "source": "src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode.py",
       "scene": "PrefillDecodeInterference",
@@ -169,6 +190,7 @@
       "status": "done"
     },
     {
+      "number": "H22",
       "id": "queueing-knee",
       "source": "src/hardware-engineering/05-serving-systems/scheduling_and_service_levels.py",
       "scene": "QueueingKnee",
@@ -177,6 +199,7 @@
       "status": "done"
     },
     {
+      "number": "H23",
       "id": "ecmp-collisions",
       "source": "src/hardware-engineering/06-hardware-landscape/cluster_networking.py",
       "scene": "EcmpCollisions",
@@ -185,6 +208,7 @@
       "status": "done"
     },
     {
+      "number": "H24",
       "id": "decode-crossover-batch",
       "source": "src/hardware-engineering/02-inference-optimisation/inference_arithmetic.py",
       "scene": "DecodeCrossoverBatch",
@@ -193,6 +217,7 @@
       "status": "done"
     },
     {
+      "number": "H25",
       "id": "matmul-shape-decides",
       "source": "src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators.py",
       "scene": "MatmulShapeDecides",
@@ -201,6 +226,7 @@
       "status": "done"
     },
     {
+      "number": "H26",
       "id": "memory-sweep-per-token",
       "source": "src/hardware-engineering/01-compute-fundamentals/memory_technology.py",
       "scene": "MemorySweepPerToken",
@@ -209,6 +235,7 @@
       "status": "done"
     },
     {
+      "number": "H27",
       "id": "loss-scaling-underflow",
       "source": "src/hardware-engineering/04-training-systems/mixed_precision_training.py",
       "scene": "LossScalingUnderflow",
@@ -217,6 +244,7 @@
       "status": "done"
     },
     {
+      "number": "H28",
       "id": "sparsity-patterns",
       "source": "src/hardware-engineering/02-inference-optimisation/pruning_and_sparsity.py",
       "scene": "SparsityPatterns",
@@ -225,6 +253,7 @@
       "status": "done"
     },
     {
+      "number": "H29",
       "id": "tensor-core-fragments",
       "source": "src/hardware-engineering/03-gpu-kernels/tensor_core_instructions.py",
       "scene": "TensorCoreFragments",
@@ -233,6 +262,7 @@
       "status": "done"
     },
     {
+      "number": "H30",
       "id": "threadblock-swizzle-order",
       "source": "src/hardware-engineering/03-gpu-kernels/swizzling.py",
       "scene": "ThreadblockSwizzleOrder",
@@ -241,6 +271,7 @@
       "status": "done"
     },
     {
+      "number": "H31",
       "id": "lora-multiplexing",
       "source": "src/hardware-engineering/05-serving-systems/multi_tenant_serving.py",
       "scene": "LoraMultiplexing",
@@ -249,6 +280,7 @@
       "status": "done"
     },
     {
+      "number": "H32",
       "id": "young-daly-interval",
       "source": "src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance.py",
       "scene": "YoungDalyInterval",
@@ -257,6 +289,7 @@
       "status": "done"
     },
     {
+      "number": "H33",
       "id": "tensor-parallel-split",
       "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py",
       "scene": "TensorParallelSplit",
@@ -265,11 +298,354 @@
       "status": "done"
     },
     {
+      "number": "H34",
       "id": "rdma-kernel-bypass",
       "source": "src/hardware-engineering/01-compute-fundamentals/interconnects.py",
       "scene": "RdmaKernelBypass",
       "gif": "gifs/hardware-engineering/01-compute-fundamentals/rdma-kernel-bypass.gif",
       "note": "hardware-engineering/01-compute-fundamentals/interconnects.md",
+      "status": "done"
+    },
+    {
+      "number": "T1",
+      "id": "bpe-merges",
+      "source": "src/theory/01-foundations/tokenisation.py",
+      "scene": "BpeMerges",
+      "gif": "gifs/theory/01-foundations/bpe-merges.gif",
+      "note": "theory/01-foundations/tokenisation.md",
+      "status": "done"
+    },
+    {
+      "number": "T2",
+      "id": "next-token-shifted-targets",
+      "source": "src/theory/01-foundations/language_modelling_objective.py",
+      "scene": "NextTokenShiftedTargets",
+      "gif": "gifs/theory/01-foundations/next-token-shifted-targets.gif",
+      "note": "theory/01-foundations/language-modelling-objective.md",
+      "status": "done"
+    },
+    {
+      "number": "T3",
+      "id": "transformer-forward-pass",
+      "source": "src/theory/02-architecture/transformer_overview.py",
+      "scene": "TransformerForwardPass",
+      "gif": "gifs/theory/02-architecture/transformer-forward-pass.gif",
+      "note": "theory/02-architecture/transformer-overview.md",
+      "status": "done"
+    },
+    {
+      "number": "T4",
+      "id": "self-attention-score-mask-blend",
+      "source": "src/theory/02-architecture/self_attention.py",
+      "scene": "SelfAttentionScoreMaskBlend",
+      "gif": "gifs/theory/02-architecture/self-attention-score-mask-blend.gif",
+      "note": "theory/02-architecture/self-attention.md",
+      "status": "done"
+    },
+    {
+      "number": "T5",
+      "id": "rope-rotation",
+      "source": "src/theory/02-architecture/positional_encoding.py",
+      "scene": "RopeRotation",
+      "gif": "gifs/theory/02-architecture/rope-rotation.gif",
+      "note": "theory/02-architecture/positional-encoding.md",
+      "status": "done"
+    },
+    {
+      "number": "T6",
+      "id": "backprop-chain-rule-graph",
+      "source": "src/theory/03-training/backpropagation.py",
+      "scene": "BackpropChainRuleGraph",
+      "gif": "gifs/theory/03-training/backprop-chain-rule-graph.gif",
+      "note": "theory/03-training/backpropagation.md",
+      "status": "done"
+    },
+    {
+      "number": "T7",
+      "id": "lora-low-rank-update",
+      "source": "src/theory/03-training/fine_tuning_and_peft.py",
+      "scene": "LoraLowRankUpdate",
+      "gif": "gifs/theory/03-training/lora-low-rank-update.gif",
+      "note": "theory/03-training/fine-tuning-and-peft.md",
+      "status": "done"
+    },
+    {
+      "number": "T8",
+      "id": "generation-loop-append",
+      "source": "src/theory/04-generation/autoregressive_generation_loop.py",
+      "scene": "GenerationLoopAppend",
+      "gif": "gifs/theory/04-generation/generation-loop-append.gif",
+      "note": "theory/04-generation/autoregressive-generation-loop.md",
+      "status": "done"
+    },
+    {
+      "number": "T9",
+      "id": "temperature-reshapes-distribution",
+      "source": "src/theory/04-generation/decoding_and_sampling.py",
+      "scene": "TemperatureReshapesDistribution",
+      "gif": "gifs/theory/04-generation/temperature-reshapes-distribution.gif",
+      "note": "theory/04-generation/decoding-and-sampling.md",
+      "status": "done"
+    },
+    {
+      "number": "T10",
+      "id": "constrained-decoding-mask",
+      "source": "src/theory/04-generation/structured_output_and_constrained_decoding.py",
+      "scene": "ConstrainedDecodingMask",
+      "gif": "gifs/theory/04-generation/constrained-decoding-mask.gif",
+      "note": "theory/04-generation/structured-output-and-constrained-decoding.md",
+      "status": "done"
+    },
+    {
+      "number": "T11",
+      "id": "induction-circuit-two-heads",
+      "source": "src/theory/06-interpretability/residual_stream_and_circuits.py",
+      "scene": "InductionCircuitTwoHeads",
+      "gif": "gifs/theory/06-interpretability/induction-circuit-two-heads.gif",
+      "note": "theory/06-interpretability/residual-stream-and-circuits.md",
+      "status": "done"
+    },
+    {
+      "number": "T12",
+      "id": "superposition-five-features-two-dims",
+      "source": "src/theory/06-interpretability/superposition_and_sparse_autoencoders.py",
+      "scene": "SuperpositionFiveFeaturesTwoDims",
+      "gif": "gifs/theory/06-interpretability/superposition-five-features-two-dims.gif",
+      "note": "theory/06-interpretability/superposition-and-sparse-autoencoders.md",
+      "status": "done"
+    },
+    {
+      "number": "T13",
+      "id": "embedding-lookup-and-unembed",
+      "source": "src/theory/01-foundations/embeddings_and_unembedding.py",
+      "scene": "EmbeddingLookupAndUnembed",
+      "gif": "gifs/theory/01-foundations/embedding-lookup-and-unembed.gif",
+      "note": "theory/01-foundations/embeddings-and-unembedding.md",
+      "status": "done"
+    },
+    {
+      "number": "T14",
+      "id": "seq2seq-bottleneck-to-attention",
+      "source": "src/theory/01-foundations/before_transformers.py",
+      "scene": "Seq2seqBottleneckToAttention",
+      "gif": "gifs/theory/01-foundations/seq2seq-bottleneck-to-attention.gif",
+      "note": "theory/01-foundations/before-transformers.md",
+      "status": "done"
+    },
+    {
+      "number": "T15",
+      "id": "residual-stream-read-write",
+      "source": "src/theory/02-architecture/normalisation_and_residuals.py",
+      "scene": "ResidualStreamReadWrite",
+      "gif": "gifs/theory/02-architecture/residual-stream-read-write.gif",
+      "note": "theory/02-architecture/normalisation-and-residuals.md",
+      "status": "done"
+    },
+    {
+      "number": "T16",
+      "id": "mask-full-vs-causal",
+      "source": "src/theory/02-architecture/encoder_decoder_models.py",
+      "scene": "MaskFullVsCausal",
+      "gif": "gifs/theory/02-architecture/mask-full-vs-causal.gif",
+      "note": "theory/02-architecture/encoder-decoder-models.md",
+      "status": "done"
+    },
+    {
+      "number": "T17",
+      "id": "moe-top-k-routing",
+      "source": "src/theory/02-architecture/mixture_of_experts.py",
+      "scene": "MoeTopKRouting",
+      "gif": "gifs/theory/02-architecture/moe-top-k-routing.gif",
+      "note": "theory/02-architecture/mixture-of-experts.md",
+      "status": "done"
+    },
+    {
+      "number": "T18",
+      "id": "softmax-budget-dilution",
+      "source": "src/theory/02-architecture/context_window_behaviour.py",
+      "scene": "SoftmaxBudgetDilution",
+      "gif": "gifs/theory/02-architecture/softmax-budget-dilution.gif",
+      "note": "theory/02-architecture/context-window-behaviour.md",
+      "status": "done"
+    },
+    {
+      "number": "T19",
+      "id": "signal-through-50-layers",
+      "source": "src/theory/03-training/initialisation_and_stability.py",
+      "scene": "SignalThrough50Layers",
+      "gif": "gifs/theory/03-training/signal-through-50-layers.gif",
+      "note": "theory/03-training/initialisation-and-stability.md",
+      "status": "done"
+    },
+    {
+      "number": "T20",
+      "id": "adam-per-weight-steps",
+      "source": "src/theory/03-training/optimisers_and_schedules.py",
+      "scene": "AdamPerWeightSteps",
+      "gif": "gifs/theory/03-training/adam-per-weight-steps.gif",
+      "note": "theory/03-training/optimisers-and-schedules.md",
+      "status": "done"
+    },
+    {
+      "number": "T21",
+      "id": "contrastive-in-batch-negatives",
+      "source": "src/theory/03-training/embedding_model_training.py",
+      "scene": "ContrastiveInBatchNegatives",
+      "gif": "gifs/theory/03-training/contrastive-in-batch-negatives.gif",
+      "note": "theory/03-training/embedding-model-training.md",
+      "status": "done"
+    },
+    {
+      "number": "T22",
+      "id": "top-p-truncate-renormalise",
+      "source": "src/theory/04-generation/decoding_and_sampling.py",
+      "scene": "TopPTruncateRenormalise",
+      "gif": "gifs/theory/04-generation/top-p-truncate-renormalise.gif",
+      "note": "theory/04-generation/decoding-and-sampling.md",
+      "status": "done"
+    },
+    {
+      "number": "T23",
+      "id": "rag-pipeline-flow",
+      "source": "src/theory/05-capabilities/retrieval_augmented_generation.py",
+      "scene": "RagPipelineFlow",
+      "gif": "gifs/theory/05-capabilities/rag-pipeline-flow.gif",
+      "note": "theory/05-capabilities/retrieval-augmented-generation.md",
+      "status": "done"
+    },
+    {
+      "number": "T24",
+      "id": "tool-call-round-trip",
+      "source": "src/theory/05-capabilities/tool_use_and_function_calling.py",
+      "scene": "ToolCallRoundTrip",
+      "gif": "gifs/theory/05-capabilities/tool-call-round-trip.gif",
+      "note": "theory/05-capabilities/tool-use-and-function-calling.md",
+      "status": "done"
+    },
+    {
+      "number": "T25",
+      "id": "activation-patching-clean-to-corrupted",
+      "source": "src/theory/06-interpretability/probing_patching_and_steering.py",
+      "scene": "ActivationPatchingCleanToCorrupted",
+      "gif": "gifs/theory/06-interpretability/activation-patching-clean-to-corrupted.gif",
+      "note": "theory/06-interpretability/probing-patching-and-steering.md",
+      "status": "done"
+    },
+    {
+      "number": "T26",
+      "id": "watermark-green-list",
+      "source": "src/theory/08-safety/watermarking_and_provenance.py",
+      "scene": "WatermarkGreenList",
+      "gif": "gifs/theory/08-safety/watermark-green-list.gif",
+      "note": "theory/08-safety/watermarking-and-provenance.md",
+      "status": "done"
+    },
+    {
+      "number": "T27",
+      "id": "sinusoidal-clock-hands",
+      "source": "src/theory/02-architecture/positional_encoding.py",
+      "scene": "SinusoidalClockHands",
+      "gif": "gifs/theory/02-architecture/sinusoidal-clock-hands.gif",
+      "note": "theory/02-architecture/positional-encoding.md",
+      "status": "done"
+    },
+    {
+      "number": "T28",
+      "id": "feed-forward-expand-contract",
+      "source": "src/theory/02-architecture/feed_forward_and_activations.py",
+      "scene": "FeedForwardExpandContract",
+      "gif": "gifs/theory/02-architecture/feed-forward-expand-contract.gif",
+      "note": "theory/02-architecture/feed-forward-and-activations.md",
+      "status": "done"
+    },
+    {
+      "number": "T29",
+      "id": "sliding-window-reach",
+      "source": "src/theory/02-architecture/long_context_attention_variants.py",
+      "scene": "SlidingWindowReach",
+      "gif": "gifs/theory/02-architecture/sliding-window-reach.gif",
+      "note": "theory/02-architecture/long-context-attention-variants.md",
+      "status": "done"
+    },
+    {
+      "number": "T30",
+      "id": "image-patches-to-tokens",
+      "source": "src/theory/02-architecture/multimodal_architectures.py",
+      "scene": "ImagePatchesToTokens",
+      "gif": "gifs/theory/02-architecture/image-patches-to-tokens.gif",
+      "note": "theory/02-architecture/multimodal-architectures.md",
+      "status": "done"
+    },
+    {
+      "number": "T31",
+      "id": "masked-diffusion-unmasking",
+      "source": "src/theory/02-architecture/alternative_sequence_models.py",
+      "scene": "MaskedDiffusionUnmasking",
+      "gif": "gifs/theory/02-architecture/masked-diffusion-unmasking.gif",
+      "note": "theory/02-architecture/alternative-sequence-models.md",
+      "status": "done"
+    },
+    {
+      "number": "T32",
+      "id": "chinchilla-budget-split",
+      "source": "src/theory/03-training/scaling_laws.py",
+      "scene": "ChinchillaBudgetSplit",
+      "gif": "gifs/theory/03-training/chinchilla-budget-split.gif",
+      "note": "theory/03-training/scaling-laws.md",
+      "status": "done"
+    },
+    {
+      "number": "T33",
+      "id": "grpo-group-baseline",
+      "source": "src/theory/03-training/reinforcement_learning_for_reasoning.py",
+      "scene": "GrpoGroupBaseline",
+      "gif": "gifs/theory/03-training/grpo-group-baseline.gif",
+      "note": "theory/03-training/reinforcement-learning-for-reasoning.md",
+      "status": "done"
+    },
+    {
+      "number": "T34",
+      "id": "forgetting-and-replay",
+      "source": "src/theory/03-training/catastrophic_forgetting.py",
+      "scene": "ForgettingAndReplay",
+      "gif": "gifs/theory/03-training/forgetting-and-replay.gif",
+      "note": "theory/03-training/catastrophic-forgetting.md",
+      "status": "done"
+    },
+    {
+      "number": "T35",
+      "id": "self-consistency-voting",
+      "source": "src/theory/04-generation/reasoning_models_and_test_time_compute.py",
+      "scene": "SelfConsistencyVoting",
+      "gif": "gifs/theory/04-generation/self-consistency-voting.gif",
+      "note": "theory/04-generation/reasoning-models-and-test-time-compute.md",
+      "status": "done"
+    },
+    {
+      "number": "T36",
+      "id": "context-policies-keep-clear-compact",
+      "source": "src/theory/05-capabilities/context_engineering_and_memory.py",
+      "scene": "ContextPoliciesKeepClearCompact",
+      "gif": "gifs/theory/05-capabilities/context-policies-keep-clear-compact.gif",
+      "note": "theory/05-capabilities/context-engineering-and-memory.md",
+      "status": "done"
+    },
+    {
+      "number": "T37",
+      "id": "attribution-graph-intervention",
+      "source": "src/theory/06-interpretability/attribution_graphs.py",
+      "scene": "AttributionGraphIntervention",
+      "gif": "gifs/theory/06-interpretability/attribution-graph-intervention.gif",
+      "note": "theory/06-interpretability/attribution-graphs.md",
+      "status": "done"
+    },
+    {
+      "number": "T38",
+      "id": "prompt-injection-plan-then-execute",
+      "source": "src/theory/08-safety/jailbreaks_and_prompt_injection.py",
+      "scene": "PromptInjectionPlanThenExecute",
+      "gif": "gifs/theory/08-safety/prompt-injection-plan-then-execute.gif",
+      "note": "theory/08-safety/jailbreaks-and-prompt-injection.md",
       "status": "done"
     }
   ]

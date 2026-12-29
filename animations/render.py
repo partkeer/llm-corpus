@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Render animations from manifest.json into looping GIFs.
 
-    python animations/render.py kv-caching-with-vs-without     # one animation
-    python animations/render.py --all                          # every animation in the manifest
+    python animations/render.py kv-caching-with-vs-without     # one animation, by id
+    python animations/render.py H1 T4                          # or by plan number
+    python animations/render.py --all                          # every animation that has been built
     python animations/render.py --list                         # show what exists
     python animations/render.py <id> --draft                   # quick low-resolution check
+
+Plan numbers are H1 to H34 for the hardware-engineering track (PLAN-hardware.md) and T1 to T38
+for the theory track (PLAN-theory.md).
 
 Pipeline: Manim renders a lossless video into a temporary folder, ffmpeg turns it into a GIF
 with its own colour palette, and gifsicle (if installed) shrinks the result. Only the GIF is
@@ -67,14 +71,14 @@ def render(entry, draft=False, keep_mp4=False):
             run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", backdrop, "-i", str(mov),
                  "-filter_complex", "[0][1]overlay=shortest=1,format=yuv420p", str(gif.with_suffix(".mp4"))])
 
-    print(f"{entry['id']}: {gif.relative_to(ROOT)}  {gif.stat().st_size / 1e6:.2f} MB")
+    print(f"{entry['number']} {entry['id']}: {gif.relative_to(ROOT)}  {gif.stat().st_size / 1e6:.2f} MB")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("ids", nargs="*", help="animation ids from manifest.json")
-    parser.add_argument("--all", action="store_true", help="render every animation")
-    parser.add_argument("--list", action="store_true", help="list animation ids and exit")
+    parser.add_argument("ids", nargs="*", help="animation ids or plan numbers (H1, T4) from manifest.json")
+    parser.add_argument("--all", action="store_true", help="render every animation that is not still planned")
+    parser.add_argument("--list", action="store_true", help="list plan numbers, ids, status and notes, then exit")
     parser.add_argument("--draft", action="store_true", help="render at GIF size without supersampling")
     parser.add_argument("--keep-mp4", action="store_true", help="also keep the MP4 next to the GIF")
     args = parser.parse_args()
@@ -82,13 +86,19 @@ def main():
     entries = json.loads(MANIFEST.read_text())["animations"]
     if args.list:
         for e in entries:
-            print(f"{e['id']:45s} {e['status']:8s} {e['note']}")
+            print(f"{e['number']:4s} {e['id']:45s} {e['status']:8s} {e['note']}")
         return
     by_id = {e["id"]: e for e in entries}
-    unknown = [i for i in args.ids if i not in by_id]
+    by_number = {e["number"]: e["id"] for e in entries}
+    ids = [by_number.get(i.upper(), i) for i in args.ids]       # a plan number such as H1 stands for its id
+    unknown = [i for i in ids if i not in by_id]
     if unknown:
         sys.exit(f"Unknown animation id(s): {', '.join(unknown)}. Use --list to see the valid ones.")
-    chosen = entries if args.all else [by_id[i] for i in args.ids]
+    not_built = [i for i in ids if by_id[i]["status"] == "planned"]
+    if not_built:
+        sys.exit(f"Not built yet (status is planned): {', '.join(not_built)}.")
+    # --all skips planned entries, which are listed in the manifest before their source exists.
+    chosen = [e for e in entries if e["status"] != "planned"] if args.all else [by_id[i] for i in ids]
     if not chosen:
         parser.error("give one or more ids, or --all")
     for entry in chosen:
