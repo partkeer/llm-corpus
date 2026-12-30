@@ -35,6 +35,10 @@ The loop itself is animated in [Autoregressive generation loop](autoregressive-g
 - For example, take the start "The" ([Hugging Face: How to generate text](https://huggingface.co/blog/how-to-generate)). Greedy picks "nice" (0.5) and then "woman" (0.4), an overall probability of $0.5 \times 0.4 = 0.20$. Two beams also keep "dog" (0.4), which leads to "has" (0.9). That sequence scores $0.4 \times 0.9 = 0.36$, so it wins.
 - It suits tasks where the output is tightly tied to the input, such as speech recognition or image captioning ([Hugging Face generation guide](https://huggingface.co/docs/transformers/generation_strategies)).
 
+![Diagram: probability flowing from the word The to two choices of first word and then of second word. Nice takes 0.5 of it, and woman takes 0.4 of that, which leaves 0.20 for the pair. Dog takes 0.4, and has takes 0.9 of that, which leaves 0.36](../../visuals/diagrams/theory/04-generation/beam-search-tree.svg)
+
+Diagram: the example above with every height to scale, so a taller box is a more likely piece of text. Greedy search takes the taller box at the first step, and never sees that "dog has" (yellow) ends up taller than "nice woman". "Other words" stands for many words, each less likely than the one shown. Their shares are what is left over (my arithmetic). Source: [decoding_and_sampling_diagrams.py](../../visuals/src/theory/04-generation/decoding_and_sampling_diagrams.py).
+
 ### Why maximising probability fails for open-ended text
 
 [Holtzman et al. (2020)](https://arxiv.org/pdf/1904.09751) showed that the most probable text is often bland and repetitive:

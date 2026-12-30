@@ -130,7 +130,11 @@ Anthropic's post gives useful names to the two directions.
 | Effect on cost | More output tokens | Cost multiplied by the number of attempts |
 | Main weakness | An early mistake can carry through | Needs a way to pick the winner |
 
-Two data points from the same post:
+![Diagram: twelve steps of thinking spent in four ways. One long chain takes 12 steps of waiting. Three chains of four steps followed by a vote take 4. Three chains followed by a verifier take 4 steps and 1 check. A tree checked after each step takes 4 steps and 4 checks. All four pay for 12 steps](../../visuals/diagrams/theory/04-generation/serial-and-parallel.svg)
+
+Diagram: four ways to spend the same twelve steps before giving an answer (yellow). Each dot is a stretch of thinking tokens, and violet bars are a verifier. Attempts side by side shorten the wait but not the bill. Hollow dots are steps the verifier dropped, which are still paid for. The numbers are made up, and attempts are assumed to run at the same time. Source: [reasoning_models_and_test_time_compute_diagrams.py](../../visuals/src/theory/04-generation/reasoning_models_and_test_time_compute_diagrams.py).
+
+Two data points from Anthropic's post:
 
 - **Serial returns diminish.** Accuracy on maths questions "improves logarithmically" with the number of thinking tokens. In plain terms, each doubling of thinking buys roughly the same fixed gain, so each extra point costs more than the last.
 - **Parallel adds on top.** With the equivalent of 256 independent samples and a learned scoring model, the model reached 84.8% on a graduate-level science benchmark.

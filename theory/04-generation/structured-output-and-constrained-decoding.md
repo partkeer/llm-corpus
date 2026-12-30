@@ -300,6 +300,10 @@ What constrained decoding does:
 
 So A-outputs appear 60% of the time when they should appear 13% of the time. The output is always valid, but it is over-sampling the model's least confident region.
 
+![Diagram: the model starts with A 60% of the time and with B 40% of the time. Only 10% of what follows A is valid, and all of what follows B. Two bars compare the mix of valid outputs: the model wants 13% A and 87% B, and the mask gives 60% A and 40% B](../../visuals/diagrams/theory/04-generation/mask-distortion.svg)
+
+Diagram: the worked example above, with every height to scale. Most of branch A (yellow) leads to invalid text, so A deserves only a thin slice of the valid outputs. The mask lets A through at the first token and only then steers it to a valid ending. A therefore keeps its full 60%. Source: [structured_output_and_constrained_decoding_diagrams.py](../../visuals/src/theory/04-generation/structured_output_and_constrained_decoding_diagrams.py).
+
 [Park et al. (2024)](https://arxiv.org/abs/2405.21047) name the goal of sampling from the correct distribution **grammar-aligned decoding**, and show that ordinary constrained decoding can produce outputs "with likelihoods that are not proportional to the ones given by the LLM". Their fix uses earlier samples to estimate how likely each prefix is to end validly.
 
 In practice the distortion is small when the model already intends to follow the format, which is why describing the format in the prompt matters.

@@ -60,6 +60,10 @@ Plotting accuracy against confidence gives a **reliability diagram**. A calibrat
 
 **Expected calibration error (ECE)** condenses this to one number: the gap between confidence and accuracy in each bin, averaged with each bin weighted by how many predictions fall in it. Zero is perfect.
 
+![Diagram: two plots of how often a model is right against the confidence it states. In the first, a calibrated model follows the diagonal and an overconfident one lies well below it. In the second, temperature scaling moves the overconfident model's points sideways to the diagonal](../../visuals/diagrams/theory/04-generation/reliability-diagram.svg)
+
+Diagram: left, two simulated models. The gap between a point and the diagonal is the error in that bin: when the overconfident model says 85%, it is right 68% of the time (yellow). Right, the repair described next. It changes the stated confidence and not the answers, so each point moves sideways, almost onto the diagonal. The numbers come from the code in [Seeing it in numbers](#seeing-it-in-numbers). Only bins above 50% are drawn, but the errors count all of them. Source: [logprobs_calibration_and_uncertainty_diagrams.py](../../visuals/src/theory/04-generation/logprobs_calibration_and_uncertainty_diagrams.py).
+
 ### A simple repair: temperature scaling
 
 Guo et al. found that modern deep networks were poorly calibrated, mostly overconfident, and that one fix worked surprisingly well: divide the logits by a single number $T$, chosen on held-out data, before the softmax.
@@ -138,6 +142,10 @@ Kadavath et al. studied two forms:
 3. Compute the entropy over **groups**, not over strings.
 
 If the model says "Paris", "It's Paris" and "The capital is Paris", that is one meaning and the entropy is zero. If it names a different city each time, entropy is high.
+
+![Diagram: two sets of ten differently worded answers, outlined by meaning. Ten ways of saying Paris make one group, and five cities make five groups of two. Entropy by wording is 2.30 for both sets. Entropy by meaning is 0.00 for the first and 1.61 for the second](../../visuals/diagrams/theory/04-generation/semantic-entropy.svg)
+
+Diagram: ten sampled answers to "What is the capital of France?", twice. Counting wordings gives the same entropy both times, because all ten differ. Counting groups with one meaning (yellow) separates a model that keeps agreeing with itself from one that is guessing. The answers are made up, and the four entropies are those printed by the code below. Source: [logprobs_calibration_and_uncertainty_diagrams.py](../../visuals/src/theory/04-generation/logprobs_calibration_and_uncertainty_diagrams.py).
 
 Across 30 combinations of task and model, semantic entropy separated correct from incorrect answers with an AUROC of 0.790, against 0.691 for plain entropy and 0.698 for P(True). (AUROC is 0.5 for a useless detector and 1.0 for a perfect one.)
 
