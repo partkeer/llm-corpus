@@ -49,6 +49,10 @@ Two additions matter most for LLMs.
 
 **Matrix tiles (AMX).** AMX adds eight two-dimensional registers called tiles. Each holds up to 16 rows of 64 bytes: 64 8-bit integers or 32 16-bit floats per row. One instruction multiplies two tiles and accumulates into a third. It supports 8-bit integers and the bfloat16 format, with 16-bit floats added later. In effect it is a small tensor core inside the CPU.
 
+![Diagram: the multiplications done by one instruction, drawn as areas on one scale. Ordinary code does 1 pair of numbers. VNNI does 64 pairs of bytes and adds them in fours into 16 totals. AMX does 16,384 pairs, arranged as 16 × 16 results of 64 pairs each](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/vector-lanes.svg)
+
+Diagram: the multiplications in one instruction, with areas to scale. VNNI's 64 pairs (yellow) are only one of the 256 squares that AMX fills. The AMX count is my arithmetic for full tiles of 8-bit integers: 16 × 16 results of 64 pairs is 16,384. It is not a comparison of speed, since the largest AMX multiplication takes 16 cycles ([Wikipedia](https://en.wikipedia.org/wiki/Advanced_Matrix_Extensions)). Source: [cpu_inference_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/cpu_inference_diagrams.py).
+
 Arm's equivalents are SME for matrices and libraries such as [KleidiAI](https://github.com/ARM-software/kleidiai), a set of small tuned routines for AI workloads on Arm CPUs covering NEON, SVE and SME.
 
 One historical caveat: on some older Intel chips, using 512-bit instructions made the processor lower its clock speed, which could cancel the gain. Wikipedia's AVX-512 article notes this applied mostly to designs before Ice Lake.

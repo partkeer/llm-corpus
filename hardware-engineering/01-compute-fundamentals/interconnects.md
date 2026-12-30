@@ -106,6 +106,10 @@ Walking through it:
 5. For the 100 GB message latency vanishes. The 25 Gb Ethernet link needs 32 seconds, NVLink 0.2 seconds.
 6. The second loop finds the message size where the two terms are equal. Below it, shave latency. Above it, buy bandwidth.
 
+![Diagram: transfer time against message size for the five links, both on logarithmic scales. Every line is flat for small messages and then climbs steadily. A dot marks the bend in each, from 63 kB on PCIe to 800 kB on eight InfiniBand ports. For large messages the lines form three groups: NVLink and eight ports are fastest, then PCIe and one port, then 25 Gb Ethernet with TCP](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/transfer-time-by-size.svg)
+
+Diagram: each line is flat while the fixed delay decides the time, and climbs once the bandwidth does. The dots (yellow) mark the size at which the two take equally long. To the left of a dot more bandwidth buys little, and to the right a shorter delay buys little. The heights of the flat parts come from the made-up latencies in the code, so the dots would move with real ones. Source: [interconnects_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py).
+
 The lesson: tensor-parallel layers send many medium-sized messages every layer, so they need both numbers to be good. That is why they stay on NVLink.
 
 ## The ladder of links
@@ -118,6 +122,10 @@ The lesson: tensor-parallel layers send many medium-sized messages every layer, 
 | Ethernet with RoCE | Server to server | A data hall and beyond | 50 to 100 GB/s per port |
 
 Sources for the bandwidth column: [PCI Express](https://en.wikipedia.org/wiki/PCI_Express), the [scaling book](https://jax-ml.github.io/scaling-book/gpus/) and [InfiniBand](https://en.wikipedia.org/wiki/InfiniBand).
+
+![Diagram: two servers, each with a CPU, two GPUs, two network cards and an NVLink switch, joined by an InfiniBand network. Thick NVLink bars of 450 GB/s join the GPUs to their switch. Thin PCIe lines of 63 GB/s join the CPU, the GPUs and the network cards. Each network card has a port of 50 GB/s. The GPUDirect route runs from a GPU in server 1 to its network card, across the network, and through a network card in server 2 to a GPU there](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/server-link-map.svg)
+
+Diagram: the thickness of a link is its one-way bandwidth, to scale. Two GPUs in one server talk through the NVLink switch. Two GPUs in different servers have only the thin links. The best route between them (yellow) goes from GPU to network card without passing the CPU, which a later section calls GPUDirect. Two of a server's eight GPUs are drawn, and the PCIe tree is simplified. Source: [interconnects_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py).
 
 ## PCIe: the motherboard link
 
@@ -230,6 +238,10 @@ The finer tool slows the one sender causing the problem.
 
 This scheme is called DCQCN, and [Broadcom's congestion-control paper](https://docs.broadcom.com/doc/NCC-WP1XX) describes the family. The intent is that ECN acts first and PFC is the safety net.
 
+![Diagram: a sender, a switch with a six-slot queue and a receiver, drawn three times. With credits, the switch reports room for two packets and the sender sends two. With ECN, a marked packet reaches the receiver, a notice goes back, and the heavy flow slows while the other carries on. With PFC, the switch sends a pause and both flows stop](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/avoiding-lost-packets.svg)
+
+Diagram: three ways to stop a switch's queue overflowing, each with its own warning to the sender (yellow). InfiniBand's credits say how much fits before anything is sent. On Ethernet, ECN slows the flow that causes the queue. If the queue still grows, PFC pauses every flow in the class. The queue sizes are made up, and the credits on the second link are left out. Source: [interconnects_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py).
+
 ### What goes wrong
 
 Microsoft's paper on running RoCE at scale is a catalogue of failure modes ([Guo et al., 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/rdma_sigcomm2016.pdf)):
@@ -285,6 +297,10 @@ The rule of thumb that follows:
 A pluggable module sits at the edge of a switch. The electrical signal has to cross the circuit board to reach it, losing strength on the way.
 
 **Co-packaged optics** move the light converter next to the switch chip. NVIDIA's figures: electrical loss falls from 22 dB to about 4 dB, and power from "often 30W per interface" to as low as 9 W ([NVIDIA, 2025](https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/)). These are vendor claims.
+
+![Diagram: two network switches seen from the side. In the pluggable one, the electrical path runs from the switch chip through the circuit board to a converter at the edge, with up to 22 dB lost and often 30 W used. In the co-packaged one, the converter sits beside the chip in the same package, the path is short, about 4 dB is lost, and power is as low as 9 W](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/optics-beside-the-chip.svg)
+
+Diagram: two switches from the side, not to scale. In a pluggable design the signal crosses the circuit board before it becomes light. Moving the converter beside the chip shortens the electrical path (yellow), so less of the signal is lost and less power is needed. Fibre covers the rest of the distance. The figures are NVIDIA's own, and the watts are for one connection. Source: [interconnects_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py).
 
 The drawback is serviceability. A failed pluggable is swapped in minutes. A failed optical engine inside the switch package is not, as the [co-packaged optics](https://en.wikipedia.org/wiki/Co-packaged_optics) article notes.
 

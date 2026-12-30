@@ -40,6 +40,10 @@ All the products below are built from three ways of storing a bit.
 
 One comparison gives the scale: DRAM answers an access in about 16 ns, while a fast type of NAND takes about 25 µs to return the first byte of a page, over a thousand times longer ([Eyes on Flash, 2026](https://eyesonflash.com/storage-for-ai/high-bandwidth-flash/)).
 
+![Diagram: three ways to store one bit, each above an equal patch of silicon. SRAM uses six transistors and fits under 6 bits in the patch. DRAM uses one transistor and a capacitor and fits 100 bits. Flash traps charge inside one transistor and fits over 150 bits](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/three-cells.svg)
+
+Diagram: one cell of each kind, enlarged at the top and to scale below (yellow). Fewer parts per bit leave room for more bits, but access is slower. Areas are from [Zahoor et al. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7176808/), Table 1, measured in the smallest feature a factory can make, so they compare designs and not products. The counts are my arithmetic. The flash is 3D NAND, storing one bit per cell. Source: [memory_technology_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py).
+
 ## The DRAM families
 
 The same DRAM cell is packaged in several ways. A [JEDEC presentation](https://www.jedec.org/sites/default/files/Final_Kos_Gitchev_LPDDR_GDDR_HBM_Auto_AI_Applications_v3.pdf) compares them per device:
@@ -65,6 +69,10 @@ HBM is what sits next to nearly every datacentre AI chip.
 - Vertical connections called **through-silicon vias** (TSVs) pass through the dies, so data travels straight up and down the stack instead of around the edges ([Micron](https://www.micron.com/products/memory/hbm/hbm4)).
 - The stack sits right beside the processor on a shared base, which the JEDEC presentation calls 2.5D manufacturing. The short distance is what allows thousands of connections.
 - A base die at the bottom of the stack handles the interface. In Samsung's HBM4 it is made on a 4 nm logic process, not a memory process.
+
+![Diagram: a side view. A stack of 12 memory dies on a base die stands beside a processor, both on a shared base and under one cooler. Wires run down through the dies, across the shared base and up into the processor. An ordinary memory module stands further away on the circuit board](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/hbm-cross-section.svg)
+
+Diagram: the yellow line follows one data wire: straight down the stack, a short way across the shared base, and up into the processor. The eight wires drawn stand for 1,024, or 2,048 in HBM4. An ordinary DDR5 module, drawn for contrast, has 64 and sits further away ([Micron](https://assets.micron.com/adobe/assets/urn:aaid:aem:5902f17e-8bde-4246-971c-8d7f274c6b1a/original/as/ddr5-key-module-features-wp-client.pdf)). Solder joints and the outer package are left out. Source: [memory_technology_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py).
 
 The cost is in the manufacturing. Stacking, drilling and bonding are far harder than making ordinary DRAM. JEDEC's summary of HBM is low area and power, at higher cost.
 
@@ -214,6 +222,10 @@ Status in late 2026: SK hynix and Sandisk published the first specification thro
 | KV cache of paused conversations | Minutes apart | Host DRAM, CXL memory |
 | Rarely used caches and weights of idle models | Occasional | Flash storage |
 | Checkpoints and datasets | Bulk, infrequent | Flash and disk storage |
+
+![Diagram: memories from closest to the arithmetic to furthest, with the data kept in each. Registers and SRAM hold the values being computed, used constantly. HBM holds model weights and active KV caches, used every token. Host DRAM holds paused KV caches, used minutes apart. Flash and disk hold rarely used caches, idle models, checkpoints and datasets](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/where-data-lives.svg)
+
+Diagram: data that is needed more often is kept closer to the arithmetic. The KV cache (yellow) shows this best, because it can sit in three places. It is in HBM while a conversation is active, moves to host DRAM when the conversation pauses, and ends up in flash if it is rarely used. Not shown: some specialised chips keep the weights in on-chip SRAM. The boxes are not to scale. Source: [memory_technology_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py).
 
 ## Trade-offs
 

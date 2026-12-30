@@ -116,6 +116,10 @@ Walking through it:
 
 The count is a model, not a measurement. Real kernels have overheads, and the KV cache adds memory traffic during generation.
 
+![Diagram: two full-width bars showing how one layer's arithmetic is divided. For one token, attention projections take 19.2% and the feed-forward block 80.7%. For a prompt of 4,096 tokens, projections take 16.6%, attention scores and mixing 13.3% and the feed-forward block 69.9%. Everything else is a sliver at the right-hand end, 0.03% and 0.16%](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/where-the-arithmetic-goes.svg)
+
+Diagram: the output above, drawn to scale. The feed-forward block (yellow) does most of the work in both cases. Attention scores and mixing are too small to show for one token. The mark at the right-hand end points to everything else, which is about one pixel wide even in the second bar. The bars show shares, not totals: the prompt needs about 4,700 times as many operations (my arithmetic). Source: [matrix_multiplication_on_accelerators_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators_diagrams.py).
+
 ## Shape decides the bottleneck
 
 The NVIDIA guide gives the rule. For $A$ of size $M \times K$ and $B$ of size $K \times N$, the operations per byte simplify to
@@ -189,6 +193,10 @@ The same idea applies with different levels of memory:
 | Blocks sized for the level-2 cache | Tiles sized for an SM's shared memory |
 | Packing into contiguous buffers | Loading tiles into shared memory, arranged to avoid conflicts |
 | Micro-kernel in vector registers | Tensor-core instructions on register fragments |
+
+![Diagram: two columns, a CPU and a GPU, with the same three steps. One piece of a matrix in main memory is copied to a small memory near the arithmetic: the level-2 cache or an SM's shared memory. Parts of the copy then go to registers and on to a vector instruction or a tensor core](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/cpu-and-gpu-levels.svg)
+
+Diagram: follow one piece of the matrix (yellow) downwards. On both machines it is copied to a smaller, faster memory, and small parts of the copy feed the arithmetic. Only the names differ. The drawing is not to scale. It shows one of the two matrices, and leaves out the results, which travel back up the same way. Source: [matrix_multiplication_on_accelerators_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators_diagrams.py).
 
 Each step has its own note: [tiling for matrix multiplication](../03-gpu-kernels/tiling-for-matrix-multiplication.md), [swizzling](../03-gpu-kernels/swizzling.md) and [tensor core instructions](../03-gpu-kernels/tensor-core-instructions.md).
 

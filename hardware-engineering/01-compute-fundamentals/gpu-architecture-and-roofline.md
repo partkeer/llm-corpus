@@ -38,6 +38,10 @@ Memory comes in levels. The closer to the compute units, the faster and smaller 
 
 The newer B200 has 148 SMs, 126 MB of L2, 192 GB of HBM and about 8 TB/s of HBM bandwidth.
 
+![Diagram: a map of an H100. On the left, one SM enlarged: 4 tensor cores, 128 CUDA cores, 256 kB of registers and 256 kB of shared memory. In the middle, the chip with its grid of 132 SMs, joined to 50 MB of L2 cache at 5.5 TB/s. On the right, outside the chip, 80 GB of HBM, joined to the L2 cache by a narrower path of 3.35 TB/s](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/inside-the-gpu.svg)
+
+Diagram: the memories are blue and the arithmetic units grey. The two solid paths are to scale: each is as thick as it is fast. The path from HBM (yellow) is the narrower one, and all the weights come through it. The boxes are not to scale: HBM holds 1,600 times as much as the L2 cache (my arithmetic). One step breaks the pattern: registers and shared memory are the same size. Source: [gpu_architecture_and_roofline_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/gpu_architecture_and_roofline_diagrams.py).
+
 Key point: weights and caches live in HBM. To use them, bytes must travel from HBM to the compute units. That trip has a speed limit, the **memory bandwidth**.
 
 ## Part 2: the roofline model

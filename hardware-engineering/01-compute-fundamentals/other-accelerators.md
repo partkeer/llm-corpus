@@ -199,6 +199,10 @@ Walking through it:
 
 This uses headline figures in mixed formats. It shows the shape of the differences, not a ranking.
 
+![Diagram: seven chips placed by memory per chip and by how fast it can be read, both on logarithmic scales. Four HBM chips sit close together, from 80 to 288 GB and 3 to 9 TB/s. The Cerebras wafer has 44 GB but reads it at 21,000 TB/s. The Groq chip has only 0.23 GB, at 80 TB/s. The Apple laptop chip has 128 GB at 0.6 TB/s. A line at 40 GB separates the Groq chip from the other six](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/capacity-and-bandwidth.svg)
+
+Diagram: the same seven chips by the size and the speed of their memory. The four HBM chips (blue) form one small group, and the other designs lie far from it. A 40 GB model (yellow) fits on any one chip to the right of the line, but has to be spread over 174 of Groq's. One mark up is a factor of 100, one mark across a factor of 10. Source: [other_accelerators_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/other_accelerators_diagrams.py).
+
 ## Trade-offs
 
 | Family | Strength | Weakness |

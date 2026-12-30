@@ -135,6 +135,10 @@ Relative step is $2^{-f}$ and decimal digits are derived from it (my arithmetic)
 | FP4 E2M1 | 1 + 2 + 1 | 1 | $0.5$ | 8 magnitudes in total | Only with block scaling |
 | INT8 | Two's complement | None | Even spacing | 256 levels | Quantised inference |
 
+![Diagram: seven number formats, one cell per bit, coloured by sign, exponent and fraction. FP32 has 1 + 8 + 23 bits, BF16 1 + 8 + 7, FP16 1 + 5 + 10, FP8 E4M3 1 + 4 + 3, FP8 E5M2 1 + 5 + 2, FP4 E2M1 1 + 2 + 1, and INT8 has 8 bits for a whole number. Beside each is its largest value and the size of its steps](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/bit-layouts.svg)
+
+Diagram: exponent bits (yellow) buy range, and fraction bits (blue) buy detail. On the right is what each format gets: the largest value, and the gap to the next value as a share of the number. BF16 is FP32 without its last 16 bits, so it keeps the range but loses detail. FP16 gives more bits to detail and fewer to range. INT8 has no exponent and needs a separate scale. Source: [number_formats_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/number_formats_diagrams.py).
+
 Notes on individual formats:
 
 - **BF16 is FP32 with the last 16 fraction bits removed.** It keeps all 8 exponent bits. [Kalamkar et al. (2019)](https://arxiv.org/pdf/1905.12322) give this as its attraction: the same range as FP32, simple conversion, and no extra tuning. FP16 has a narrower range and needs loss scaling during training.
@@ -151,6 +155,10 @@ The fix is to split the tensor into small blocks and store one shared scale per 
 - The scale carries the range.
 - The elements carry the detail within the block.
 - A block of small numbers gets a small scale, so it keeps its detail even if another block holds large numbers.
+
+![Diagram: 32 numbers before and after rounding to FP4, in two halves, one twenty times smaller than the other. With one scale for all 32, 12 of the 16 small numbers become 0 and their error is 0.68. With one scale for each half, the small numbers keep their shape and their error is 0.09](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/scale-per-block.svg)
+
+Diagram: with one shared scale, the smallest step is about as big as the largest of the small numbers, so most of them become 0 (yellow). A scale for each half brings the error on those numbers from 0.68 down to 0.09. The large half is the same either way. The numbers come from the example below, which keeps each scale exact. A real format rounds it too. Source: [number_formats_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/number_formats_diagrams.py).
 
 | Family | Block size | Elements | Scale per block | Extra |
 |---|---|---|---|---|

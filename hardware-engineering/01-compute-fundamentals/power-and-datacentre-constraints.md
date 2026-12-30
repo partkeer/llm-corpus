@@ -59,6 +59,10 @@ Electrical power is voltage times current. For a fixed power, a low voltage mean
 
 The code below shows the currents: 1 MW at 54 V is over 18,000 amps. At 800 V it is 1,250.
 
+![Diagram: the path of electricity from the building's supply to the chips of a 1 MW rack, drawn twice. At 54 volts a thick bar inside the rack carries 18,519 amps between two converters. At 800 volts the first converter stands outside the rack, and a thin line carries 1,250 amps to a second converter beside the chips](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/power-path.svg)
+
+Diagram: both rows deliver the same megawatt. The thickness of the yellow bar is its current, to scale: at 800 volts it is about fifteen times thinner. The first conversion then happens outside the rack, at the edge of the site in NVIDIA's plan. The grey arrows are not to scale. The voltage inside a chip is so low that the last short stretch carries a far larger current in both rows. Source: [power_and_datacentre_constraints_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/power_and_datacentre_constraints_diagrams.py).
+
 ## Removing the heat
 
 Every watt that goes into a chip comes out as heat. A 187 kW rack is a 187 kW heater.
@@ -148,6 +152,10 @@ Estimates differ by what they include.
 - **Site overhead.** Multiply by PUE.
 
 A benchmark on one busy GPU therefore understates production energy.
+
+![Diagram: four nested boxes around one request, each wider than the last. Accelerator only: 58% of the energy, 0.14 Wh. Adding the whole machine, CPU and memory: 24% more, 0.20 Wh. Adding idle capacity, machines kept ready: 10% more, 0.22 Wh. Adding site overhead, cooling and power conversion: 8% more, 0.24 Wh](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/energy-boundaries.svg)
+
+Diagram: the same prompt costs 0.14 or 0.24 Wh, depending on where the line is drawn (yellow). The figures are Google's for its median text prompt, and the shares are from figure 3 of [Elsworth et al. (2025)](https://arxiv.org/abs/2508.15734). The two middle totals are my sums. Google leaves out networking between machines, which it calls negligible. The widths of the boxes are to scale, and their heights are not. Source: [power_and_datacentre_constraints_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/power_and_datacentre_constraints_diagrams.py).
 
 ### Which tokens cost energy
 
