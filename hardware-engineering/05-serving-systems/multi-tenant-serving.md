@@ -131,9 +131,17 @@ Every swap is a cold start: tens of seconds for a large model (see [Model file f
 - Callers tolerate an occasional long wait.
 - The alternative is a GPU per model that sits mostly idle.
 
+![Diagram: a timeline for starting Llama 3.2 3B in vLLM, with one row per step. Fetching the file is drawn as an untimed box. Then come framework bootstrap at 7.89 seconds, tokeniser at 0.29, model loading with 0.92 for the weights, torch.compile at 8.53, KV cache profiling at 1.52 and CUDA graph capture at 1.00. The model is ready at 20.32 seconds.](../../visuals/diagrams/hardware-engineering/05-serving-systems/cold-start-stages.svg)
+
+Diagram: why a swap is slow even for a small model. Llama 3.2 3B takes 20 seconds to start in vLLM, and the weights (yellow) are under one second of that. The rest is the serving software getting ready. A larger model adds more time for its weights. The files were already in main memory and the compiled code was cached, so a first start takes longer. The times are in Figure 2 and section 2.2 of ["Breaking the Ice"](https://arxiv.org/html/2606.07362), and the sums per step are mine. Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
+
 Systems such as ServerlessLLM, described in the loading note, exist to shrink that cold start so that swapping becomes viable for more workloads.
 
 The worked example below shows how sharply the number of swaps depends on how many models fit at once.
+
+![Diagram: a bar chart of the share of requests that waited for a load, for 1 to 6 models kept loaded out of six: 73.6, 51.1, 32.6, 17.3, 7.4 and 0.3%.](../../visuals/diagrams/hardware-engineering/05-serving-systems/swap-loads.svg)
+
+Diagram: the worked example's 2,000 requests for six models. Even with four of the six kept loaded, about one request in six still waits for a cold start (yellow). Only when all six stay loaded do the waits all but disappear. The bar for five is my own run of the same code. Each request picks its model at random here, and bursts of real traffic would need fewer loads. Source: [multi_tenant_serving_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/multi_tenant_serving_diagrams.py).
 
 ## Running several models on one GPU at once
 
@@ -147,7 +155,11 @@ If two models both fit in memory, they can run side by side. The question is how
 | A fault affects | Only that model | Only that model | Every model on the GPU | Only its own instance |
 | Suggested use | Development clusters, bursty traffic | Caps where models need not run simultaneously | Distinct, lightly loaded models that trust each other | Tenants that must not affect each other; strict tail-latency targets |
 
-Three points from that page are specific to LLMs:
+![Diagram: four panels, one per method, each showing how models A and B share the processors, the memory bandwidth and the memory of one GPU over time. Time-slicing has no limits. HAMi limits memory. MPS runs both at once and limits processors and memory. MIG divides all three. If A crashes, B stops only under MPS.](../../visuals/diagrams/hardware-engineering/05-serving-systems/sharing-one-gpu.svg)
+
+Diagram: two models, A and B, on one GPU under each method. A yellow line is a limit that neither can cross: there is none under time-slicing and one for every resource under MIG. Under MPS, nothing divides the bandwidth. In the memory row, A keeps asking for more memory until something stops it. The sizes are made up. HAMi can also limit a model's share of processor time, not drawn here. Source: [multi_tenant_serving_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/multi_tenant_serving_diagrams.py).
+
+Three points from the Dynamo page are specific to LLMs:
 
 - **Time-slicing wastes the chip.** The GPU runs one context at a time, so one model's kernels wait even when the running model leaves most of the processor idle.
 - **Bandwidth is the shared bottleneck.** Decode reads a model's whole weights every step and is limited by memory bandwidth, not by processing units. MPS does not divide bandwidth, so two decoding models slow each other in a way that compute caps do not prevent.

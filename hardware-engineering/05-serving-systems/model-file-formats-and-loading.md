@@ -121,11 +121,19 @@ The specification also defines a file naming convention, so a name such as `Herm
 | Memory-mappable | Optional | Yes | Yes, by design |
 | Typical user | Older checkpoints, training state | vLLM, TGI, Transformers | llama.cpp and tools built on it |
 
+![Diagram: three files drawn as strips of bytes, read from the left. Pickle starts with a program and can run code. safetensors starts with the header length and a JSON header. GGUF starts with magic, version, counts, metadata, tensor index and padding. All three end with the same tensor data. An arrow joins one safetensors header entry to its bytes.](../../visuals/diagrams/hardware-engineering/05-serving-systems/file-layouts.svg)
+
+Diagram: compare what comes before the weights (blue). Only pickle starts with something that is run. One entry of the safetensors header is followed to its bytes (yellow), counted from the start of the tensor data. Widths are not to scale, except the yellow slice within the tensor data. A PyTorch pickle file wraps all this in a ZIP archive, which is left out. Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
+
 Some engines add a further step: they compile the weights and the computation graph together into an engine-specific artefact (see [Graph compilation and operator fusion](../02-inference-optimisation/graph-compilation-and-operator-fusion.md)). That artefact is tied to one engine version and one kind of hardware, so it is a build product, not a distribution format.
 
 ## Memory mapping
 
 **Memory mapping** (`mmap`) asks the operating system to make a file appear as a region of memory. Nothing is read at that moment. When the program first touches a part of the region, the operating system reads that part from disk into its **page cache** and makes it visible.
+
+![Diagram: two processes each see all 42 pages of one file as a row of outlines. Three pages are filled in both rows, and arrows lead from them to the same three pages in the page cache in main memory. One arrow shows those pages being read from the file on disk. The rest of the file is not read.](../../visuals/diagrams/hardware-engineering/05-serving-systems/memory-mapping.svg)
+
+Diagram: the file is the toy from the worked example at the end, cut into pages of 4 KB. Both processes need one tensor, 4.8% of the bytes, which lies in pages 31 to 33 (yellow, my arithmetic). Those pages are read once and kept once, and both processes use that copy. Left out: the small header, which is also read, and any pages read ahead. Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
 
 Why that suits model files:
 
@@ -150,6 +158,10 @@ The catch is that this only works if the bytes on disk are exactly what the prog
 ## Cold start: where the seconds go
 
 A **cold start** is the time from "start a new copy of the model" to "ready for the first request". It has more stages than moving bytes.
+
+![Diagram: a timeline for starting Llama 3.2 3B in vLLM, with one row per step. Fetching the file is drawn as an untimed box. Then come framework bootstrap at 7.89 seconds, tokeniser at 0.29, model loading with 0.92 for the weights, torch.compile at 8.53, KV cache profiling at 1.52 and CUDA graph capture at 1.00. The model is ready at 20.32 seconds.](../../visuals/diagrams/hardware-engineering/05-serving-systems/cold-start-stages.svg)
+
+Diagram: vLLM starting Llama 3.2 3B on one H100. The weights (yellow) take less than a twentieth of the 20.32 seconds. The times are in Figure 2 and section 2.2 of ["Breaking the Ice"](https://arxiv.org/html/2606.07362), and the sums per step are mine. The files were already in main memory and the compiled code was cached, so a first start takes longer. Stage 3 below explains each step. Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
 
 ### Stage 1: get the file to the machine
 

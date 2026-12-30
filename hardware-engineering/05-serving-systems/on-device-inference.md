@@ -70,6 +70,10 @@ $$\text{tokens per second} \le \frac{\text{memory bandwidth}}{\text{model size i
 
 At about 60 GB/s, a 2 GB model cannot exceed about 30 tokens per second, whatever the processor. Studies confirm the picture: on-device decoding is memory-bound ([Xiao et al.](https://arxiv.org/html/2410.03613); Cai et al.).
 
+![Diagram: three models on four devices, with the share of usable memory each one fills and its fastest possible speed. Llama 3.2 1B, 3B and 3.1 8B: on a phone with 8 GB, 21% and 77 tokens per second, 57% and 30, and 127%, which does not fit. On a phone with 16 GB, 10% and 77, 28% and 30, 63% and 12. On a laptop with 16 GB, 10% and 119, 28% and 46, 63% and 18. On a unified-memory laptop with 128 GB, 1% and 810, 4% and 313, 8% and 125.](../../visuals/diagrams/hardware-engineering/05-serving-systems/fit-and-speed.svg)
+
+Diagram: whether a 4-bit model fits (blue) and how fast it could run (yellow). The two phones differ in memory but not in bandwidth, so more memory lets the 8B model in without making any model faster. The figures come from the worked example below, which assumes that half the memory is usable. The percentages are my arithmetic. Speeds are ceilings, and real ones are lower. Source: [on_device_inference_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/on_device_inference_diagrams.py).
+
 Reported speeds, all developer- or author-measured on different setups, so not directly comparable:
 
 | Model | Device and engine | Decode speed | Source |
@@ -96,7 +100,11 @@ A phone has no fan. Sustained work heats it until the operating system slows the
 - **A laptop RTX 4050.** Sustained 131.7 tokens per second at 34.1 W.
 - **A Raspberry Pi with a small NPU module.** 6.9 tokens per second at under 2 W, with almost no variation.
 
-Their conclusion is that on phones, thermal management, not peak compute, is the binding constraint. The authors note the results are for one model and prompt type.
+![Diagram: a line of tokens per second over 20 runs on an iPhone 16 Pro. It starts at a peak of about 40, falls to 33 by the third run and 23 by the fourth, then stays between about 21 and 24. The phone is normal for two runs, warm from the third and hot from the eighth. The average when hot is 22.56, 44% below the peak. A Raspberry Pi with an NPU stays flat at 6.9.](../../visuals/diagrams/hardware-engineering/05-serving-systems/sustained-speed.svg)
+
+Diagram: 20 runs, one straight after another. The phone ends up 44% slower than its peak (yellow), and nearly all of that is lost by the fourth run, before it reports being hot. The Raspberry Pi is much slower but hardly changes. I read the phone's points off figure 4 of the paper, so each is approximate. The Pi is drawn at its average. Source: [on_device_inference_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/on_device_inference_diagrams.py).
+
+The authors conclude that on phones, thermal management, not peak compute, is the binding constraint. They note that the results are for one model and prompt type.
 
 So a single benchmark run overstates what a phone can sustain. Laskaridis et al. reach a similar verdict from energy and thermal measurements: continuous execution of LLMs on phones remains out of reach.
 
@@ -112,6 +120,10 @@ Cai et al. measured all three backends on recent flagship phones and found a "ph
 |---|---|---|
 | Prefill (reading the prompt) | Arithmetic | NPU: over 1,400 tokens per second |
 | Decode (generating) | Memory bandwidth | CPU: about 70 tokens per second, GPU close behind, NPU last |
+
+![Diagram: two bar charts in tokens per second. Reading the prompt: CPU 386, GPU 862, NPU 1,748. Writing the answer: CPU 70, GPU 61, NPU 24. Below them, the arithmetic limits are under 0.4, 2.53 and 16.15 trillion operations per second, and the memory bandwidths are 57 to 60 GB/s for the CPU and GPU and 39.7 for the NPU.](../../visuals/diagrams/hardware-engineering/05-serving-systems/phase-split.svg)
+
+Diagram: the NPU (yellow) is the fastest of the three at reading a prompt and the slowest at writing the answer. The two charts have different scales. All bars are Llama 3.2 1B on one phone, a Xiaomi 15, with the fastest app for each processor, from table 4 of [Cai et al.](https://arxiv.org/html/2607.05475). They leave out apps that also quantise activations. The bottom row shows what limits each phase. Source: [on_device_inference_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/on_device_inference_diagrams.py).
 
 Why the NPU loses at decoding in their measurements:
 

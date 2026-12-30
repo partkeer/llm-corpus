@@ -79,6 +79,10 @@ Larger batches raise the first and lower the second, because each decode step ta
 
 So there is no single "cost per token" for a model on a chip. There is a curve, and a provider chooses a point on it. A product that streams text to a reader needs a comfortable reading speed for each user. A background job needs nothing but throughput.
 
+![Diagram: a curve of cost per million output tokens, on a log scale, against the speed each user sees. Batch 1 gives 205 tokens per second at \$3.546, batch 8 gives 185 at \$0.493, batch 32 gives 137 at \$0.166, batch 64 gives 102 at \$0.111, and batch 128 gives 68 at \$0.084.](../../visuals/diagrams/hardware-engineering/05-serving-systems/speed-against-cost.svg)
+
+Diagram: what a million output tokens cost for Llama 3.1 8B on one H100, against the speed each user sees. The batch is the number of users served together, and every point on the curve is a choice a provider can make. Going from one user to 64 halves the speed and makes a token 32 times cheaper (yellow). These are ideal lower bounds, from the worked example below. Source: [inference_economics_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py).
+
 That choice is visible in price lists. [OpenAI's Fast mode](https://developers.openai.com/api/docs/guides/priority-processing) (read December 2026) is described as up to 2.5 times faster, and the pricing page lists it at twice the standard rate for GPT-6.3 Astra (\$16 input and \$80 output per million tokens). Buying speed means buying a smaller share of someone's batch.
 
 ### Input and output tokens cost different amounts
@@ -89,6 +93,10 @@ From [Inference arithmetic](../02-inference-optimisation/inference-arithmetic.md
 - **Output tokens** are produced one step at a time. Each step re-reads the weights, and the GPU is limited by memory bandwidth.
 
 An output token therefore uses several times more GPU time than an input token, and the ratio depends on batch size. In the worked example it is 9.4 at batch 64.
+
+![Diagram: two bars of equal length for one request. By tokens, the prompt is 80% (2,000) and the output 20% (500). By cost, the prompt is 30% (\$23.6 per million requests) and the output 70% (\$55.7).](../../visuals/diagrams/hardware-engineering/05-serving-systems/one-request-cost.svg)
+
+Diagram: one request from the worked example, split first by its tokens and then by its cost. Each bar shows shares of a whole. The output (yellow) is a fifth of the tokens and 70% of the cost. This is what the GPU time costs at batch 64, always busy, and not what a customer is charged. With a longer prompt or a shorter answer, the balance shifts towards the input. Source: [inference_economics_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py).
 
 Price lists reflect this. As of December 2026:
 
@@ -158,6 +166,10 @@ The comparison is between a fixed cost (a GPU by the hour) and a variable one (a
 
 - Below some volume, the rented GPU sits idle and per-token pricing wins.
 - Above it, the GPU is busy enough that its cost per token undercuts the API.
+
+![Diagram: a plot of cost per day against millions of output tokens per day. A rented GPU is a flat line at \$62.88 that ends at 564 million tokens. API lines rise from zero: at \$0.50 per million the line crosses the GPU's at 126 million tokens, at \$0.20 at 314 million, and at \$0.10 at 629 million, which is past the GPU's limit.](../../visuals/diagrams/hardware-engineering/05-serving-systems/rent-or-pay.svg)
+
+Diagram: a day of one rented GPU (blue) against three API prices per million output tokens, with the figures from the worked example below. To the right of a break-even point (yellow), the GPU is cheaper. The last point is hollow because the GPU can never get there: at that API price, renting always loses. The limit of 564 million is for an ideal GPU, and a real one makes less. Source: [inference_economics_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py).
 
 Things that the simple comparison misses:
 

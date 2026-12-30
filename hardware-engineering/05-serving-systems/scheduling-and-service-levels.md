@@ -62,6 +62,10 @@ This is why a serving fleet cannot be planned to run at 100% utilisation and sti
 
 Animation: one server with requests arriving at random. The load steps through 50%, 80%, 90% and 95%, and the work waiting ahead of a new request grows from 1 service time to 4, 9 and 19. The dot traces the curve load / (1 - load), which turns sharply upwards near full load. Source: [scheduling_and_service_levels.py](../../visuals/src/hardware-engineering/05-serving-systems/scheduling_and_service_levels.py).
 
+![Diagram: a line plot of mean wait, in service times, against load from 50% to 95%. The line for 1 slot climbs steeply to 19. The lines for 4, 16 and 64 slots stay far lower and end at 4.457, 0.975 and 0.184. The line for 64 slots lies almost on the zero line.](../../visuals/diagrams/hardware-engineering/05-serving-systems/pooled-queues.svg)
+
+Diagram: compare the four ends at 95% load. Every slot is equally busy, but one slot alone keeps a request waiting for 19 service times, and 64 slots behind one queue (yellow) for less than a fifth of one. In a large pool, some slot is nearly always about to come free. The curves use the Erlang C formula above, and each slot serves one request at a time. Source: [scheduling_and_service_levels_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/scheduling_and_service_levels_diagrams.py).
+
 ### What makes LLM queues different
 
 **A slot is not a fixed thing.** With [continuous batching](../02-inference-optimisation/batching-and-paged-attention.md), a GPU serves many requests at once, and the limit is memory for the [KV cache](../02-inference-optimisation/kv-caching.md), not a count. A long conversation takes more room than a short one.
@@ -73,6 +77,10 @@ Animation: one server with requests arriving at random. The load steps through 5
 **Prefill and decode compete.** A long prompt arriving mid-stream can stall token generation for everyone in the batch unless it is processed in chunks.
 
 ## Deciding the order
+
+![Diagram: three rows show one slot working through the same eight requests over 49 seconds. First come, first served puts client B's two short requests fourth and last, and they finish after 36.75 seconds on average. Shortest first serves them first, at 0.75 seconds. Fair by client serves them after one long request, at 8.75 seconds.](../../visuals/diagrams/hardware-engineering/05-serving-systems/ordering-policies.svg)
+
+Diagram: one slot serves the same eight requests in three orders. All eight are waiting at the start. Moving client B's two half-second requests (yellow) forward saves them up to 36 seconds on average, and delays each long request from client A by a second at most (my arithmetic). The total work never changes. The queue is the toy from the worked example, and a real engine would overlap the requests. Source: [scheduling_and_service_levels_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/scheduling_and_service_levels_diagrams.py).
 
 ### First come, first served
 
@@ -137,6 +145,10 @@ With several replicas, a request must be sent to one of them. Ordinary load bala
 
 The Kubernetes [Gateway API Inference Extension](https://kubernetes.io/blog/2025/06/05/introducing-gateway-api-inference-extension/) (2025) adds an endpoint picker that reads such metrics from each model server. Google's managed version scores servers on KV-cache utilisation, pending queue depth, length of prefix-cache match, and adapter affinity.
 
+![Diagram: one request can go two ways. Taking turns sends it to replica 2, which has six requests queued, 90% of its cache in use, no stored prefix and no adapter, so it reads everything again. The endpoint picker sends it to replica 3, which has two queued and 60% in use, but holds this conversation and the adapter, so it reads only the new part.](../../visuals/diagrams/hardware-engineering/05-serving-systems/endpoint-picker.svg)
+
+Diagram: two routing rules choose for the same request. Replica 2 is next in line, so taking turns picks it without looking at its state. The endpoint picker compares all three and chooses replica 3, which already holds this conversation (yellow), although replica 1 has no queue at all. The queues and percentages are made up. With a longer queue at replica 3, the choice could change. Source: [scheduling_and_service_levels_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/scheduling_and_service_levels_diagrams.py).
+
 The project's own test, on 10 replicas of a Llama 2 model on H100s, found throughput on par with a plain Kubernetes service and "significantly lower p90 latency at higher QPS (500+)".
 
 These signals pull in different directions. Sending every request with a shared prefix to one replica maximises cache hits and overloads that replica. Routers therefore combine scores instead of following any single one.
@@ -160,6 +172,10 @@ The last row is the point made in [Profiling and utilisation](../03-gpu-kernels/
 ### The cold-start problem
 
 Scaling up is slow. The new replica must obtain the weights, load them, and warm up (see [Model file formats and loading](model-file-formats-and-loading.md)). Meta's guide gives rough stages for a 70B model: 30 to 60 seconds from storage to host memory, 60 to 120 seconds from there to GPU memory, and 10 to 30 seconds of initialisation.
+
+![Diagram: a timeline for starting Llama 3.2 3B in vLLM, with one row per step. Fetching the file is drawn as an untimed box. Then come framework bootstrap at 7.89 seconds, tokeniser at 0.29, model loading with 0.92 for the weights, torch.compile at 8.53, KV cache profiling at 1.52 and CUDA graph capture at 1.00. The model is ready at 20.32 seconds.](../../visuals/diagrams/hardware-engineering/05-serving-systems/cold-start-stages.svg)
+
+Diagram: a small model, Llama 3.2 3B, starting in vLLM on one H100. The files were already in main memory and the compiled code was cached, and it still took 20 seconds. The weights (yellow) are under one second of that, so faster storage would not help here. With a 70B model the weights take far longer, as Meta's figures above show. The times are in Figure 2 and section 2.2 of ["Breaking the Ice"](https://arxiv.org/html/2606.07362), and the sums per step are mine. Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
 
 During that time the existing replicas absorb the surge. The mitigations all cost something:
 

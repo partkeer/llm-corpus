@@ -65,6 +65,10 @@ A **router** in front chooses both workers. Decode workers now run only short, r
 
 The price is step 2: gigabytes of cache must cross a network for every request.
 
+![Diagram: a router sends each request to one GPU in a pool of prefill workers and one in a pool of decode workers. A thick arrow between the two chosen GPUs carries the 10.5 GB KV cache of a 4,000-token prompt. Two bars show how long that takes: 3,355 ms over 25 Gb Ethernet and 210 ms over 400 Gb RDMA.](../../visuals/diagrams/hardware-engineering/05-serving-systems/split-pools.svg)
+
+Diagram: each phase has its own GPUs, so the KV cache has to travel between them (yellow). The two bars share one scale: the same 10.5 GB takes 16 times longer on the slower link (my arithmetic). The size is for a 4,000-token prompt on a model with 80 layers of width 8,192, at 16 bits per value. The next section works it out. Three GPUs per pool is made up. Source: [disaggregated_prefill_and_decode_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode_diagrams.py).
+
 ## A toy simulation
 
 The snippet below models both layouts with the same two GPUs. It is a deliberately simple simulation, not a benchmark. The timing constants are assumptions chosen to be plausible.
@@ -270,6 +274,10 @@ Before splitting a fleet, there is a simpler fix on a single GPU.
 **Chunked prefill** cuts a long prompt into pieces and processes one piece per step. No step is ever very long, so decode users see a small, steady slowdown instead of a freeze. vLLM enables it by default where possible ([vLLM V1 guide](https://docs.vllm.ai/en/latest/usage/v1_guide/)).
 
 It reduces interference. It does not remove it, and it does not let the phases use different hardware.
+
+![Diagram: three timelines of 700 ms, with a dot whenever the users get a token. With the whole prompt in one step, one gap lasts 225 ms. With the prompt in 16 chunks, sixteen steps last 37.5 ms each. With the prompt on another GPU, every step lasts 25 ms.](../../visuals/diagrams/hardware-engineering/05-serving-systems/chunked-prefill.svg)
+
+Diagram: the same 4,000-token prompt arrives at 50 ms in each row. Compare the longest wait between two tokens (yellow). The timings are the note's: 25 ms per decode step, plus 0.05 ms for each prompt token in it. The 16 chunks of 250 tokens are my choice. A step does both jobs at once, but they are drawn one after the other. The new request's answer is left out. Source: [disaggregated_prefill_and_decode_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode_diagrams.py).
 
 ## When it helps and when it hurts
 

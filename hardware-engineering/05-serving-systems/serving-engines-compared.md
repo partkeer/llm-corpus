@@ -26,6 +26,10 @@ Follow one request through any of them:
 
 An engine is therefore mostly a scheduler and a memory manager wrapped around fast GPU kernels.
 
+![Diagram: seven numbered steps: receive, prepare, schedule, prefill, decode, stream and clean up. An arrow loops from decode back to schedule once per token. Schedule, prefill, decode and clean up all have arrows to a shared store of KV cache memory, divided into blocks.](../../visuals/diagrams/hardware-engineering/05-serving-systems/request-path.svg)
+
+Diagram: the model itself runs only in steps 4 and 5. Most of what the engine adds is the scheduler and the memory it manages (yellow). Follow the loop at the top: after every token the scheduler decides again who is in the batch. A request passes through prefill once, and then only the loop repeats. The number of blocks is made up. Source: [serving_engines_compared_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/serving_engines_compared_diagrams.py).
+
 ## What they all share
 
 By 2026 these features are standard, not differentiators:
@@ -52,6 +56,10 @@ The real differences are: which hardware, how much tuning, how many machines, an
 | Orchestration layer | Route requests across many engine instances | NVIDIA Dynamo, llm-d, Triton Inference Server |
 
 A [2025 survey of inference systems](https://arxiv.org/html/2506.21901) draws a similar line between single-replica and multi-replica runtimes.
+
+![Diagram: two set-ups side by side. On the left, many users reach one orchestration layer, which passes requests to three engines, each with its own GPUs. On the right, one user talks straight to a local engine on one computer. The examples from the table are named beside each part.](../../visuals/diagrams/hardware-engineering/05-serving-systems/software-layers.svg)
+
+Diagram: the orchestration layer (yellow) is not another engine. It chooses which engine gets each request, so it earns its place only above several of them. A local engine has one machine and one user, and nothing to choose between. Three engines and four GPUs each are made up for the picture. Source: [serving_engines_compared_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/serving_engines_compared_diagrams.py).
 
 ## The data-centre engines
 
@@ -238,6 +246,10 @@ Walking through it:
 8. At 5 and 6, throughput is still climbing (936, then 1,125 tokens per second) while the share of requests inside the targets collapses to 59%, then 11%.
 9. From 7 upwards the engine is saturated. Throughput flattens near 1,200 and the queue grows without limit, so TTFT runs to tens of seconds.
 10. Goodput is 4 requests per second, about 740 tokens per second. The peak throughput figure of 1,215 overstates useful capacity by roughly 60% (my arithmetic).
+
+![Diagram: two plots over the same request rates, from 1 to 10 per second. Tokens per second climb from 171 to 740 at rate 4 and level off at 1,215. The share of requests served in time stays near 100% up to rate 4, then falls to 58.7%, 11.4% and almost zero.](../../visuals/diagrams/hardware-engineering/05-serving-systems/throughput-and-goodput.svg)
+
+Diagram: the harness's output as two curves. Look to the right of the goodput line (yellow): the upper curve keeps climbing while the lower one collapses, so the extra tokens reach almost nobody in time. "In time" means a first token within 500 ms and at most 40 ms per token after that. Rate 9 was not tested. Source: [serving_engines_compared_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/serving_engines_compared_diagrams.py).
 
 Percentiles matter here. `p99` is the value that 99% of requests beat. Averages hide the slow tail that users remember.
 

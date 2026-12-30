@@ -50,6 +50,10 @@ The weights are divided, so each GPU holds $1/n$ of them. Everything left over i
 
 The effect is strongly non-linear. Going from 2 to 4 GPUs does not double the cache; it can multiply it many times, because with 2 GPUs nearly all memory went to weights. The worked example below shows a 70B model going from about 21,000 tokens of cache on two 80 GB GPUs to about 472,000 on four.
 
+![Diagram: four groups of 80 GB columns, one column per GPU. On one GPU the 141 GB of weights reach far above the top. On two GPUs the weights and a reserved slice fill almost everything and leave 6.8 GB, or 20,752 tokens of cache. On four GPUs 154.8 GB is free, for 472,412 tokens. On eight, 450.8 GB, for 1,375,732 tokens.](../../visuals/diagrams/hardware-engineering/05-serving-systems/room-for-cache.svg)
+
+Diagram: each column is one GPU of the worked example, drawn to scale. The weights (blue) are always 141 GB, cut into more pieces. After a 6 GB allowance on each GPU, the rest is room for the cache (yellow), totalled above each group. It grows most where the model only just fits: 23 times from two GPUs to four, but about 3 times from four to eight (my arithmetic). Source: [multi_gpu_inference_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/multi_gpu_inference_diagrams.py).
+
 The vLLM blog reports the same effect measured: moving from one GPU to two gave 13.9 times more KV-cache blocks and 3.9 times more token throughput. The post does not name the model or hardware, so treat this as an illustration of the shape, not a general figure.
 
 More cache means larger batches, and larger batches are what make decode efficient (see [Batching and paged attention](../02-inference-optimisation/batching-and-paged-attention.md)).
@@ -88,6 +92,10 @@ Communication volume grows in step with the number of tokens. Decode's compute c
 The vLLM documentation states it plainly: "On GPUs without NVLink, frequent tensor parallel collectives can be expensive."
 
 [Interconnects](../01-compute-fundamentals/interconnects.md) gives the figures used across this corpus: about 450 GB/s in one direction for NVLink on an H100, against about 63 GB/s for PCIe 5.0 x16. That factor of seven goes straight into every all-reduce.
+
+![Diagram: two plots of the share of each step spent communicating, against 2, 4 and 8 GPUs. Over NVLink, decode takes 2, 5 and 11% and prefill 8, 20 and 36%. Over PCIe, decode takes 11, 27 and 47% and prefill 37, 64 and 80%. Only prefill over PCIe crosses the line at one half.](../../visuals/diagrams/hardware-engineering/05-serving-systems/link-share.svg)
+
+Diagram: the same work over a fast link and a slow one, from the worked example below. Above the yellow line, the GPUs spend more time passing results round than computing. Prefill gets there on PCIe with four GPUs. The step does still get shorter with each GPU added, but by less and less on the slow link. These are ideal link speeds, so real shares are higher. Source: [multi_gpu_inference_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/multi_gpu_inference_diagrams.py).
 
 This is why tensor parallelism is normally confined to one server, or one rack built as a single NVLink domain. Between ordinary servers the link is Ethernet or InfiniBand, slower again, and a different layout is used.
 
