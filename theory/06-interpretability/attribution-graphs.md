@@ -59,6 +59,10 @@ The sections below take these one at a time.
 
 In a cross-layer transcoder, the methods paper explains, "each feature reads from the residual stream at one layer and contributes to the outputs of all subsequent MLP layers".
 
+![Diagram: the same three-layer model drawn three times. A sparse autoencoder reads one point of the residual stream and rebuilds that point. A transcoder reads the input of one MLP and reproduces its output. A cross-layer transcoder reads at layer 1 and reproduces parts of the outputs of the MLPs in layers 1, 2 and 3](../../visuals/diagrams/theory/06-interpretability/replacement-layers.svg)
+
+Diagram: the three dictionaries side by side. All of them turn what they read into sparse features, and they differ in what those features must reproduce (yellow). Only the features that read at one place are drawn. A full cross-layer transcoder has a set at every layer, and each MLP's output is rebuilt from all the sets at or below it. Attention is left out. Source: [attribution_graphs_diagrams.py](../../visuals/src/theory/06-interpretability/attribution_graphs_diagrams.py).
+
 The motive is shorter paths. A real model often carries one idea through many layers, each layer re-amplifying it. With one transcoder per layer, that shows up as a long chain of near-identical features. A cross-layer feature can do the whole chain in one step.
 
 | Replacement model (10M features) | Average path length | Completeness score | Replacement score |
@@ -88,7 +92,11 @@ Two consequences follow.
 - **It is exact on this prompt.** After these changes, "all of the error-corrected replacement model's activations and logit outputs exactly match those of the underlying model".
 - **It is linear between features.** The only non-linearities left are the features' own on/off thresholds. With attention and normalisation frozen, the effect of one feature's activation on a later feature's input is a plain weighted sum.
 
-This is the same trick as in [Residual stream and circuits](residual-stream-and-circuits.md), where freezing the attention pattern made an attention-only model linear. Here it is extended to a model with MLPs.
+![Diagram: three columns of three layers. The real model has attention and MLPs. In the second column the MLPs are replaced by features, an error beside the stream widens after each layer, and the output is different. In the third the attention is fixed, an error node is added after every set of features, and the output is identical](../../visuals/diagrams/theory/06-interpretability/local-replacement-model.svg)
+
+Diagram: how the stand-in is made exact for one prompt. Without help its error (red, not to scale) builds up from layer to layer. Adding back what each layer missed (yellow) keeps the stream on the real model's values. The same is done at every token position. The fixed normalisation and the features' writes to later layers are left out. Source: [attribution_graphs_diagrams.py](../../visuals/src/theory/06-interpretability/attribution_graphs_diagrams.py).
+
+Freezing the attention pattern is the same trick as in [Residual stream and circuits](residual-stream-and-circuits.md), where it made an attention-only model linear. Here it is extended to a model with MLPs.
 
 The paper's own analogy is "a Taylor approximation of a function": the local model agrees with the real one at this prompt and drifts away as the input changes. Exact agreement on outputs "does not guarantee that the local replacement model and underlying model use the same mechanisms".
 

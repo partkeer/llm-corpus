@@ -118,6 +118,10 @@ Heimersheim and Nanda stress that the two are not mirror images. Their example:
 - If a behaviour needs A **and** B, denoising either one alone restores nothing, while noising either one breaks it.
 - If a behaviour needs A **or** B, denoising either one restores it, while noising either one alone changes nothing.
 
+![Diagram: two small circuits, each patched at part A in both directions. When the behaviour needs A and B, making A clean in a corrupted run leaves the behaviour absent, and corrupting A in a clean run loses it. When it needs A or B, making A clean restores the behaviour, and corrupting A leaves it in place](../../visuals/diagrams/theory/06-interpretability/denoising-and-noising.svg)
+
+Diagram: only part A is patched (yellow). The tick or cross says whether the behaviour appears, and the word under it says whether the patch made a difference. With "and", only noising shows that A matters. With "or", only denoising does. So one direction on its own can make a part that matters look idle. By symmetry, patching B gives the same results. Source: [probing_patching_and_steering_diagrams.py](../../visuals/src/theory/06-interpretability/probing_patching_and_steering_diagrams.py).
+
 ### Choices that change the answer
 
 - **The metric.** Heimersheim and Nanda recommend looking at several, and trust the **logit difference** between the right and wrong answers most. Probability is non-linear in the logits: in their example, adding 2 to a logit can raise the probability by 1 or by 40 percentage points, depending on the starting point. Accuracy-style metrics only register a change when the top answer changes, so they miss partial effects.
@@ -156,6 +160,10 @@ Heimersheim and Nanda stress that the two are not mirror images. Their example:
 2. Subtract the average of one group from the average of the other. The result is a **steering vector**.
 3. During generation, add a multiple of that vector to the residual stream at a chosen layer.
 4. The multiplier sets the strength. A negative multiplier pushes the other way.
+
+![Diagram: two panels showing the same plane. On the left are two clouds of activations, one where the behaviour is absent and one where it is shown, with an arrow from the average of the first to the average of the second. On the right the same arrow starts at a new activation and moves it up and to the right at strength +1, or the opposite way at strength −1](../../visuals/diagrams/theory/06-interpretability/steering-vector.svg)
+
+Diagram: each small dot is the activation of one input, and the two large dots are the averages. The arrow between them is the steering vector (yellow). On the right, the same arrow moves an activation that belongs to neither group, forwards or backwards. The points are made up, and only two of the many dimensions of a real activation are shown. Source: [probing_patching_and_steering_diagrams.py](../../visuals/src/theory/06-interpretability/probing_patching_and_steering_diagrams.py).
 
 No weights change. The intervention happens at inference time and can be switched off.
 
@@ -336,6 +344,10 @@ Walking through it:
 6. **Patching.** Each corrupted input (a < b, c < 0) is run with part of layer 1 copied from a clean input (a > b, c > 0). Copying the whole layer restores 100% of the logit gap, as it must. Copying only the component along the task direction restores 97%. Copying only the component along the c direction restores −1%, which is nothing.
 7. **What the patching result means.** The model uses the task direction and ignores the c direction. This is the distinction that probing could not make.
 8. **Steering.** Adding the task direction to layer 1 on inputs where a < b makes the model answer "a > b" on 99% of them at strength 1. A random direction of the same length does nothing. The 1% at strength 0 is the model's own error rate.
+
+![Diagram: bars for two facts in the small network. A probe reads a > b with 96.7% accuracy and c > 0 with 96.3%, both far above the 50% of guessing. Patching the direction for a > b restores 97% of the logit gap, and patching the direction for c > 0 restores −1%](../../visuals/diagrams/theory/06-interpretability/represented-is-not-used.svg)
+
+Diagram: the probe cannot tell the two facts apart, and patching can. Copying in the c direction restores nothing (yellow), so the network carries c but does not use it. Both pairs of bars are drawn on the same scale from 0 to 100%, but they measure different things. A probe gets 50% by guessing, and a useless patch gets 0%. Source: [probing_patching_and_steering_diagrams.py](../../visuals/src/theory/06-interpretability/probing_patching_and_steering_diagrams.py).
 
 What the toy leaves out:
 

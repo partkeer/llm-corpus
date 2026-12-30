@@ -87,6 +87,10 @@ The IOI paper is the main source for these. Its circuit has 26 heads in seven cl
 | Negative name mover | 10.7, 11.10 | Vote against the name the movers chose |
 | Backup name mover | 9.0, 9.7, 10.1, 10.2, 10.6, 10.10, 11.2, 11.9 | Step in when the name movers are removed |
 
+![Diagram: the IOI circuit in GPT-2 small, with layers 0 to 11 running upwards. Previous-token heads feed induction heads. Induction and duplicate-token heads tell the S-inhibition heads that John is repeated, and those tell the name movers to skip John. The name movers push for Mary, the negative heads push against her, and the backup heads are dashed](../../visuals/diagrams/theory/06-interpretability/ioi-circuit.svg)
+
+Diagram: how 26 of GPT-2 small's heads complete the sentence at the bottom, each drawn at its own layer. Follow the message (yellow) up to the name movers, which copy out the name that is left. Green heads favour the right name and red ones vote against it. The wording of the messages is mine, the MLPs are left out, and the order from left to right means nothing. Source: [attention_head_roles_diagrams.py](../../visuals/src/theory/06-interpretability/attention_head_roles_diagrams.py).
+
 Three of these classes are worth a closer look, because each breaks a simple intuition.
 
 - **S-inhibition heads** have no direct effect on the answer. The paper says they "write in the query of the Name Mover Heads, inhibiting their attention" to the repeated name. Their whole effect runs through another head's attention pattern.
@@ -236,6 +240,10 @@ What the table shows:
 - **Heads 2.0 and 2.1 have identical patterns and opposite jobs.** Both score 1.00 on induction. One adds 5.00 to the correct logit, the other subtracts 2.00. Only the OV circuit tells them apart.
 - **Removing head 2.1 improves the loss** by 0.34. That is an artefact of the toy, in which copying is always right, so a head that votes against the copy can only hurt. In a real model the copier is sometimes over-confident, which is the case McDougall et al. make for copy suppression helping calibration.
 - **The small stray numbers are bookkeeping.** The 0.08 in the "previous" column is the one position (out of twelve) whose previous token is `<bos>`. The 0.54 in the `<bos>` column is the first seven positions, where there is nothing to match yet and the head rests on `<bos>`.
+
+![Diagram: six attention grids on the sequence A to F repeated twice. Heads 1.0 and 2.2 show the same stripe one place back, 1.1 a stripe on the earlier copy, 1.2 a single column on the start token. Heads 2.0 and 2.1 show the same induction stripe, but 2.0 adds 5.00 to the right token and 2.1 takes away 2.00](../../visuals/diagrams/theory/06-interpretability/head-pattern-thumbnails.svg)
+
+Diagram: where each of the six heads looks. Each row is the token doing the looking, each column is a token it can look at, and the dot is `<bos>`. The stripes tell the roles apart, but 2.0 and 2.1 have the same one and opposite effects (yellow). The letters stand for the random tokens, and the effects are the direct effects in the table. Source: [attention_head_roles_diagrams.py](../../visuals/src/theory/06-interpretability/attention_head_roles_diagrams.py).
 
 ## How roles are found in practice
 

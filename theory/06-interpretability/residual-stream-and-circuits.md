@@ -99,6 +99,10 @@ The framework paper applies the same expansion to small attention-only transform
 | One attention layer | Bigrams plus "skip-trigrams" of the form `A … B C` | Each head adds one path: look back at `A` from `B`, and adjust the prediction for `C` |
 | Two attention layers | Much richer algorithms | Heads in layer 2 can read what heads in layer 1 wrote (**composition**) |
 
+![Diagram: three small models, each drawn as the set of separate routes from the embedding to the unembedding. With no layers there is one route, the direct path. With one layer there are two, around the head or through it. With two layers there are four, and the last one passes through both heads. The routes are added before the unembedding](../../visuals/diagrams/theory/06-interpretability/paths-through-the-model.svg)
+
+Diagram: every line is one route, and the output is the sum of them all. Each layer doubles the number, because a route can go through its head or around it. Only the last route (yellow) passes through both heads. Each layer is drawn with one head, and more heads give more routes. The sum is exact once the attention patterns are held fixed. Source: [residual_stream_and_circuits_diagrams.py](../../visuals/src/theory/06-interpretability/residual_stream_and_circuits_diagrams.py).
+
 The paper's authors are explicit that this is a first step. They studied models with no MLP blocks and called that omission "a major weakness" of the work.
 
 ## Inside one attention head: QK and OV
@@ -109,6 +113,10 @@ The paper's authors are explicit that this is a first step. They studied models 
 |---|---|---|
 | **QK circuit** | $W_Q^\top W_K$ | Where does this head look? It scores every (destination, source) pair of positions. |
 | **OV circuit** | $W_O W_V$ | What does it move? It maps what is found at the source into what is written at the destination. |
+
+![Diagram: one attention head as two lanes. In the first, the query and key matrices join into the QK circuit, which gives a grid of destination positions against source positions with one lit cell in each row. In the second, the value and output matrices join into the OV circuit, drawn as arrows from source tokens to destination tokens. The cell for destination sat and source dog matches the arrow from dog to sat](../../visuals/diagrams/theory/06-interpretability/qk-and-ov.svg)
+
+Diagram: each lit cell in the grid says where one position looks, and each arrow says what is carried there. One pair is marked in both (yellow): "sat" looks at "dog", so what it reads at "dog" is written at "sat". The example is head 1 of the worked example below, which looks one position back. Two positions look at `<bos>` and get no arrow, because this head copies nothing from it. Source: [residual_stream_and_circuits_diagrams.py](../../visuals/src/theory/06-interpretability/residual_stream_and_circuits_diagrams.py).
 
 Three points make this regrouping useful.
 
@@ -125,6 +133,10 @@ A later head has three inputs that an earlier head's output can feed into.
 | Q-composition | the later head's query | Changes what the later head searches for |
 | K-composition | the later head's key | Changes how source positions advertise themselves |
 | V-composition | the later head's value | Changes what gets moved; the two heads chain into a "virtual attention head" |
+
+![Diagram: the same pair of heads three times. In Q-composition the earlier head's output reaches the later head's query and changes what it searches for. In K-composition it reaches the key and changes how source positions advertise themselves, as in the induction head. In V-composition it reaches the value and changes what gets moved](../../visuals/diagrams/theory/06-interpretability/three-compositions.svg)
+
+Diagram: only one thing differs between the three pictures, which is the input that picks up the earlier head's output (yellow). The other two inputs read whatever else is in the stream. This is a simplification. The earlier output travels through the stream as well, and one later head can pick it up through two or three of its inputs at once. Source: [residual_stream_and_circuits_diagrams.py](../../visuals/src/theory/06-interpretability/residual_stream_and_circuits_diagrams.py).
 
 The best-known example of K-composition is the **induction head**, the circuit behind simple pattern copying (`A B … A` → `B`). [In-context learning and prompting](../05-capabilities/in-context-learning-and-prompting.md) explains what it does. The code in this note builds one by hand to show how.
 
@@ -298,6 +310,10 @@ The circuit that implements it:
 | Name mover heads | Attend to the remaining name and copy it to the output |
 | Negative name mover heads | Write in the opposite direction, lowering confidence |
 | Backup name mover heads | Take over if the name movers are knocked out |
+
+![Diagram: the IOI circuit in GPT-2 small, with layers 0 to 11 running upwards. Previous-token heads feed induction heads. Induction and duplicate-token heads tell the S-inhibition heads that John is repeated, and those tell the name movers to skip John. The name movers push for Mary, the negative heads push against her, and the backup heads are dashed](../../visuals/diagrams/theory/06-interpretability/ioi-circuit.svg)
+
+Diagram: the head classes in the table, with each head at its own layer. Follow the message (yellow) upwards: John is repeated, so skip John. The name movers then copy out the name that is left. The previous-token heads, which the table leaves out, only feed the induction heads. The wording of the messages is mine, the MLPs are left out, and the order from left to right means nothing. Source: [attention_head_roles_diagrams.py](../../visuals/src/theory/06-interpretability/attention_head_roles_diagrams.py).
 
 The numbers, from the paper:
 

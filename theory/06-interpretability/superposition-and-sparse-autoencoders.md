@@ -105,6 +105,10 @@ The training loss has two terms that pull against each other:
 
 $$\mathcal{L} = \underbrace{\lVert x - \hat{x} \rVert^2}_{\text{reconstruct well}} + \underbrace{\lambda \lVert f \rVert_1}_{\text{use few latents}}$$
 
+![Diagram: an input vector of 8 cells, all shaded, widens through the encoder into a column of 24 latents, of which three are lit. The decoder narrows it again into a rebuilt vector of 8 cells that looks almost the same as the input. One loss term sits on the column of latents and asks for few of them. The other joins the two ends and asks them to match](../../visuals/diagrams/theory/06-interpretability/sparse-autoencoder.svg)
+
+Diagram: the input uses every one of its cells, and the wide layer uses only a few (yellow). The rebuilt vector is made from those few and nothing else. The two loss terms (violet) act at different places. The sizes and values are made up: 8 cells, 24 latents and 3 of them on. Brighter means larger, and the constant offsets are left out. Source: [superposition_and_sparse_autoencoders_diagrams.py](../../visuals/src/theory/06-interpretability/superposition_and_sparse_autoencoders_diagrams.py).
+
 How to read the result:
 
 - Each column of $W_{\text{dec}}$ is one **dictionary direction**: a candidate feature direction in the model's activation space.
@@ -214,6 +218,10 @@ Walking through it:
 5. **Low penalty (0.03).** Reconstruction is nearly perfect (0.997 of variance explained), but about 21 latents fire per input and only 3 of the 40 true features are recovered. The SAE has found a dense code that reconstructs well and means nothing.
 6. **High penalty (0.4).** Reconstruction is worse (0.870), about 4.7 latents fire per input, and 39 of 40 true features are recovered with cosine above 0.9.
 7. **One latent up close.** Latent 5 has cosine 0.93 with true feature 0. It fires on 91% of the inputs where that feature is on and 1% where it is off.
+
+![Diagram: two runs of the same sparse autoencoder. With penalty 0.03 a bar for variance explained is almost full at 0.997, and 3 of 40 squares are lit. With penalty 0.40 the bar is shorter at 0.870, and 39 of 40 squares are lit](../../visuals/diagrams/theory/06-interpretability/rebuilt-but-not-found.svg)
+
+Diagram: the two runs from the code above, with the same 40 true features to find. The run that rebuilds its input best finds almost none of the true features (yellow). The run that rebuilds it less well finds all but one. A full bar would be a perfect rebuild. A feature counts as found when a dictionary direction matches it with cosine above 0.9. Source: [superposition_and_sparse_autoencoders_diagrams.py](../../visuals/src/theory/06-interpretability/superposition_and_sparse_autoencoders_diagrams.py).
 
 Three lessons carry over to real SAEs:
 
