@@ -35,6 +35,10 @@ Their figures:
 | 16,384 GPUs | 1.8 hours | Projected |
 | 131,072 GPUs | 14 minutes | Projected |
 
+![Diagram: Mean time to failure against the number of GPUs in a job, both on log scales. Two observed points, 47.7 days at 8 GPUs and 7.9 hours at 1,024, lie below a falling straight line from the formula. Two projected points, 1.8 hours at 16,384 GPUs and 14 minutes at 131,072, lie on it](../../visuals/diagrams/hardware-engineering/04-training-systems/failure-time-against-size.svg)
+
+Diagram: the four figures in the table (yellow), from weeks between failures down to minutes. Solid points are observed and hollow ones projected. The blue line is my calculation from the formula at 6.50 failures per 1,000 node-days, with 8 GPUs per server. The projections lie on it. The observed jobs failed about three to four times as often as it says, so read it as a trend. Source: [checkpointing_and_fault_tolerance_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance_diagrams.py).
+
 Real runs agree:
 
 - [Llama 3 405B](https://arxiv.org/pdf/2407.21783) had 466 interruptions in a 54-day window: 47 planned and 419 unexpected. About 78% of the unexpected ones were attributed to hardware, with GPU problems the largest share.
@@ -161,6 +165,10 @@ Writing to storage is slow. Copying memory is fast. So split the work, as [Check
 1. **Snapshot.** Copy the model state in memory. Training must not update weights until this finishes, or the copy would mix two different steps.
 2. **Persist.** Write the snapshot to storage in the background while training continues.
 3. **One at a time.** Never start a new checkpoint while one is still being written.
+
+![Diagram: Two timelines, each with two checkpoints. In the blocking one, the GPU waits for as long as each write takes. In the asynchronous one, the GPU stops only for a short snapshot and then trains while storage writes the checkpoint. The second snapshot starts when the first write has finished](../../visuals/diagrams/hardware-engineering/04-training-systems/async-checkpoint.svg)
+
+Diagram: two checkpoints of the same size, saved both ways. The writes take equally long. With a snapshot (yellow), training stops only for the copy in memory. The dashed line is the rule of one at a time: the second snapshot may not start before the first write has finished. The lengths are made up, and a real run trains for much longer between saves. Source: [checkpointing_and_fault_tolerance_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance_diagrams.py).
 
 CheckFreq also writes each checkpoint to a new file and keeps two on disk, one complete and one in flight, so a crash during a write cannot corrupt the only good copy. It reports overhead within 3.5% while checkpointing far more often than once per epoch.
 

@@ -129,6 +129,10 @@ Recomputing only those parts:
 - Costs 2.7% extra compute, against 30–40% for full recomputation.
 - On a 530-billion-parameter model across 2,240 GPUs, ran 29% faster than full recomputation.
 
+![Diagram: Three schemes compared, with the activations stored for one layer on the left and the extra compute on the right. Keeping everything stores 100% and adds none. Selective recomputation drops the attention internals, stores 30% and adds 2.7%. Full recomputation stores only the layer's input, 2%, and adds 30 to 40%](../../visuals/diagrams/hardware-engineering/04-training-systems/selective-recomputation.svg)
+
+Diagram: the attention internals (yellow) are most of what a layer stores, yet recomputing them is a small part of its work. The shares on the left are my arithmetic, from the formula above and the paper's GPT-3 sizes: 96 heads, 2,048 tokens and hidden size 12,288. The percentages on the right are the paper's, and the paler end of the last bar is its range. Source: [activation_checkpointing_and_gradient_accumulation_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation_diagrams.py).
+
 ### Reversible layers: recomputing backwards
 
 [Gomez et al. (2017)](https://arxiv.org/pdf/1707.04585) designed layers whose inputs can be worked out exactly from their outputs. Split the input into halves $x_1, x_2$ and compute:
@@ -168,6 +172,10 @@ This works because the loss is an average over examples, so the gradient of a bi
 1. Split the intended batch into $N$ micro-batches.
 2. For each micro-batch: run forward, divide the loss by $N$, run backward. Do not zero the gradients, so each backward pass adds to the running total.
 3. After the $N$th micro-batch: take the optimiser step, then zero the gradients.
+
+![Diagram: A timeline of four micro-batches, each a forward and a backward pass, and then one optimiser step. Activation memory rises and falls once per micro-batch and peaks at a quarter of what the whole batch would need. Below it the gradient total fills up a quarter at a time, and goes back to zero after the optimiser step](../../visuals/diagrams/hardware-engineering/04-training-systems/accumulation-timeline.svg)
+
+Diagram: four micro-batches and one update. Activation memory starts again from zero each time, so its peak is that of one micro-batch. The gradient total (yellow) is carried from one to the next. Its memory does not grow: each box is the same size, and the filled part shows how many micro-batches it includes. The lengths of the passes are made up. Source: [activation_checkpointing_and_gradient_accumulation_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation_diagrams.py).
 
 ### A runnable check
 

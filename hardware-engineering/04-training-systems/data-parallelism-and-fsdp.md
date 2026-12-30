@@ -63,6 +63,10 @@ The loss is an average over examples. So the gradient of the full batch is the a
 
 With these, the paper reports near-linear scaling to 256 GPUs.
 
+![Diagram: Two timelines of the backward pass and the update that follows it. In the first, the gradients of layers 4 to 1 are sent only after the whole backward pass, and the GPU waits for all four. In the second, each layer's gradients are sent while the next layer is being computed, so the GPU waits only for the last one and finishes earlier](../../visuals/diagrams/hardware-engineering/04-training-systems/bucket-overlap.svg)
+
+Diagram: the backward pass and the update of one step. The gradients on the network (yellow) take just as long in both timelines. In the second, three of the four are sent while the GPU is busy anyway. The picture is simplified: one layer fills exactly one bucket, the lengths are made up, and the forward pass is left out. Source: [data_parallelism_and_fsdp_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp_diagrams.py).
+
 ### The ceiling
 
 Every rank holds everything: weights, gradients and optimiser state. Adding GPUs adds throughput, but frees no memory.
@@ -83,6 +87,10 @@ So split ("shard") the state: each rank keeps only $1/N_d$ of it, where $N_d$ is
 | 3 | + parameters | $16\Psi/N_d$ | $3\Psi$ |
 
 Here $\Psi$ is the parameter count, and memory is in bytes for mixed-precision Adam.
+
+![Diagram: Four rows of bars for the memory each GPU holds, with columns for weights, gradients and optimiser state. Plain data parallelism holds all three in full, 120 GB. Stage 1 keeps 1/64 of the optimiser state, 31.4 GB in total. Stage 2 also keeps 1/64 of the gradients, 16.6 GB. Stage 3 also keeps 1/64 of the weights, 1.9 GB](../../visuals/diagrams/hardware-engineering/04-training-systems/zero-stages.svg)
+
+Diagram: the 7.5-billion-parameter model from the previous section on 64 GPUs, drawn to scale. Blue is a full copy. Yellow is the copy that the stage splits for the first time: the sliver is what each GPU keeps, and the dashed box is what it no longer holds. The master weights, 30 of the 90 GB, are counted with the optimiser state, as in the table. Source: [data_parallelism_and_fsdp_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp_diagrams.py).
 
 How each stage is possible:
 
@@ -202,6 +210,10 @@ Other limits:
 - With FSDP, one unit's full weights must still fit on a GPU.
 
 When these bite, the model itself must be split. See [Tensor, pipeline and expert parallelism](tensor-pipeline-and-expert-parallelism.md).
+
+![Diagram: the same batch of four examples and four-layer model, drawn four times and shared between two GPUs. Data parallelism splits the examples, tensor parallelism halves every matrix, pipeline parallelism gives each GPU two layers, and expert parallelism gives each GPU two of the four experts in every layer.](../../visuals/diagrams/hardware-engineering/04-training-systems/four-ways-to-split.svg)
+
+Diagram: the choices beyond data parallelism. Data parallelism, in the first column, cuts only the batch, so every GPU runs the whole model. FSDP stores the weights in pieces but runs the same way. The other three cut the model itself: inside each matrix, between layers, or between the experts of a mixture-of-experts model. The cut is yellow, and grey is what a method leaves whole. Source: [tensor_pipeline_and_expert_parallelism_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py).
 
 ## Trade-offs
 

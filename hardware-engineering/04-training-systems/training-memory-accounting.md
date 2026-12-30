@@ -54,6 +54,10 @@ You will see 10, 16 and 18 bytes per parameter in the literature. They are all c
 | [How to Scale Your Model](https://jax-ml.github.io/scaling-book/training/) | 2 (bf16) | not counted | 8 | 10 bytes |
 | [FP8-LM](https://arxiv.org/pdf/2310.18313) | 2 (16-bit master copy) | 1 (8-bit) | 1 + 2 | 6 bytes |
 
+![Diagram: One row of bars for each of the four sources, with one column for each kind of copy. ZeRO and the Hugging Face guide count every copy, but gradients are 2 bytes in one and 4 in the other. How to Scale Your Model leaves out the master copy and the gradients. FP8-LM leaves out the weights in use, and its other bars are shorter](../../visuals/diagrams/hardware-engineering/04-training-systems/bytes-per-parameter.svg)
+
+Diagram: the table as bars, with one column for each kind of copy. The gradients (yellow) alone explain the step from 16 to 18 bytes. A dashed box is a copy that the source leaves out, drawn at the largest size in its column. FP8-LM's 2 bytes are its master copy, so the 8-bit weights in use are the part it does not count. Source: [training_memory_accounting_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/training_memory_accounting_diagrams.py).
+
 Things to notice:
 
 - The optimiser's 8 bytes appear in the first three rows. For Adam it is the largest single item.
@@ -122,6 +126,10 @@ Walking through it:
 2. **`activation_gb`, mode `full`** applies the formula above to all 32 layers. Storing everything for just 8 sequences costs 245 GB.
 3. **Mode `selective`** drops the $5\,as^2b$ term. That term is 172 of the 245 GB, about 70%. This matches the 70% saving that Korthikanti et al. report for a GPT-3-sized model at 2.7% extra compute.
 4. **Mode `recompute`** keeps only each layer's input, $2\,sbh$ bytes. Memory falls to 4.3 GB, but every layer's forward pass is run twice.
+
+![Diagram: four bars on one scale. Inference needs 14 GB. Training needs 356.8 GB when every activation is kept, 185 GB when the attention scores are recomputed, and 116.3 GB when every layer is recomputed. A dashed line marks one 80 GB GPU, and all three training bars cross it](../../visuals/diagrams/hardware-engineering/04-training-systems/seven-billion-budget.svg)
+
+Diagram: the same figures drawn to scale. The model states (weights, gradients and Adam's statistics) are more than one 80 GB GPU can hold, so saving on activations (yellow) is not enough on its own. The totals on the right are my sums. Source: [training_memory_accounting_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/training_memory_accounting_diagrams.py).
 
 The lesson: on one GPU this model does not fit for training, for two separate reasons. The model states need sharding across devices. The activations need recomputation or a smaller batch.
 

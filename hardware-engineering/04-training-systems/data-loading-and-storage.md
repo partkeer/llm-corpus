@@ -63,6 +63,10 @@ The model trains on fixed-length sequences of $T$ tokens. Documents vary in leng
 
 Packing wins on throughput. The D2L chapter measured 38% padding at $T = 1{,}024$ and 78% at $T = 4{,}096$ on its data. Packing gave about 1.6 times the useful throughput at the shorter length and more than 4 times at the longer one. These are measurements from one set-up, a single consumer GPU and a small model.
 
+![Diagram: eight documents of different lengths. Padded, each takes a row of its own and 38% of the space is blank. Packed end to end, the same documents fill five rows with nothing blank, and four of them are cut at the end of a row and continue on the next. Two bars show the measured padding: 38% in rows of 1,024 tokens and 78% in rows of 4,096.](../../visuals/diagrams/hardware-engineering/04-training-systems/padding-against-packing.svg)
+
+Diagram: the GPU computes every cell of a row, so the blanks (yellow) cost as much as text. Packing removes them. The price is that some documents are cut (arrows) and that several share a row. The eight documents are made up, with lengths chosen to leave 38% blank, as in the first bar. The two blues only tell neighbours apart. The bars show the D2L measurements to scale. Source: [data_loading_and_storage_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/data_loading_and_storage_diagrams.py).
+
 Each window reads $T + 1$ tokens, so that the targets are the inputs shifted by one. See [Language modelling objective](../../theory/01-foundations/language-modelling-objective.md).
 
 ## Step 5: shuffle, shard across GPUs, and stay resumable
@@ -83,6 +87,10 @@ Its recipe:
 4. Rank $r$ of `world` ranks takes every `world`-th entry of that slice, starting at position $r$.
 
 Nothing about the past needs to be stored except the step number. That number is the whole "cursor".
+
+![Diagram: 3,906 numbered windows are shuffled with a fixed seed and cut into steps of eight. The eight windows of step 7 are dealt out in turn to two ranks, four each. A run that crashes in step 7 restarts at step 7 and gets the same eight windows.](../../visuals/diagrams/hardware-engineering/04-training-systems/step-to-batch.svg)
+
+Diagram: the recipe with the numbers of the code below: 3,906 windows, a global batch of $G = 8$ and two ranks. The seed fixes the shuffled order, and the step number picks the slice (yellow). A run that crashes and asks for step 7 again therefore gets exactly the windows it missed. The window numbers are the ones the code draws in epoch 0. Source: [data_loading_and_storage_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/data_loading_and_storage_diagrams.py).
 
 ### A runnable sketch
 

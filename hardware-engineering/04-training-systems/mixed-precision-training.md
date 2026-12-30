@@ -147,6 +147,10 @@ PyTorch packages the recipe as two tools, described in its [AMP documentation](h
 4. `scaler.step(optimizer)`: unscale the gradients, then step. If any gradient is infinite or NaN, the step is skipped.
 5. `scaler.update()`: adjust the scale factor for next time.
 
+![Diagram: One training step as a loop between two bands. In the 32-bit band are the master weights, the softmax, normalisation and loss, a multiplication by S, a division by S, and the optimiser update. In the 16-bit band are the matrix multiplications and the backward pass. Arrows cross between the bands four times, and the update leads back to the master weights](../../visuals/diagrams/hardware-engineering/04-training-systems/precision-through-a-step.svg)
+
+Diagram: one step, starting at the master weights and following the arrows. The heavy arithmetic is in 16 bits. The delicate parts stay in 32 (yellow), including both ends of loss scaling, where S is the scale factor. Two things are simplified. Softmax and normalisation really sit between the matrix multiplications of every layer, and their share of the backward pass also runs in 32 bits. Source: [mixed_precision_training_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/mixed_precision_training_diagrams.py).
+
 One ordering rule causes many bugs. Gradient clipping (see [Optimisers and schedules](../../theory/03-training/optimisers-and-schedules.md)) must see the true gradients, so call `scaler.unscale_(optimizer)` before clipping.
 
 ## BF16: the same idea without loss scaling

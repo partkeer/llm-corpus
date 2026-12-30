@@ -39,6 +39,10 @@ A tiny example with three ranks holding `[1, 2, 3]`, `[10, 20, 30]` and `[100, 2
 - **Reduce-scatter**: rank 0 gets `[111]`, rank 1 gets `[222]`, rank 2 gets `[333]`.
 - **All-gather**: every rank ends with all nine numbers in rank order.
 
+![Diagram: three ranks start with 1, 2, 3 and 10, 20, 30 and 100, 200, 300. Six tables show what they hold afterwards. Broadcast copies rank 0's row to all. Reduce leaves the sums 111, 222, 333 at rank 0, all-reduce leaves them at every rank, and reduce-scatter leaves one at each. All-to-all swaps rows and columns. All-gather gives every rank all nine numbers.](../../visuals/diagrams/hardware-engineering/04-training-systems/six-collectives.svg)
+
+Diagram: the example above, for all six collectives. The colour of a number shows which rank it came from, and sums (yellow) belong to nobody in particular. Three of the operations only move or copy numbers. The other three also add them, and differ in who gets the result. Rank 0 is taken as the root of the broadcast and the reduce. Source: [collective_communication_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/collective_communication_diagrams.py).
+
 Two identities from the NCCL documentation are worth remembering:
 
 - A reduce followed by a broadcast equals an all-reduce.
@@ -162,6 +166,10 @@ The weakness is the number of rounds, $2(N-1)$. Each round carries a fixed delay
 | Ring | Optimal | Number of GPUs | Large buffers, modest GPU counts |
 | Double binary tree | Full | Logarithm of GPU count | Very large GPU counts |
 | Hierarchical ring | Good | Between the two | Clusters of multi-GPU servers |
+
+![Diagram: eight GPUs joined in four ways. All send to one parameter server: 2 steps. In a ring, each sends to the next: 14 steps. In two rings of four, one per server, with links between the servers: 8 steps. In two binary trees over the same eight GPUs: 6 steps.](../../visuals/diagrams/hardware-engineering/04-training-systems/all-reduce-shapes.svg)
+
+Diagram: the four rows of the table for $N = 8$ GPUs. The longest chain of messages (yellow) sets the delay: each one has to wait for the one before. The chain is run twice, once to collect the sum and once to hand it out, so the steps are twice its length (my arithmetic). Grey frames are servers with four GPUs each. A brighter circle passes data on in one tree and is a leaf of the other. Source: [collective_communication_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/collective_communication_diagrams.py).
 
 ## A rough cost model
 

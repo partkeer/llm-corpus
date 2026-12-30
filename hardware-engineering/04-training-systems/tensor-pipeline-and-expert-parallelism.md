@@ -19,6 +19,10 @@ Data parallelism, even with FSDP, still asks each GPU to compute every layer in 
 
 The alternative is model parallelism: several GPUs cooperate on the same sequences.
 
+![Diagram: the same batch of four examples and four-layer model, drawn four times and shared between two GPUs. Data parallelism splits the examples, tensor parallelism halves every matrix, pipeline parallelism gives each GPU two layers, and expert parallelism gives each GPU two of the four experts in every layer.](../../visuals/diagrams/hardware-engineering/04-training-systems/four-ways-to-split.svg)
+
+Diagram: one small mixture-of-experts model, cut between two GPUs in four ways. Follow the cut (yellow). What it does not touch is grey: with data parallelism, for example, each GPU has a copy of the whole model. The counts in the last row are for the simplest version of each method. The last three are for the forward pass, and the backward pass repeats them. Source: [tensor_pipeline_and_expert_parallelism_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py).
+
 ## Part 1: tensor parallelism
 
 ### The idea
@@ -142,6 +146,10 @@ The order in which forward and backward passes run matters for memory.
 - 1F1B saves memory because a micro-batch's activations are freed as soon as its backward pass is done.
 - Interleaving shrinks the bubble by a factor $v$, but communication also rises by a factor $v$, because activations change GPU more often.
 
+![Diagram: two timetables for eight micro-batches on four GPUs, both 22 time slots long. With all forward passes first, GPU 1 holds the activations of all eight micro-batches. With forward and backward passes alternating, it never holds more than four. Every GPU waits in 6 slots either way.](../../visuals/diagrams/hardware-engineering/04-training-systems/pipeline-schedules.svg)
+
+Diagram: the first two rows of the table for $p = 4$ GPUs and $m = 8$ micro-batches, numbered in the cells. GPU 1 holds the activations of far fewer micro-batches (yellow) when passes alternate. The empty cells move but their number does not: 6 idle slots for 16 busy ones is the $(p-1)/m = 37.5\%$ of the formula. A forward and a backward pass are drawn equally long, which is a simplification. Source: [tensor_pipeline_and_expert_parallelism_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py).
+
 Stages should also do equal work. Llama 3's pipeline put only the embedding on the first stage and only the output layer and loss on the last, to keep the stages balanced ([Meta (2024)](https://arxiv.org/pdf/2407.21783)).
 
 ## Part 3: expert parallelism
@@ -162,6 +170,10 @@ From the [Megatron Core MoE report](https://arxiv.org/html/2603.07685v1):
 2. **Dispatch.** An [all-to-all](collective-communication.md) exchange sends each token to the GPUs hosting its chosen experts.
 3. **Compute.** Each GPU runs its local experts on the tokens it received.
 4. **Combine.** A second all-to-all returns the results to the GPUs the tokens came from.
+
+![Diagram: three GPUs, each starting with three tokens and holding two experts. In the first all-to-all exchange, tokens cross to the GPUs whose experts they need. The experts process them, and a second all-to-all exchange brings every token back to the GPU it started on.](../../visuals/diagrams/hardware-engineering/04-training-systems/expert-exchange.svg)
+
+Diagram: one mixture-of-experts layer on three GPUs, with $k = 1$ expert per token. A token's colour shows the GPU it belongs to, and a solid square has been through its expert. Follow token 3 through the two exchanges (yellow). Six of the nine tokens have to cross to another GPU, twice. The routing is made up, and evener than a real router's. Source: [tensor_pipeline_and_expert_parallelism_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py).
 
 Attention layers are unaffected and keep using the other forms of parallelism.
 
@@ -192,6 +204,10 @@ The ordering follows the network. Llama 3 lists its dimensions as tensor, contex
 - **Outermost, on the slowest links**: data parallelism, whose communication can be overlapped with compute.
 
 Llama 3's TP of 8 matches the 8 GPUs in each of its servers, as the Narayanan rule suggests.
+
+![Diagram: Llama 3 405B's 16,384 GPUs drawn as a solid block, 128 copies of the model wide, 16 pipeline stages tall and 8 tensor slices deep. One row of 8 is enlarged to show the eight GPUs of a single server, all joined by fast links.](../../visuals/diagrams/hardware-engineering/04-training-systems/gpu-grid.svg)
+
+Diagram: Llama 3 405B's configuration as a block, with one small square per GPU, to scale. A step along each edge changes one role: which copy of the model, which stage, or which slice of the matrices. The tensor direction talks most, so each row of 8 (yellow) stays inside one server. That makes 2,048 servers (my arithmetic). Context parallelism is left out, because its size here is 1. Source: [tensor_pipeline_and_expert_parallelism_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py).
 
 ## Trade-offs
 
