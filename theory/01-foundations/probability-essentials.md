@@ -89,6 +89,10 @@ So minimising cross-entropy and minimising KL divergence are the same thing, sin
 
 **KL is not symmetric.** $D_{KL}(p \| q)$ and $D_{KL}(q \| p)$ are generally different numbers, so the direction must always be stated. The snippet below shows a case.
 
+![Diagram: a bar of 1.190 nats for the cross-entropy of p and q, made of the entropy of p, 0.613, and the KL divergence of p and q in that order, 0.577. Below it, a longer bar of 0.745 for the KL divergence with p and q swapped](../../visuals/diagrams/theory/01-foundations/cross-entropy-split.svg)
+
+Diagram: the case from the snippet, drawn to scale. Training can shrink only the right-hand part of the upper bar (yellow), because the entropy belongs to the data. The violet bar measures the same pair with the roles swapped. It starts from its own zero, at the grey line, and has nothing to do with the entropy beside it. Source: [probability_essentials_diagrams.py](../../visuals/src/theory/01-foundations/probability_essentials_diagrams.py).
+
 ## Step 6: likelihood and the training loss
 
 **Likelihood** is the probability the model assigns to the data that was actually observed. Training by maximum likelihood means adjusting the weights to make that probability as high as possible.

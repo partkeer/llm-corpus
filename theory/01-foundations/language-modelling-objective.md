@@ -80,6 +80,10 @@ Why the negative logarithm? It turns a probability into a measure of surprise.
 
 Being confidently wrong is punished heavily. Being right and confident costs nothing.
 
+![Diagram: the loss plotted against the probability given to the correct token. It rises slowly from 0 at probability 1 to 0.69 at 0.5 and 2.30 at 0.1, then climbs almost vertically through 4.61 at 0.01 to 10.8 for an untrained model](../../visuals/diagrams/theory/01-foundations/surprise-curve.svg)
+
+Diagram: the table as a curve. Read it from right to left. Halving the probability from 1 to 0.5 costs little, but below 0.1 the curve turns sharply upwards (yellow). It has no top: as the probability approaches zero, the loss grows without limit. The dashed line is where a model that has learned nothing starts, explained below the code. Source: [language_modelling_objective_diagrams.py](../../visuals/src/theory/01-foundations/language_modelling_objective_diagrams.py).
+
 ```python
 import numpy as np
 
@@ -131,6 +135,10 @@ During training, the model always sees the **true** previous tokens, even if it 
 | Positions computed | All at once | One at a time |
 
 This mismatch has a name, **exposure bias**. [Bengio et al. (2015)](https://arxiv.org/pdf/1506.03099) describe the risk: at generation time, an early mistake is fed back in and can push the model into situations it never saw in training, where errors compound. Their proposed fix, scheduled sampling, sometimes feeds the model its own predictions during training. Large language models today are still trained with plain teacher forcing.
+
+![Diagram: the sentence "The cat sat on the mat" in two lanes. In both, the model wrongly predicts "in" after "The cat sat". In training the true token "on" goes in next, and the later predictions are right. In generation "in" goes in next, and the model continues with "a box"](../../visuals/diagrams/theory/01-foundations/teacher-forcing.svg)
+
+Diagram: the same mistake in two settings. Look at the token that goes in straight after it (yellow). In training it comes from the text, so one wrong guess does no harm to the next. In generation it is the wrong guess itself, and everything after is built on it. The mistake and the words after it are made up, and a real model does not always drift. Source: [language_modelling_objective_diagrams.py](../../visuals/src/theory/01-foundations/language_modelling_objective_diagrams.py).
 
 ## Variations
 

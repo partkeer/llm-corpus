@@ -20,6 +20,10 @@ Tokenisation chops text into small pieces called tokens and replaces each piece 
 
 The [Hugging Face tokeniser summary](https://huggingface.co/docs/transformers/tokenizer_summary) describes these trade-offs. Subword tokenisation keeps common words whole and breaks rare words into known parts, and it is what modern LLMs use.
 
+![Diagram: the sentence "The cat is untrainable" cut in three ways on the same scale. Whole words give 4 pieces, with "untrainable" replaced by an unknown-word token. Single characters give 22 pieces. Subwords give 6, with "untrainable" as "un", "train" and "able"](../../visuals/diagrams/theory/01-foundations/one-sentence-three-splits.svg)
+
+Diagram: follow the rare word (yellow) down the page. Whole words lose it, single characters spell it out in many tiny pieces, and subwords keep it in three familiar parts. The word split assumes a vocabulary that lacks "untrainable". The subwords are those of the [Llama 3 tokeniser](https://huggingface.co/NousResearch/Meta-Llama-3-8B-Instruct/blob/main/tokenizer.json). A space (␣) counts with the word after it, except in the character row. Source: [tokenisation_diagrams.py](../../visuals/src/theory/01-foundations/tokenisation_diagrams.py).
+
 ## How byte-pair encoding (BPE) works
 
 BPE is the most common subword method. It was adapted for language models in [Sennrich et al. (2016)](https://arxiv.org/pdf/1508.07909).

@@ -161,7 +161,11 @@ The width-2 result above is a small instance of a general limit.
 
 [Yang et al. (2017)](https://arxiv.org/pdf/1711.03953) treat language modelling as factorising a large matrix: one row per context, one column per token. The logits are a product of context vectors and token vectors, both of width $D$, so the rank of that product is bounded by $D$.
 
-If the true matrix has higher rank than $D$, no model of that form can reproduce it exactly, however powerful its layers. They call this the softmax bottleneck. Their experiments were on recurrent language models. LLM widths are in the thousands, which loosens the limit without removing it.
+![Diagram: a grid of scores with 13 contexts down the side and 26 tokens along the top. It is the product of a tall thin grid with one row per context and a short wide grid with one column per token. Both small grids are only 3 cells wide in the direction they share, marked width D](../../visuals/diagrams/theory/01-foundations/softmax-bottleneck.svg)
+
+Diagram: each score is the dot product of one row and one column (white outlines). All 338 of them come from two small grids that share the narrow width D (yellow). So every row of scores is a mix of the same D rows, those of the token grid. Here D is 3, the numbers are random, and brighter means larger. Source: [embeddings_and_unembedding_diagrams.py](../../visuals/src/theory/01-foundations/embeddings_and_unembedding_diagrams.py).
+
+If the true matrix has higher rank than $D$, no model of that form can reproduce it exactly, however powerful its layers. Yang et al. call this the softmax bottleneck. Their experiments were on recurrent language models. LLM widths are in the thousands, which loosens the limit without removing it.
 
 ## Reading the model's mind: the logit lens
 
@@ -178,6 +182,10 @@ What the post observed:
 - The predictions gradually converge on the final answer across layers, often getting close long before the end.
 - A typical progression is: nonsense, then shallow guesses (the right part of speech), then better guesses.
 - Intermediate layers almost never look like the input token. The input is converted straight away into "a guess about the output".
+
+![Diagram: the text "The opposite of hot is" passes down through four groups of layers. After each group, the final normalisation and unembedding give three guesses: first nonsense, then common adjectives, then warm, cool and cold, and after the last layers cold in first place](../../visuals/diagrams/theory/01-foundations/logit-lens.svg)
+
+Diagram: the last row is the model as built. The dashed boxes are the same final step, borrowed and applied early. The answer (yellow) is missing at first, then in third place, then in first. The words are made up to show the progression described above, and are not a real model's output. Real progress is less tidy, and often reaches the answer well before the last layer. Source: [embeddings_and_unembedding_diagrams.py](../../visuals/src/theory/01-foundations/embeddings_and_unembedding_diagrams.py).
 
 A refinement is the [tuned lens](https://arxiv.org/pdf/2303.08112). It trains a small affine map for each layer before unembedding. The authors describe the plain logit lens as often brittle, and show an example where it gives nothing interpretable before layer 21 while the tuned lens does.
 

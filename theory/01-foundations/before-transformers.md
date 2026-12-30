@@ -25,6 +25,10 @@ What changed over time is the answer to one question: **how is the history summa
 | Recurrent networks with attention (2014) | One vector plus a look back at every input word | Still sequential |
 | Transformers (2017) | No summary: every earlier token is kept and consulted | Cost grows with the square of the length |
 
+![Diagram: four small pictures of the words "the cat sat on the" leading to "mat". In the first only the last two words feed the prediction. In the RNN a vector is passed from word to word and only the last one feeds it. With attention, every one of those vectors feeds it. In the transformer every word feeds it directly](../../visuals/diagrams/theory/01-foundations/how-history-is-kept.svg)
+
+Diagram: the routes by which earlier words reach the prediction (yellow). Each circle is the vector after one more word. The first panel uses a window of two words, and dashed words are out of reach. The third panel is simplified: the 2014 models were translators, so they looked back at the sentence being translated, not at their own output. Inside a transformer, the words also read each other before this last step. Source: [before_transformers_diagrams.py](../../visuals/src/theory/01-foundations/before_transformers_diagrams.py).
+
 ## Stage 1: n-gram models
 
 ### The idea
@@ -108,6 +112,10 @@ $$c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t$$
 - $\odot$ means element-by-element multiplication.
 
 The important detail is that the old memory is multiplied by a gate and then **added** to, not pushed through a squashing function. If the forget gate stays near 1, information and gradients pass through almost untouched.
+
+![Diagram: three steps of two memories, drawn as straight lines. The LSTM's cell state is multiplied by a forget gate and has new content added through an input gate at each word. The ordinary RNN's hidden state is multiplied by weights, has the new word added, and then goes through a tanh box at each word](../../visuals/diagrams/theory/01-foundations/lstm-memory-lane.svg)
+
+Diagram: follow each memory from left to right. The LSTM's lane (yellow) meets only a multiplication and an addition at each word. The RNN's is mixed by a full weight matrix instead of a gate, and then runs through `tanh` every time. New content for the LSTM is squashed before it is added, but the old memory never is. How the gates are computed, and the LSTM's output, are left out. Source: [before_transformers_diagrams.py](../../visuals/src/theory/01-foundations/before_transformers_diagrams.py).
 
 A **GRU** (gated recurrent unit) is a simplified variant that merges the forget and input gates into one update gate and merges the cell and hidden states.
 
