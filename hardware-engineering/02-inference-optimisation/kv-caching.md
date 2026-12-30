@@ -96,6 +96,10 @@ Worked example for a LLaMA-style 7B model (32 layers, 32 heads of size 128, 16-b
 3. For a 4,096-token conversation: about 2 GB.
 4. For 32 such conversations at once: about 64 GB, far more than the 13 GB of weights.
 
+![Diagram: A long box, 32 layers high and 32 heads deep, with one slice for every token. The last slice is pulled out and shown face on as two square tables of 32 by 32 cells, one for keys and one for values, 524,288 bytes in all. Bars underneath show 2 GB for one conversation of 4,096 tokens, 64 GB for 32 of them, and 13 GB for the weights.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/cache-size-box.svg)
+
+Diagram: every new token adds one slice (yellow) to the box, and none is ever recomputed. The slice never changes size, so the cache grows in step with the conversation. The bars are to scale. The box is not: it shows 27 slices where a full conversation has 4,096. Source: [kv_caching_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/kv_caching_diagrams.py).
+
 Published examples of the same arithmetic:
 
 | Model | Per token | Source |

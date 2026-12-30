@@ -23,6 +23,10 @@ Routing sends each request to the cheapest model likely to handle it, and a casc
 
 The distinction, and the names **pre-generation** and **post-generation** for the two decision points, follow the survey by [Moslem and Kelleher (2026)](https://hal.science/hal-05528300/document).
 
+![Diagram: two flows for one hard request. With a router, the request goes to the router, then straight to the large model, then to the answer, and the small model is not used. In a cascade, the small model answers first, a check looks at that answer, and the large model then runs as well.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/router-or-cascade.svg)
+
+Diagram: the same hard request on its way through both designs, with the ways not taken dashed. What differs is where the decision (yellow) sits. The router has to guess from the request. The cascade has a first answer to judge, but for this request that attempt is paid for and thrown away. An easy request would leave the cascade after one small model. Source: [model_routing_and_cascades_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/model_routing_and_cascades_diagrams.py).
+
 ## Routing
 
 ### What the router is
@@ -109,6 +113,10 @@ At inference they use the early layers as a draft model and the remaining layers
 - **Batching.** Sequences in a batch share each layer's kernel. If one exits early, the others still need the layer, so little is saved unless all exit together.
 - **Memory-bound decode.** Skipping half the layers saves half the weight reads, which is a real gain, but only for the sequences that skip.
 - **Training.** A standard model's intermediate layers are not trained to produce final answers.
+
+![Diagram: a grid of 12 layers by 8 sequences in one batch. Seven sequences are ready to stop after 3 to 7 layers, and one needs all 12. Every cell above the point where a sequence was ready is grey and wasted, because all 12 layers run for the whole batch.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/early-exit-in-a-batch.svg)
+
+Diagram: seven of these eight sequences are ready to stop early (ticks), but one needs every layer (yellow). Each layer runs once for the whole batch, so the grey cells are computed or left idle and nothing finishes sooner. Alone, the average sequence would need 5.5 layers instead of 12. The depths are made up, and that average is my arithmetic from them. Source: [model_routing_and_cascades_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/model_routing_and_cascades_diagrams.py).
 
 Permanent layer removal is covered in [pruning and sparsity](pruning-and-sparsity.md).
 
@@ -208,6 +216,10 @@ Walking through it:
 6. The cascades run the small model first, score the answer, and escalate the lowest-scoring 40%. With a good check the result is within two points of always using the large model, at under half the cost.
 7. The cascade does better than the router here because it sees evidence about the answer, not just the question. Its cost is slightly higher: every query pays for the small model.
 8. The oracle beats always using the large model. Sometimes the small model is right when the large one is wrong.
+
+![Diagram: a plot of correct answers against cost per request. A straight line joins always small at 50% and always large at 82%. At a cost near 7, the poor router sits almost on the line, the good router 8.5 points above it and the good cascade 16.5 points above it. A perfect choice is 25.9 points above.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/better-than-random.svg)
+
+Diagram: the results of the code, with each strategy placed by what it costs and how often it is right. Sending requests to the two models at random gives any point on the yellow line, so only the height above that line counts (the number at each point, in percentage points). The poor router saves money too, but hardly beats chance. The upright axis starts at 45%. Source: [model_routing_and_cascades_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/model_routing_and_cascades_diagrams.py).
 
 The model curves, noise levels and costs are invented. The cascade's advantage depends entirely on how good the answer check is assumed to be.
 

@@ -77,6 +77,10 @@ Animation: three prompts from the runnable example below, in blocks of 4 tokens.
 - A conversation that branches (several different follow-ups to one history) becomes several branches under one shared path.
 - The scheduler uses the tree too. When requests are queued, it runs those with the longest cached prefix first, to avoid the cache being pushed out and rebuilt repeatedly.
 
+![Diagram: a tree grows from a root through one system prompt to two chats, each with follow-ups. A new request follows the system prompt and chat A, then adds a new branch.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/radix-tree.svg)
+
+Diagram: each box is a run of tokens whose keys and values are kept once, however many prompts pass through it. A new request walks from the root for as long as its tokens match (yellow). Where the path ends, the rest of the request is computed and added as a new branch (blue). The chats are made up, and box widths do not show their length. Source: [prompt_and_prefix_caching_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py).
+
 ### Method 3: compare with the last request (llama.cpp)
 
 The [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) takes the simplest approach. With `cache_prompt` enabled, the prompt is compared with the previous completion and only the unseen ending is evaluated.
@@ -236,6 +240,10 @@ Using a write price of 1.25 and a read price of 0.1 (block 7 of the snippet):
 
 OpenAI's documentation gives the same 1.35 and 2.15 figures for its own rates.
 
+![Diagram: two plots of cost against requests. For one request caching costs 1.25 against 1.00. For two it costs 1.35 against 2.00, and for ten 2.15 against 10.00.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/cost-of-reuse.svg)
+
+Diagram: the table drawn as two plots, two requests on the left and ten on the right. The lines meet between one request and two (yellow), so a prefix used once costs more with caching and a prefix used twice costs less. The cost covers only the shared prefix, with every reuse arriving before the entry expires. The points between 2 and 10 are calculated from the same two prices. Source: [prompt_and_prefix_caching_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py).
+
 The saving in time is separate from the saving in money. A cache hit removes prefill work for the shared part, so the first output token arrives sooner. The output tokens themselves are generated at the usual speed.
 
 For a self-hosted server there is no price list, but the same trade exists: memory spent holding old prefixes is memory not available for running requests.
@@ -243,6 +251,10 @@ For a self-hosted server there is no price list, but the same trade exists: memo
 ## Writing cache-friendly prompts
 
 Everything follows from one rule: **a change invalidates everything after it**. So put the things that change last.
+
+![Diagram: the same prompt sent twice. With the time at the start, the second request reuses nothing. With the time at the end, it reuses the tools, system prompt, documents and history.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/cache-friendly-prompt.svg)
+
+Diagram: the same prompt sent at 10:41 and again at 10:42. A server can reuse saved work only up to the first difference. With the time at the start nothing is reused, although the rest has not changed. With the time at the end, everything before it is reused (yellow). The lengths are made up. The user's new message, which would also go at the end, is left out. Source: [prompt_and_prefix_caching_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py).
 
 1. **Stable content first.** Tool definitions, system prompt and reference documents go at the start. The user's newest message goes at the end.
 2. **Keep volatile values out of the opening.** The [Manus write-up](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus) singles out a timestamp at the start of the system prompt as a common mistake. A clock that changes every second makes every request unique from its first line.

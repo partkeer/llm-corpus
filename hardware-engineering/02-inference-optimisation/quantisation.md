@@ -80,6 +80,10 @@ Animation: the five weights from the worked example snap to a grid of evenly spa
 | What is quantised | Weights only, or weights and activations | Activations are harder because their range depends on the input |
 | When | After training (PTQ) or during training (QAT) | QAT is more accurate, but needs training |
 
+![Diagram: The same table of twenty weights rounded three times. With one scale for all, most cells have a large error and the average is 0.33. With one scale per row, only the row holding the weight 8.0 has large errors and the average is 0.08. With one scale per group of two, only one neighbour of 8.0 has a large error and the average is 0.03.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/scale-granularity.svg)
+
+Diagram: granularity, on twenty made-up weights rounded to 4 bits. A white outline goes round the weights that share a scale, and a brighter red means a larger rounding error. The outlier (yellow) keeps its own value and spoils only the weights inside its outline. The averages are calculated the way the worked example rounds. Real groups are larger than two weights, so their scales cost less. Source: [quantisation_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/quantisation_diagrams.py).
+
 **PTQ** (post-training quantisation) takes a finished model and converts it. Some methods use a small **calibration set** of example text to see how the model behaves.
 
 **QAT** (quantisation-aware training) simulates rounding in the forward pass during training so the weights adapt to it ([Jacob et al., 2017](https://arxiv.org/pdf/1712.05877)).
@@ -87,6 +91,10 @@ Animation: the five weights from the worked example snap to a grid of evenly spa
 For LLMs, PTQ dominates because retraining is so expensive.
 
 ## Main methods for LLMs
+
+![Diagram: The same table of weights and the same row of inputs under three methods; the third input is far larger than the rest. LLM.int8 lifts out that input and its column of weights and keeps them in 16 bits. GPTQ has rounded the first three columns and passes the error of the third on to the columns still to come. AWQ multiplies the third column by 3 and divides its input by 3 before rounding.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/three-ways-to-protect.svg)
+
+Diagram: the first three methods below, on the same made-up layer. Each input multiplies the column of weights under it, and a brighter cell is a larger weight. Yellow marks what each method does to protect the output. LLM.int8 leaves the column that meets the outlier unrounded. GPTQ lets later columns make up for an error. AWQ enlarges the column that matters, so that rounding it does less harm. Source: [quantisation_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/quantisation_diagrams.py).
 
 ### LLM.int8: treat outliers separately
 

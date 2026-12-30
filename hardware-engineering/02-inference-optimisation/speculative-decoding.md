@@ -74,6 +74,10 @@ In one line: accept with probability $\min(1, p(x)/q(x))$.
 
 On rejection, sample from the **residual** distribution, which is $\max(0, p - q)$ rescaled to sum to 1. It contains only the tokens the draft model under-weighted.
 
+![Diagram: bars for four tokens, the draft model beside the large model: 0.30 and 0.50, 0.40 and 0.30, 0.10 and 0.15, 0.20 and 0.05. The part that both share adds up to 0.75. The draft is too high by 0.10 and 0.15, and too low by 0.20 and 0.05.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/accept-or-resample.svg)
+
+Diagram: the two distributions from the runnable check below. Blue is what both models share, and it is accepted. Where the draft's bar is taller, the extra part is rejected. The replacement is drawn only from tokens whose draft bar is too short (yellow). What is lost and what is missing are always the same amount, here 0.25, so the large model's bars are filled exactly. Source: [speculative_decoding_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/speculative_decoding_diagrams.py).
+
 Temperature, top-k and top-p fit into this without special handling. Leviathan et al. note that each of them just changes the distribution being sampled, so apply them to $p$ and $q$ first and then use the rule.
 
 ### Why the output distribution is unchanged
@@ -163,6 +167,10 @@ $$\frac{1 - \alpha^{\gamma+1}}{(1 - \alpha)(\gamma c + 1)}$$
 
 Here $c$ is the time for one draft-model step divided by the time for one target-model step. The formula assumes the target can check $\gamma + 1$ positions as quickly as one.
 
+![Diagram: speed-up against acceptance rate for five drafted tokens. With a cheap draft model the curve passes through 1.57, 2.35 and 3.75 at rates of 0.5, 0.7 and 0.9. With an expensive one it passes through 0.79, 1.18 and 1.87. Below a speed-up of 1, drafting makes things slower.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/speed-up-curve.svg)
+
+Diagram: the second formula with $\gamma = 5$. The percentages are $c$, the cost of one draft step relative to one step of the large model. Drafting pays only to the right of the break-even points (yellow), which I calculated from the formula. A cheap draft model may be wrong four times in five and still break even. An expensive one has to be right most of the time. Source: [speculative_decoding_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/speculative_decoding_diagrams.py).
+
 Reading the formulas:
 
 | Lever | Effect |
@@ -208,6 +216,10 @@ Some notes on these:
 ### Drafting a tree, not a line
 
 A single draft sequence fails at its first wrong token. An alternative is to propose several candidates per position, arranged as a tree, and verify all branches in one pass using an attention mask that lets each branch see only its own ancestors.
+
+![Diagram: on the left, a tree of seven drafted tokens after the prompt The cat: sat leads to on and down, on leads to the and a, and is leads to asleep. On the right, a grid with one row per token. Each row is filled only at the prompt, at the tokens above it in the tree and at itself.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/draft-tree.svg)
+
+Diagram: seven guesses go through the large model together, numbered in the order they sit in the input. A row of the grid shows what that token may see: the prompt (grey), its ancestors and itself. Tokens 1 and 2 are rival guesses for the same place, so neither sees the other. One branch is accepted (yellow) and the rest are thrown away. The words are made up. Source: [speculative_decoding_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/speculative_decoding_diagrams.py).
 
 - [SpecInfer](https://arxiv.org/pdf/2305.09781) organises drafts as a "token tree" and verifies it in parallel.
 - [Medusa](https://arxiv.org/pdf/2401.10774) builds its tree from the top few predictions of each extra head.

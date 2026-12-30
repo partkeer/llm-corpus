@@ -105,6 +105,10 @@ The code below works through it. At 50% sparsity with 16-bit weights:
 - A bitmap, one bit per original weight, brings it to 1.125 bytes per weight.
 - Dense 4-bit quantisation is 0.5 bytes per weight.
 
+![Diagram: Bars of bytes per original weight at 50, 75 and 90% zeros, each split into values and positions. With a position list the totals are 2.000, 1.000 and 0.400, and half of each is positions. With a bitmap they are 1.125, 0.625 and 0.325. Lines mark a dense 16-bit matrix at 2.0 and a dense 4-bit one at 0.5.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/bytes-per-weight.svg)
+
+Diagram: the figures printed by the code below, drawn to scale. In a list, each kept value brings a position (yellow) of the same size, so half of the bar is bookkeeping. In a bitmap the positions always cost 0.125 bytes, one bit for every original weight, kept or not. Both formats drop below the dense 4-bit line only at 90% zeros, out of the three levels shown. Source: [pruning_and_sparsity_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/pruning_and_sparsity_diagrams.py).
+
 Since generation is limited by bytes read, quantisation wins this comparison easily. Sparsity must reach about 90% before it competes (my arithmetic), and the evidence below is that LLMs degrade long before that.
 
 ### The cost of irregularity

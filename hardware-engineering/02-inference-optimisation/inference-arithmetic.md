@@ -102,6 +102,10 @@ Animation: one decode step of an 8-billion-parameter model at 16 bits on an H100
 
 Definitions follow [NVIDIA's benchmarking guide](https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html) (read December 2026). Its formula for ITL is (end-to-end latency − TTFT) ÷ (output tokens − 1).
 
+![Diagram: Two timelines. In the first, one request waits in a queue, goes through prefill and then produces ten evenly spaced tokens, with brackets for time to first token, inter-token latency and end-to-end latency. In the second, four overlapping requests share the GPU, and a frame picks out a stretch of time in which 11 tokens arrive.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/request-timeline.svg)
+
+Diagram: every metric counts from the moments when tokens (yellow) reach the user. The first three belong to one request. Throughput belongs to the server: it counts the tokens of every request in a stretch of time and divides by that time. All the times are made up, and requests 2 and 3 began before the picture starts. Source: [inference_arithmetic_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/inference_arithmetic_diagrams.py).
+
 Two traps:
 
 - **Output speed is defined in more than one way.** [Artificial Analysis](https://artificialanalysis.ai/methodology/performance-benchmarking) divides output tokens by the whole request duration, including the wait for the first token. That is lower than 1 ÷ ITL.

@@ -90,6 +90,10 @@ Two remedies:
 - **Fewer kernels**, by fusion.
 - **CUDA graphs.** Record a fixed sequence of kernel launches once, then replay the whole sequence with one call. The Red Hat article notes the conditions: only GPU operations, and inputs at fixed memory addresses.
 
+![Diagram: The same stretch of work on three time lines. As separate kernels there are 13 waits for a launch, one before every kernel. After fusion each run of small kernels has become one, and 8 waits are left. Replayed as a CUDA graph, the original 13 kernels follow one another after a single launch, with only a thin gap between them.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/launch-gaps.svg)
+
+Diagram: the two remedies, applied to the same made-up stretch of 13 kernels. The dark blocks are small operations such as additions. Yellow is time the GPU spends waiting for the CPU to launch a kernel, drawn far too long. Fusion removes some of the waits, and a recorded graph all but one. The thin gaps stay, because the GPU itself needs about a microsecond to start a kernel. The study above measured those: [its step already ran as a CUDA graph](https://arxiv.org/html/2611.00495v1). Source: [graph_compilation_and_operator_fusion_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion_diagrams.py).
+
 vLLM combines both. It compiles the model in pieces, split at the attention operation, and records a CUDA graph for each piece between attention calls ([vLLM documentation](https://docs.vllm.ai/en/stable/design/torch_compile/), read December 2026).
 
 ## Capture: the hard part in Python
@@ -109,6 +113,10 @@ A captured graph is valid only under the conditions it was captured with, such a
 ### Graph breaks
 
 When PyTorch's capture meets something it cannot put in a graph, it ends the graph there, runs that code in ordinary Python, and starts a new graph after it. The model still works. It is split into smaller compiled pieces with less to optimise in each.
+
+![Diagram: six operations form one compiled graph. With a print line after the second of them, there are two compiled graphs with ordinary Python between them.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/graph-break.svg)
+
+Diagram: the same six operations, compiled in one piece and in two. The compiler cannot capture the call to `print` (yellow), so it runs in ordinary Python between two smaller graphs. The add before it and the gelu after it can no longer be fused, because no compiled graph holds both. The operations are made up; printing is one of the [common causes PyTorch lists](https://docs.pytorch.org/docs/stable/user_guide/torch_compiler/torch.compiler_troubleshooting.html). Source: [graph_compilation_and_operator_fusion_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion_diagrams.py).
 
 ### Changing shapes
 

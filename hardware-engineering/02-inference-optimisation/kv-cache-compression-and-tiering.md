@@ -71,6 +71,10 @@ Attention is uneven. At each step, most of the attention weight lands on a small
 | [FastGen](https://arxiv.org/pdf/2310.01801) | A different rule for each attention head, chosen by profiling what that head attends to |
 | [SnapKV](https://arxiv.org/pdf/2404.14469) | For each head, the prompt tokens most attended to by the last part of the prompt |
 
+![Diagram: the same row of 40 cached tokens under four methods, each keeping 12. A sliding window keeps only the newest and fails. StreamingLLM adds the first four. H2O adds the six with the tallest bars of attention so far. SnapKV adds the six that the end of the prompt attends to most.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/which-tokens-stay.svg)
+
+Diagram: every method keeps some of the newest tokens (blue). They differ in what else they expect to matter (yellow), and in the evidence for it. The grey and yellow bars are attention weights. All four rows have the same budget, 12 tokens of 40. The weights are made up, and the picture shows one attention head at one moment. FastGen and Scissorhands are left out. Source: [kv_cache_compression_and_tiering_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/kv_cache_compression_and_tiering_diagrams.py).
+
 Two findings worth knowing:
 
 - **The first tokens matter for a strange reason.** StreamingLLM found that models put a lot of attention on the very first tokens, whatever they contain. The authors call these "attention sinks" and attribute them to softmax, which forces attention weights to sum to 1 even when nothing is relevant. Dropping them breaks the model, so a plain sliding window fails. Keeping them fixes it.
@@ -223,6 +227,10 @@ Worked estimate, from block 5 of the snippet. The transfer and prefill speeds ar
 - The cache for 8,000 tokens is 4.2 GB.
 - If prefill runs at 2,000 tokens per second, recomputing takes 4 seconds. Any tier faster than 1 GB per second wins.
 - If prefill runs at 10,000 tokens per second, recomputing takes 0.8 seconds. Now the tier must deliver over 5 GB per second, and the assumed SSD and network both lose.
+
+![Diagram: three bars on a time axis: loading 4.2 GB takes 0.21 seconds from CPU memory, 1.40 from a local SSD and 3.36 over a 10 Gbit network. One line marks recomputing in 0.80 seconds, which only CPU memory beats. Another marks 4.00 seconds, which all three beat.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/load-or-recompute.svg)
+
+Diagram: a tick means that loading (blue) finishes before the GPU could have rebuilt the cache (yellow). The bars stay the same in both cases. Only the speed of the GPU moves the yellow line, and that decides whether the SSD and the network are worth using. The speeds are the assumed round numbers above. Source: [kv_cache_compression_and_tiering_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/kv_cache_compression_and_tiering_diagrams.py).
 
 What this shows:
 

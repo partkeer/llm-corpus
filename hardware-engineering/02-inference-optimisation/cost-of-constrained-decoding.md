@@ -64,6 +64,10 @@ Reported result: under 40 microseconds per token for JSON, and up to 100 times f
 - A fast lexer handles the character-level rules, and a parser handles nesting.
 - A further shortcut, which the authors call the slicer, applies to common cases.
 
+![Diagram: seven tokens spelled out letter by letter. On the left each token is checked separately, and five of them fail at the same letter a, for 24 characters checked. On the right the tokens share their beginnings in a tree, the letter a fails once, and everything after it is skipped, for 8 characters checked.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/vocabulary-trie.svg)
+
+Diagram: seven tokens, for a format that allows only the fields "note" and "number". Checked one at a time, five tokens fail at the same letter (yellow). In the tree that letter is read and rejected once, and the grey letters behind it are never looked at. The tokens and the format are made up, and the character counts are my arithmetic for them. Source: [cost_of_constrained_decoding_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/cost_of_constrained_decoding_diagrams.py).
+
 Reported result: about 50 microseconds per mask on average with a 128,000-token vocabulary, with under 1% of masks taking over 1 ms, and no significant start-up cost.
 
 ### The pattern
@@ -106,6 +110,10 @@ Remedies:
 - **Threads.** Compute masks for different sequences in parallel on separate cores.
 - **Overlap.** Start computing the next mask while the GPU is running the model. XGrammar's authors describe designing the grammar engine together with the serving engine for this, and report nearly zero added time per token in their setup.
 - **Bound the worst case.** Averages hide the tail. A mask that takes 10 ms once in a hundred thousand tokens still stalls a batch.
+
+![Diagram: three timelines of two model steps, each with a GPU row and a CPU row. With masks made one after another, the GPU waits 2.56 ms after each 10 ms step. With 16 threads it waits 0.16 ms. With masks made while the model step runs, there is no wait.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/masks-per-batch.svg)
+
+Diagram: two steps for a batch of 64, at 40 microseconds per mask and 10 ms per model step, drawn to scale. The GPU has to wait (yellow) until the last mask is ready. More threads shorten the wait, and making the masks while the model runs hides it. The last timeline is ideal: copying the mask and choosing the token are left out of all three. Source: [cost_of_constrained_decoding_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/cost_of_constrained_decoding_diagrams.py).
 
 A single-author 2026 preprint adds a further effect: compiling a new schema uses enough CPU to slow other requests sharing the batch, by about a third for the duration of the compile in its measurement ([Arjmandi, 2026](https://arxiv.org/html/2607.11951v1)).
 
