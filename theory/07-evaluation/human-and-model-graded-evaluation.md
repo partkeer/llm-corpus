@@ -75,6 +75,10 @@ $$P(a \text{ beats } b) = \frac{1}{1 + 10^{(R_b - R_a)/400}}$$
 
 [Boubdir et al. (2023)](https://arxiv.org/abs/2311.17295) studied the first approach on LLM comparisons and found that "individual Elo computations exhibit volatility": results depended on the order of the games and on the update-size setting. The worked example below reproduces this.
 
+![Diagram: Five models with their true ratings, the ratings fitted to all votes with 95% intervals, and online Elo ratings from two orders of the same votes. The fitted dots lie within about 15 points of the truth and every interval contains it. The online ratings move by up to 89 points when the order changes: model 1 goes from 1,109 to 1,020.](../../visuals/diagrams/theory/07-evaluation/ratings-and-order.svg)
+
+Diagram: the same 3,000 simulated votes, used in three calculations. Online Elo gives one rating in the order the votes arrived (filled) and another after a shuffle (hollow), and the line between them (yellow) is the effect of order alone. In the arrival order model 1, the weakest, comes second. One fit to all the votes has no order to depend on, and each interval contains the true rating. Source: [human_and_model_graded_evaluation_diagrams.py](../../visuals/src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py).
+
 ### What an arena measures
 
 An arena score is the preference of the people who chose to use the site, on the prompts they chose to type, judged in a few seconds. That is valuable and specific.
@@ -138,6 +142,10 @@ Some numbers give a sense of scale.
 - **Noise.** Yagubyan repeated identical pairwise judgements 50 times. Verdicts flipped 13.6% of the time on average, and 11 repeats were needed for a majority vote to match the 50-run verdict with 95% probability.
 - **Disagreement between judges.** In the same study, agreement between different judge models was only 76%.
 
+![Diagram: Three bars show how often a judge prefers answer A to an equally good answer B. A wins 67% of the time when it is read first, 31% when it is read second, and 49% when both orders are averaged. A dashed line marks 50%.](../../visuals/diagrams/theory/07-evaluation/judge-position-bias.svg)
+
+Diagram: two simulated models of equal quality, compared by a judge that leans towards whatever it reads first. Either order alone names a clear winner, and the two orders disagree about which model it is. The lean pushes up in one order and down in the other, so the average (yellow) nearly cancels it. The figures come from the worked example below. Source: [human_and_model_graded_evaluation_diagrams.py](../../visuals/src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py).
+
 ### A judge cannot grade what it cannot do
 
 Agreement with human preference is the easy case. [JudgeBench (Tan et al., 2024)](https://arxiv.org/abs/2410.12784) built pairs of answers where one is objectively correct and the other is not, on hard knowledge, reasoning, maths and coding questions. Many strong models performed "just slightly better than random guessing" as judges.
@@ -154,6 +162,10 @@ The obvious way to check a judge is to count how often it agrees with human labe
 - **Cohen's kappa** corrects for this. It asks how much better than chance the agreement is: 0 means no better than chance, 1 means perfect.
 - Thakur et al. make the same point from data: "judges with high percent agreement can still assign vastly different scores".
 - Husain recommends reporting two rates separately: the share of true failures the judge catches, and the share of true passes it lets through.
+
+![Diagram: Two blocks of 200 squares, one square per output. The judge that always says pass is wrong on all 16 bad outputs and right on the rest: 92.1% agreement, kappa 0.00, 0% caught. The real judge misses 3 bad outputs and wrongly fails 4 good ones: 96.6% agreement, kappa 0.77, 80% caught.](../../visuals/diagrams/theory/07-evaluation/agreement-against-kappa.svg)
+
+Diagram: two judges on the same outputs, one square each. The bad outputs (yellow) are so few that missing all of them barely dents the agreement. Kappa and the share caught show the difference. The percentages come from 20,000 simulated outputs in the worked example below. The squares are my rounding of them to 200 outputs. Source: [human_and_model_graded_evaluation_diagrams.py](../../visuals/src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py).
 
 ## Designing a rubric and a judge
 
@@ -196,6 +208,10 @@ A judge is cheap but biased. Human labels are trustworthy but few. They can be c
 3. Add that gap to the judge's average.
 
 This is the simplest case of [prediction-powered inference (Angelopoulos et al., 2023)](https://arxiv.org/abs/2301.09633). The framework gives valid confidence intervals "without making any assumptions on the machine-learning algorithm that supplies the predictions", and the better the judge, the narrower the interval.
+
+![Diagram: A judge grades 20,000 outputs and says 8.2% fail. On 400 of them people grade too, and the average gap between people and judge, 0.0 points, is added. Below, three estimates against the truth of 7.9%: judge alone 8.2%, people alone 7.0% plus or minus 2.5, and both together 8.2% plus or minus 2.1.](../../visuals/diagrams/theory/07-evaluation/judge-plus-humans.svg)
+
+Diagram: the judge supplies the volume and people supply a correction (yellow). Here the correction happens to be zero, because on the 400 outputs the judge's 9 misses and 9 false alarms cancel (my count from the script). It still earns its place: it is what allows a 95% interval, and that interval is narrower than with people alone. The other figures come from the worked example below. Source: [human_and_model_graded_evaluation_diagrams.py](../../visuals/src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py).
 
 ## A worked example
 

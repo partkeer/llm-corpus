@@ -46,6 +46,10 @@ A RAG answer passes through two stages: find passages, then write an answer from
 
 The last row is the dangerous one. It scores as a success end to end and will fail as soon as the question concerns something the model has not memorised.
 
+![Diagram: A two by two grid. Passage found and answer correct: working as designed, 702 of 1,000 questions. Found but wrong: a generation problem, 86. Missed and wrong: a retrieval problem, 171. Missed but correct: answered from memory, right by luck with no source, 41.](../../visuals/diagrams/theory/07-evaluation/retrieval-by-answer.svg)
+
+Diagram: the two results together say which stage to fix. A correct answer without its passage (yellow) counts as a success end to end, so only the separate retrieval check reveals it. The counts are mine, taken from the 1,000 simulated questions in the worked example below. A real system would give other numbers. Source: [evaluating_rag_and_agents_diagrams.py](../../visuals/src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py).
+
 ### Retrieval metrics need labels
 
 Recall@k, MRR and nDCG all compare the ranked list against a record of which passages are truly relevant to each question. Someone has to produce that record.
@@ -79,6 +83,10 @@ An answer with four statements, three of them supported, scores 0.75.
 - An answer can be faithful and wrong: the retrieved passage was out of date.
 - An answer can be correct and unfaithful: the model used its memory and ignored the passages.
 - Faithfulness needs no reference answer, which is why it is popular. It is no substitute for checking correctness on at least a sample.
+
+![Diagram: One answer is compared with the retrieved passages (faithful), the truth (correct) and the question (relevant). Three example answers each fail one check: one given from memory is not faithful, one from an out-of-date source is not correct, and one that answers another question is not relevant.](../../visuals/diagrams/theory/07-evaluation/three-answer-checks.svg)
+
+Diagram: the same answer is held up against three different things. Each row is an answer that fails one check (yellow) and passes the other two, so no check can stand in for another. The rows are simplified: a real answer can fail two or three checks at once. Source: [evaluating_rag_and_agents_diagrams.py](../../visuals/src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py).
 
 ### The other two Ragas metrics, computed
 
@@ -175,6 +183,10 @@ Run the same task twice and an agent may pass once and fail once. Two metrics de
 - **pass^k**, introduced with τ-bench, suits anything customer-facing. The paper found agents that passed under half the tasks once were "quite inconsistent", with pass^8 under 25% in the retail domain.
 - The guide gives the intuition: at a 75% success rate per trial, three in a row succeed with probability $0.75^3 \approx 42\%$.
 
+![Diagram: Three lines start at 72.3% for one attempt. By eight attempts, the chance that any attempt succeeds has risen to 91.7% and the chance that all succeed has fallen to 35.0%. A dashed line for equally hard tasks falls further, to 7.5%.](../../visuals/diagrams/theory/07-evaluation/any-against-all.svg)
+
+Diagram: one simulated agent, measured in two ways. With more attempts it looks better if any success counts, and worse if every attempt must succeed (yellow). The dashed line multiplies the average rate by itself, as if all tasks were equally hard. It falls too far, because some tasks nearly always pass. The figures come from the worked example below. Source: [evaluating_rag_and_agents_diagrams.py](../../visuals/src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py).
+
 A related effect operates inside a single trial. If each step has a small chance of an unrecoverable mistake, long tasks fail often: 95% per step over 20 steps gives 36% (computed in the worked example). Real agents do better than this simple product suggests when they notice and repair mistakes, which is much of what separates strong agents from weak ones.
 
 ### Measuring task length
@@ -194,6 +206,10 @@ It is a useful single number because it does not saturate the way a fixed task s
 - Accuracy can be bought. Calling the model more times, retrying and voting all raise scores, so a leaderboard that ignores cost rewards whoever spends most.
 - In their tests, simple baselines such as retrying matched or beat published complex agents on a coding benchmark while costing far less. The abstract's summary: "SOTA agents are needlessly complex and costly".
 - Their recommendation is to plot accuracy against cost and consider only the agents on the **Pareto frontier**: those for which no other agent is both cheaper and at least as accurate.
+
+![Diagram: Five agents plotted by cost per task and share of tasks solved. A stepped edge joins the small model, the small model with 3 tries, the large model and the large model with 5 tries. The large model with planner and critic lies inside the edge, in the area marked not worth considering.](../../visuals/diagrams/theory/07-evaluation/accuracy-against-cost.svg)
+
+Diagram: five agents with invented numbers, from the worked example below. The Pareto frontier (yellow) joins the agents that nothing else beats on both cost and success. The planner and critic agent falls inside it: the plain large model costs about a fifth as much (my arithmetic) and solves slightly more tasks. The success axis starts at 40%. Source: [evaluating_rag_and_agents_diagrams.py](../../visuals/src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py).
 
 Useful cost measures:
 

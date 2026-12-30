@@ -128,6 +128,10 @@ Benchmarks are written by people, quickly, and often never audited.
 
 Errors matter most at the top. A benchmark with 6% wrong keys has a practical ceiling near 94%, and two excellent models that differ only on the broken questions are being ranked by noise.
 
+![Diagram: Four pairs of models on a scale from 60% to 100%, each with its true and its measured accuracy. The true gaps are 12.1, 6.5, 2.2 and 0.6 points and the measured gaps 11.3, 6.0, 2.0 and 0.5. True accuracies approach 100%, but measured ones stop short of a ceiling at 95%.](../../visuals/diagrams/theory/07-evaluation/wrong-keys-ceiling.svg)
+
+Diagram: four pairs of simulated models, from weak to strong, on a benchmark where 5% of the answer keys are wrong. A perfect model would score only 95% (yellow). Each true gap shrinks as well, so most of the squeezing is saturation and not the fault of the keys. The numbers come from the worked example below, and the true gaps are my subtraction. Source: [benchmarks_and_their_failure_modes_diagrams.py](../../visuals/src/theory/07-evaluation/benchmarks_and_their_failure_modes_diagrams.py).
+
 ## Failure mode 4: sensitivity to setup
 
 Small, meaning-preserving changes to how a question is asked can move scores a long way.
@@ -152,6 +156,10 @@ For agents, the harness includes the tools and scaffolding, and matters even mor
 ## Failure mode 5: too few questions
 
 A benchmark score is an average over a sample of questions, so it has sampling error like any poll.
+
+![Diagram: The score of one model with its 95% interval, for four benchmark sizes, against a true accuracy of 71.3%. With 100 questions the interval runs from 63.2% to 80.8%, with 500 from 70.6% to 78.2%, with 2,000 from 69.2% to 73.2% and with 10,000 from 70.9% to 72.7%.](../../visuals/diagrams/theory/07-evaluation/score-intervals.svg)
+
+Diagram: one simulated model, tested once at each size. The dot is its score and the bar is the 95% interval. With 100 questions the bar (yellow) reaches from the low sixties to the low eighties, so a lead of a few points means little. A hundred times as many questions make it about ten times narrower. The numbers come from the worked example below, and the widths are my subtraction. Source: [benchmarks_and_their_failure_modes_diagrams.py](../../visuals/src/theory/07-evaluation/benchmarks_and_their_failure_modes_diagrams.py).
 
 [Miller (2024)](https://arxiv.org/abs/2411.00640) argues that evaluations "are experiments" and should be analysed as such. The [accompanying summary](https://www.anthropic.com/research/statistical-approach-to-model-evals) makes five recommendations.
 

@@ -38,6 +38,10 @@ $$\text{NLL} = -\sum_{i=1}^{N} \ln p(x_i \mid x_{<i})$$
 
 Every intrinsic metric in common use is this one number, rescaled.
 
+![Diagram: One total surprise of 1,000 nats is divided by 500 tokens, 375 words, 2,000 characters or 2,100 bytes. Division by tokens gives a loss of 2.00 nats, which becomes 2.89 bits per token or a perplexity of 7.39. The other divisions lead to a word perplexity of 14.39, 0.72 bits per character, 0.69 bits per byte and a compression ratio of 8.6%.](../../visuals/diagrams/theory/07-evaluation/one-loss-many-units.svg)
+
+Diagram: every metric starts from the same total. What separates the four rows is the count it is divided by (yellow). The steps after that only change the unit, from nats to bits or to a number of choices. The text and its counts are made up, and the results are my arithmetic. It has more bytes than characters because an accented letter takes two bytes. Source: [intrinsic_metrics_diagrams.py](../../visuals/src/theory/07-evaluation/intrinsic_metrics_diagrams.py).
+
 | Metric | Formula | Unit | Typical use |
 |---|---|---|---|
 | Loss (cross-entropy) | $\text{NLL} / N_\text{tokens}$ | nats per token | Training curves |
@@ -128,6 +132,10 @@ A model can only condition on a limited number of tokens. A long test text must 
 | Strided window | Move the window by a larger step; score only the new tokens | A compromise between the two |
 
 The Hugging Face guide explains why the first is pessimistic: it "will typically yield a higher (worse) PPL because the model will have less context at most of the prediction steps". Their GPT-2 large example on WikiText-2 reports 19.44 with no overlap and 16.44 with a stride of half the window. Same model, same text, a 15% difference from the recipe alone (my arithmetic).
+
+![Diagram: Three grids for a text of 24 tokens and a window of 8, one row per pass. Separate chunks need 3 passes and token 17 is scored with no context. A window that slides by 1 needs 17 passes and token 17 sees 7 earlier tokens. A window that slides by 4 needs 5 passes and token 17 sees 4.](../../visuals/diagrams/theory/07-evaluation/windows-and-stride.svg)
+
+Diagram: follow one token (yellow). It opens a chunk in the first recipe, so the model must guess it from nothing. The other two recipes give it 7 and 4 tokens of context, for 17 and 5 passes instead of 3. In every recipe the first window has nothing before it, so all of its tokens are scored at once. The sizes are made up. Source: [intrinsic_metrics_diagrams.py](../../visuals/src/theory/07-evaluation/intrinsic_metrics_diagrams.py).
 
 ### Other choices that move the number
 
