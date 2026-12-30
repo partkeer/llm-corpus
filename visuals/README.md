@@ -1,10 +1,20 @@
-# Animations
+# Visuals
 
-Short, silent, endlessly looping animations in the style of 3Blue1Brown, made with [Manim Community Edition](https://www.manim.community/) and embedded in the concept notes as GIFs.
+Pictures for the concept notes, moving and still.
+
+- **Animations**: short, silent, endlessly looping GIFs in the style of 3Blue1Brown, made with [Manim Community Edition](https://www.manim.community/). All 72 are built and embedded in the notes.
+- **Diagrams**: still, labelled pictures, drawn as SVG files with [Matplotlib](https://matplotlib.org/). All 208 are drawn and embedded in the notes.
+
+Three plans say where each one goes:
 
 - [PLAN-hardware.md](PLAN-hardware.md) lists every animation for the hardware-engineering track (H1 to H34), the note it belongs to and its status.
 - [PLAN-theory.md](PLAN-theory.md) does the same for the theory track (T1 to T38).
-- Everything needed to rebuild a GIF lives in this folder.
+- [PLAN-diagrams.md](PLAN-diagrams.md) lists every diagram for both tracks (DT1 to DT106 and DH1 to DH102). It also sets out [how they should look](PLAN-diagrams.md#format-and-conventions).
+
+Everything needed to rebuild a picture lives in this folder. The two kinds are made separately:
+
+- Animations: [rendering](#rendering), [adding one](#adding-an-animation) and [things that break the loop](#things-that-break-the-loop).
+- Diagrams: [drawing](#drawing-diagrams), [adding one](#adding-a-diagram) and [things that spoil a diagram](#things-that-spoil-a-diagram).
 
 ## Layout
 
@@ -12,13 +22,17 @@ Short, silent, endlessly looping animations in the style of 3Blue1Brown, made wi
 visuals/
   README.md        This file
   PLAN-hardware.md Hardware-engineering track: which animations exist, and where they go
-  PLAN-theory.md   Theory track: which animations exist or are planned, and where they go
-  manifest.json    Machine-readable list: number, id, source file, scene class, GIF path, note
+  PLAN-theory.md   Theory track: which animations exist, and where they go
+  PLAN-diagrams.md Both tracks: which diagrams exist, where they go, and how to draw one
+  manifest.json    Machine-readable list of every animation and diagram: number, id, source, output, note
   render.py        Renders one or all animations to looping GIFs
-  requirements.txt Python dependency (Manim)
+  draw.py          Draws one or all diagrams as SVG files, and checks their layout
+  requirements.txt Python dependencies: Manim for the animations, Matplotlib for the diagrams
   common/
-    style.py       Shared colours, font, helpers and the LoopScene base class
-  src/             Manim source, mirroring the corpus folders
+    palette.py     The colours, shared by the animations and the diagrams
+    style.py       Animations: font, helpers and the LoopScene base class
+    diagram.py     Diagrams: the page, the drawing helpers and the layout checks
+  src/             Source, mirroring the corpus folders. Files ending in _diagrams.py draw diagrams
     hardware-engineering/01-compute-fundamentals/interconnects.py
     hardware-engineering/01-compute-fundamentals/number_formats.py
     hardware-engineering/02-inference-optimisation/kv_caching.py
@@ -30,6 +44,7 @@ visuals/
     hardware-engineering/05-serving-systems/scheduling_and_service_levels.py
     hardware-engineering/06-hardware-landscape/cluster_networking.py
     theory/02-architecture/self_attention.py
+    theory/02-architecture/transformer_overview_diagrams.py
     ...
   gifs/            Rendered GIFs, mirroring the corpus folders
     hardware-engineering/02-inference-optimisation/kv-caching-with-vs-without.gif
@@ -37,11 +52,17 @@ visuals/
     hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif
     theory/02-architecture/self-attention-score-mask-blend.gif
     ...
+  diagrams/        Drawn diagrams, mirroring the corpus folders
+    overview-theory.png                  Every theory diagram on one sheet, to find one quickly
+    overview-hardware-engineering.png    The same for hardware engineering
+    hardware-engineering/04-training-systems/seven-billion-budget.svg
+    theory/02-architecture/decoder-only-transformer.svg
+    ...
 ```
 
 ## Naming
 
-Both tracks follow the same rules, so any one name leads to the others.
+Both tracks follow the same rules, so any one name leads to the others. The table is for animations. Diagrams have [matching rules of their own](PLAN-diagrams.md#naming).
 
 | Thing | Rule | Hardware example | Theory example |
 |---|---|---|---|
@@ -58,9 +79,11 @@ Both tracks follow the same rules, so any one name leads to the others.
 
 ## Rendering
 
+This section is about the animations.
+
 Requirements:
 
-- Python 3.10 or newer, then `pip install -r visuals/requirements.txt`.
+- Python 3.11 or newer, then `pip install -r visuals/requirements.txt`.
 - [ffmpeg](https://ffmpeg.org/download.html) on the path.
 - A LaTeX distribution, needed only by scenes that show equations: [MiKTeX](https://miktex.org/download) on Windows, MacTeX on macOS, `texlive-latex-extra` on Linux.
 - Optional: [gifsicle](https://www.lcdf.org/gifsicle/), which makes the GIFs a little smaller.
@@ -86,14 +109,40 @@ What `render.py` does:
 
 The video in step 1 is lossless on purpose. An ordinary MP4 adds faint noise to every frame, which stops the GIF from reusing unchanged pixels. For the first animation that made the file 2.8 MB instead of 1.1 MB.
 
+## Drawing diagrams
+
+The diagrams need much less: Python 3.11 or newer, then `pip install matplotlib==3.11.2`. Manim, ffmpeg and LaTeX are not used.
+
+Commands, run from the corpus root:
+
+```
+python visuals/draw.py --list                        # what exists
+python visuals/draw.py template-and-loss-mask        # one diagram, by id
+python visuals/draw.py DT9 DH56                      # or by plan number
+python visuals/draw.py --all                         # everything that has been drawn
+python visuals/draw.py DT9 --png ../check            # also save a PNG to look at, in a folder of your choice
+python visuals/draw.py DT9 --png ../check --grey     # and a grey copy, to check that colour is not the only signal
+python visuals/draw.py --overview                    # redraw the two overview sheets
+```
+
+What `draw.py` does:
+
+1. It runs the diagram's function, which works out the numbers and returns a finished page.
+2. It checks the page. Labels that overlap, run off the edge, are crossed by a line or do not fit their box are listed, and nothing is saved.
+3. It saves the SVG. With the same version of Matplotlib, the same code gives exactly the same file, so a change in the file is a change in the picture.
+
+The checks find labels in the wrong place. They cannot tell whether the picture makes sense, so look at it as well.
+
 ## Conventions
+
+The colours below are shared. Everything else in this section is about the animations; the rules for diagrams are in [PLAN-diagrams.md](PLAN-diagrams.md#look).
 
 Content:
 
 - One idea per animation. If a note needs two ideas shown, it gets two animations.
 - Use the same numbers and names as the note's worked example, so the picture and the text agree. If a scene needs a number the note does not print, compute it by running the note's own code inside the scene, as `self_attention.py` does.
 - GIFs have no sound, so a short caption at the bottom of the frame does the narrating. Keep captions under about eight words.
-- Motion must carry the explanation. If a labelled still picture would do, it does not belong here.
+- Motion must carry the explanation. If a labelled still picture would do, make it a diagram and add it to [PLAN-diagrams.md](PLAN-diagrams.md).
 
 Form:
 
@@ -102,12 +151,13 @@ Form:
 - The last frame equals the first frame, so the loop has no visible jump. `LoopScene` in [common/style.py](common/style.py) handles this.
 - Dark background with one shared palette. Each colour keeps one meaning across the whole corpus:
 
-| Colour | Name in `style.py` | Meaning |
+| Colour | Name in `palette.py` | Meaning |
 |---|---|---|
 | Blue | `PRIMARY` | The thing being explained |
 | Green | `GOOD` | Kept, cached, reused, the fast path |
 | Red | `BAD` | Wasted work, conflicts, the slow path |
-| Yellow | `HOT` | Happening right now |
+| Yellow | `HOT` | Happening right now. In a diagram, the one thing the caption is about |
+| Violet | `VIOLET` | An extra category, when four are needed |
 | Grey | `MUTED` | Idle or background detail |
 
 - Monospace text only, at size 20 or larger, because proportional fonts space badly in Manim at small sizes.
@@ -145,6 +195,44 @@ class MyScene(LoopScene):
 5. Render with `--draft`, look at the frames, fix layout and timing, then render without `--draft`.
 6. Check the result: text is readable, nothing is clipped at the edges, the loop is seamless, and the file is under 2 MB.
 7. Embed it in the note and mark it done in the plan and in `manifest.json`.
+
+## Adding a diagram
+
+1. Choose a place that passes [the test](PLAN-diagrams.md#how-places-were-chosen). Add the diagram to the plan and to `manifest.json` with the next free number and the status `planned`. Then re-read the section of the note it illustrates.
+2. Write the caption first. It says what the picture has to show, and which one thing is yellow.
+3. Create or extend `src/<note's folder>/<note name with underscores>_diagrams.py`, with a function named after the id:
+
+```python
+from common.diagram import *
+
+def my_diagram():
+    page = Page(height=90)                                  # always 800 pixels wide
+    first = page.box(24, 27, 160, 36, "first step")
+    second = page.box(264, 27, 160, 36, "second step", color=PRIMARY)
+    page.arrow([first.right, second.left])
+    return page
+```
+
+4. Work out the numbers in the code, with the note's own formula, and use `assert` to check them against the ones the note prints. See `training_memory_accounting_diagrams.py`.
+5. Draw it with `--png` and `--grey`, fix what is reported, and look at both pictures. Then go through the [quality checks](PLAN-diagrams.md#quality-checks-before-a-diagram-is-marked-done).
+6. [Place it in the note](PLAN-diagrams.md#placing-a-diagram-in-a-note), and in every other note listed under [shared diagrams](PLAN-diagrams.md#shared-diagrams).
+7. Set its status to `done` in `manifest.json`, update the counts in the plan, and redraw the overview sheets with `draw.py --overview`.
+
+## Things that spoil a diagram
+
+Lessons from drawing them:
+
+- **A line through a label.** Pass `backed=True` to `text`, which clears the space behind the words. `seven_billion_budget` does this where the 80 GB line meets the names of the bars.
+- **A pale line over a bright bar.** It disappears. Draw that stretch again in the background colour, as `seven_billion_budget` does.
+- **Wires that cross.** Send the outermost wire deepest and furthest, and the innermost one the shortest way. They then nest inside each other, as in `hbm_cross_section`.
+- **A name that is too wide for its cell.** Break it over two lines with `\n`, as `template_and_loss_mask` does with the special tokens. Smaller text is not an option: 14 pixels is the least allowed.
+- **A highlight with an edge.** Words may not cross the edge of a box, so the check reports them. `wash` fills an area that has no edge, and words may sit on it. See `one_edit_three_scores`.
+- **A share that jumps from one column to the next.** Join the two ends with `ribbon`, which keeps the same height all the way. The reader can then follow it, as in `mask_distortion`.
+- **Hundreds of separate lines.** They make the file large. `rules` draws them as one shape, as `occupancy_limits` does.
+- **A colour that carries the meaning alone.** Look at the grey copy. Every coloured part needs a word, a position or a shape that says the same thing.
+- **A curve drawn from rounded numbers.** Run the note's code again and plot the exact values. `reliability_diagram` uses the note's random seed, so its points are the ones behind the note's table.
+- **A lucky draw.** One run of a simulation can show something rare. Try many seeds, and write in the source file how typical the chosen run is. See `_generations` in `distillation_and_synthetic_data_diagrams.py`.
+- **The words after the picture.** A sentence that starts with "that page" or "this" may now follow a picture and not the thing it meant. Read on past the picture, and name the thing again where needed.
 
 ## Things that break the loop
 

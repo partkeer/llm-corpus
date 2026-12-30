@@ -4,7 +4,7 @@ Last updated: 29 December 2026
 
 This file lists the animations for the hardware-engineering track, the note each one belongs to, and its status. The theory track has its own plan in [PLAN-theory.md](PLAN-theory.md).
 
-See [README.md](README.md) for how animations are built, rendered and embedded.
+See [README.md](README.md) for how animations are built, rendered and embedded. Still pictures for both tracks are listed in [PLAN-diagrams.md](PLAN-diagrams.md).
 
 ## How animations were chosen
 
@@ -259,7 +259,7 @@ Build order followed: tier 1 in batches A to C below, then tier 2 in batches D a
 
 ## Notes with no animation planned
 
-These are better served by the tables, worked numbers and code they already have.
+These are better served by the tables, worked numbers and code they already have. Each of them also has [at least one diagram](PLAN-diagrams.md#what-the-notes-without-an-animation-get).
 
 | Note | Reason |
 |---|---|
