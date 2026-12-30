@@ -182,9 +182,9 @@ Walking through it:
 
 This is a model of one head with made-up scores, not a measurement of a real LLM. Real models have many heads and layers and can sharpen their scores. It illustrates why length alone costs little and competition costs a lot.
 
-![Animation: a bar of total attention 1 in which the needle's share shrinks as filler grows and as rivals are added](../../animations/gifs/theory/02-architecture/softmax-budget-dilution.gif)
+![Animation: a bar of total attention 1 in which the needle's share shrinks as filler grows and as rivals are added](../../visuals/gifs/theory/02-architecture/softmax-budget-dilution.gif)
 
-Animation: the simulation above as one bar of length 1. Growing the filler from 1,000 to 1,000,000 tokens squeezes the needle's share from 0.931 to 0.013. Back at 10,000 filler tokens, sixteen rivals scoring 9 leave it with 0.131, close to what 100,000 filler tokens left (0.118). The red slice is the rivals' share, which the code does not print: the number of rivals times $e^{-1}$ times the needle's share. Source: [context_window_behaviour.py](../../animations/src/theory/02-architecture/context_window_behaviour.py).
+Animation: the simulation above as one bar of length 1. Growing the filler from 1,000 to 1,000,000 tokens squeezes the needle's share from 0.931 to 0.013. Back at 10,000 filler tokens, sixteen rivals scoring 9 leave it with 0.131, close to what 100,000 filler tokens left (0.118). The red slice is the rivals' share, which the code does not print: the number of rivals times $e^{-1}$ times the needle's share. Source: [context_window_behaviour.py](../../visuals/src/theory/02-architecture/context_window_behaviour.py).
 
 ### Training exposure
 

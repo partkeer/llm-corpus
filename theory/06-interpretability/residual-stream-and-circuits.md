@@ -160,9 +160,9 @@ The script below builds a two-layer, attention-only transformer with hand-chosen
 - There is one head per layer, no MLP and no normalisation, which is the setting of the framework paper.
 - A weak bigram habit is wired into the direct path ("the" tends to be followed by "cat"), so there is something for the circuit to override.
 
-![Animation: two attention heads passing a note through the residual stream to predict a repeated token](../../animations/gifs/theory/06-interpretability/induction-circuit-two-heads.gif)
+![Animation: two attention heads passing a note through the residual stream to predict a repeated token](../../visuals/gifs/theory/06-interpretability/induction-circuit-two-heads.gif)
 
-Animation: the model built by the script below, on the prompt `<bos> the dog sat on the`. Head 1 writes each token's previous token into `PREV` (nothing is written for `<bos>`). Head 2, at the last "the", looks for the position whose `PREV` note is "the", finds "dog" with weight 1.0 and copies "dog" into `OUT`. The logits are 5.00 for "dog" against 2.00 for "cat", so the prediction is "dog". With head 1 switched off there are no notes, head 2 rests on `<bos>`, the "dog" logit falls to 0.00 and the prediction reverts to "cat". Source: [residual_stream_and_circuits.py](../../animations/src/theory/06-interpretability/residual_stream_and_circuits.py).
+Animation: the model built by the script below, on the prompt `<bos> the dog sat on the`. Head 1 writes each token's previous token into `PREV` (nothing is written for `<bos>`). Head 2, at the last "the", looks for the position whose `PREV` note is "the", finds "dog" with weight 1.0 and copies "dog" into `OUT`. The logits are 5.00 for "dog" against 2.00 for "cat", so the prediction is "dog". With head 1 switched off there are no notes, head 2 rests on `<bos>`, the "dog" logit falls to 0.00 and the prediction reverts to "cat". Source: [residual_stream_and_circuits.py](../../visuals/src/theory/06-interpretability/residual_stream_and_circuits.py).
 
 ```python
 import numpy as np

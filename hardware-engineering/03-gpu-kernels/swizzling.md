@@ -80,9 +80,9 @@ Where logical sector 3 ends up, row by row:
 
 Reading column 3 from all eight rows now touches eight different sectors, so eight different groups of banks. No conflict.
 
-![Animation: an 8 by 8 tile of sectors before and after each row is reordered by XOR with its row number](../../animations/gifs/hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif)
+![Animation: an 8 by 8 tile of sectors before and after each row is reordered by XOR with its row number](../../visuals/gifs/hardware-engineering/03-gpu-kernels/swizzle-xor-rows.gif)
 
-Animation: the tile above, with each cell showing its logical sector number and the banks it occupies marked along the top. Reading sector 3 from all eight rows first hits banks 12 to 15 eight times, so the read takes 8 cycles. Then each row is reordered by "sector XOR row", with the binary sum from the table shown as the row moves. The same read now lands in eight different groups of banks and takes 1 cycle. Every row still holds the same eight sectors, so no space is added. Source: [swizzling.py](../../animations/src/hardware-engineering/03-gpu-kernels/swizzling.py).
+Animation: the tile above, with each cell showing its logical sector number and the banks it occupies marked along the top. Reading sector 3 from all eight rows first hits banks 12 to 15 eight times, so the read takes 8 cycles. Then each row is reordered by "sector XOR row", with the binary sum from the table shown as the row moves. The same read now lands in eight different groups of banks and takes 1 cycle. Every row still holds the same eight sectors, so no space is added. Source: [swizzling.py](../../visuals/src/hardware-engineering/03-gpu-kernels/swizzling.py).
 
 ### Why XOR
 
@@ -199,9 +199,9 @@ The [Triton matrix-multiplication tutorial](https://triton-lang.org/main/getting
 | Row by row | 90 |
 | Grouped | 54 |
 
-![Animation: the first nine output tiles computed row by row and in a 3 by 3 group, with a count of blocks loaded](../../animations/gifs/hardware-engineering/03-gpu-kernels/threadblock-swizzle-order.gif)
+![Animation: the first nine output tiles computed row by row and in a 3 by 3 group, with a count of blocks loaded](../../visuals/gifs/hardware-engineering/03-gpu-kernels/threadblock-swizzle-order.gif)
 
-Animation: the 9 by 9 grid of output tiles twice, with $A$ to the left and $B$ above, so that a tile's strip of $A$ is in its row and its strip of $B$ is in its column. The first nine tiles are computed in each order. A strip that has to be loaded fills in blue and adds 9 to the counter, and a strip that is already in the cache flashes green. Row by row needs 1 strip of $A$ and 9 of $B$: 90 blocks. Grouped 3 by 3 needs 3 strips of each: 54 blocks. Source: [swizzling.py](../../animations/src/hardware-engineering/03-gpu-kernels/swizzling.py).
+Animation: the 9 by 9 grid of output tiles twice, with $A$ to the left and $B$ above, so that a tile's strip of $A$ is in its row and its strip of $B$ is in its column. The first nine tiles are computed in each order. A strip that has to be loaded fills in blue and adds 9 to the counter, and a strip that is already in the cache flashes green. Row by row needs 1 strip of $A$ and 9 of $B$: 90 blocks. Grouped 3 by 3 needs 3 strips of each: 54 blocks. Source: [swizzling.py](../../visuals/src/hardware-engineering/03-gpu-kernels/swizzling.py).
 
 ### A runnable check
 

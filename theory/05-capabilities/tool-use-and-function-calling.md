@@ -86,9 +86,9 @@ Two details make this work in practice:
 
 Some tools skip steps 3 and 4 from your point of view. Anthropic calls these **server tools**: web search or code execution that runs on the provider's infrastructure, so you see the results without handling execution. Tools that run in your own application are **client tools**.
 
-![Animation: a sequence diagram in which every tool call and result passes through the application between the model and the tool code](../../animations/gifs/theory/05-capabilities/tool-call-round-trip.gif)
+![Animation: a sequence diagram in which every tool call and result passes through the application between the model and the tool code](../../visuals/gifs/theory/05-capabilities/tool-call-round-trip.gif)
 
-Animation: the five steps as a sequence diagram, using the question from the code further down, "How warm is it in Bristol, in Fahrenheit?". No arrow joins the model to the tool code: every call and every result passes through the application. The loop runs twice, for `get_weather` and then `c_to_f`, before the model writes its answer. The call ids are illustrative, and the script's deliberate first mistake is left out. Source: [tool_use_and_function_calling.py](../../animations/src/theory/05-capabilities/tool_use_and_function_calling.py).
+Animation: the five steps as a sequence diagram, using the question from the code further down, "How warm is it in Bristol, in Fahrenheit?". No arrow joins the model to the tool code: every call and every result passes through the application. The loop runs twice, for `get_weather` and then `c_to_f`, before the model writes its answer. The call ids are illustrative, and the script's deliberate first mistake is left out. Source: [tool_use_and_function_calling.py](../../visuals/src/theory/05-capabilities/tool_use_and_function_calling.py).
 
 ## What the model actually sees
 

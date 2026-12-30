@@ -49,9 +49,9 @@ The "reach" from stacking windows is a best case. Information must be relayed la
 
 That is why Gemma keeps some global layers, and why later Mistral models returned to full attention. Local-only attention also breaks down if the first tokens are dropped: models put heavy attention on the initial tokens as a kind of resting place, and keeping those few tokens restores most of the lost quality ([Xiao et al., 2024](https://arxiv.org/abs/2309.17453)).
 
-![Animation: the region one token can draw on widening by 7 tokens with each of five stacked layers, and growing fainter with each relay](../../animations/gifs/theory/02-architecture/sliding-window-reach.gif)
+![Animation: the region one token can draw on widening by 7 tokens with each of five stacked layers, and growing fainter with each relay](../../visuals/gifs/theory/02-architecture/sliding-window-reach.gif)
 
-Animation: a window of 8 tokens under five stacked layers, following the last token. One layer reaches 7 tokens back, and each further layer adds 7: 14, 21, 28 and 35, the figures printed by Part 2 of [The numbers](#the-numbers). The bands are shaded by how many relays the information needs, from one hop to five. The fading is a picture of the warning above, not a measurement of how much is lost. The row has 38 tokens where the code uses 64. Source: [long_context_attention_variants.py](../../animations/src/theory/02-architecture/long_context_attention_variants.py).
+Animation: a window of 8 tokens under five stacked layers, following the last token. One layer reaches 7 tokens back, and each further layer adds 7: 14, 21, 28 and 35, the figures printed by Part 2 of [The numbers](#the-numbers). The bands are shaded by how many relays the information needs, from one hop to five. The fading is a picture of the warning above, not a measurement of how much is lost. The row has 38 tokens where the code uses 64. Source: [long_context_attention_variants.py](../../visuals/src/theory/02-architecture/long_context_attention_variants.py).
 
 ## Move 2: selected attention (sparse patterns)
 

@@ -258,9 +258,9 @@ Walking through it:
 
 The second intervention mirrors one in the biology paper. There, the authors swap "Texas" for "California" by "inhibiting the activations of the Texas cluster and activating the California features identified from the 'Oakland' prompt", and "the model outputs 'Sacramento'".
 
-![Animation: the toy graph for the Austin answer, then the Texas feature switched off so the logit falls to 0, and California switched on so Sacramento rises to 5](../../animations/gifs/theory/06-interpretability/attribution-graph-intervention.gif)
+![Animation: the toy graph for the Austin answer, then the Texas feature switched off so the logit falls to 0, and California switched on so Sacramento rises to 5](../../visuals/gifs/theory/06-interpretability/attribution-graph-intervention.gif)
 
-Animation: the toy graph and its first two interventions. Two routes reach the Austin logit: one through "say Austin" carrying 4, and a shortcut from "Texas" carrying 1. Switching "Texas" off leaves "say Austin" with one of the two inputs it needs, and the logit falls from 5 to 0. Switching "California" on as well turns "say Sacramento" on, and Sacramento rises to 5. "California" and "say Sacramento" appear only at that point, because they are inactive on this prompt and so are not in the graph. The "Texas" logit and the third intervention are left out of the drawing. Source: [attribution_graphs.py](../../animations/src/theory/06-interpretability/attribution_graphs.py).
+Animation: the toy graph and its first two interventions. Two routes reach the Austin logit: one through "say Austin" carrying 4, and a shortcut from "Texas" carrying 1. Switching "Texas" off leaves "say Austin" with one of the two inputs it needs, and the logit falls from 5 to 0. Switching "California" on as well turns "say Sacramento" on, and Sacramento rises to 5. "California" and "say Sacramento" appear only at that point, because they are inactive on this prompt and so are not in the graph. The "Texas" logit and the third intervention are left out of the drawing. Source: [attribution_graphs.py](../../visuals/src/theory/06-interpretability/attribution_graphs.py).
 
 ## What the graphs have shown
 

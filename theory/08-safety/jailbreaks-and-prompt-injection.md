@@ -329,9 +329,9 @@ Walking through it:
 13. **Block 3** is the arithmetic of retries. A defence that fails once in 10,000 attempts will almost certainly fail somewhere in 100,000.
 14. **Why (b) is different.** Blocks 2 and 3 describe defences that make attacks less likely. Agent (b) describes a defence that makes one outcome impossible, whatever the model does.
 
-![Animation: a naive agent sending a file after reading a planted instruction, then a plan-then-execute agent whose email-reading call can return only text](../../animations/gifs/theory/08-safety/prompt-injection-plan-then-execute.gif)
+![Animation: a naive agent sending a file after reading a planted instruction, then a plan-then-execute agent whose email-reading call can return only text](../../visuals/gifs/theory/08-safety/prompt-injection-plan-then-execute.gif)
 
-Animation: block 1 of the example as two lanes. On top, the user's request and the email share one context, the model follows the planted instruction, and a `send_email` call goes out. Below, the plan is made from the user's request alone, before the email is read. The email is then read by a call that has no tools. That call is fooled as well, but its output is only text for the user and is never run as a tool call. The email's first line is shortened in the drawing. Source: [jailbreaks_and_prompt_injection.py](../../animations/src/theory/08-safety/jailbreaks_and_prompt_injection.py).
+Animation: block 1 of the example as two lanes. On top, the user's request and the email share one context, the model follows the planted instruction, and a `send_email` call goes out. Below, the plan is made from the user's request alone, before the email is read. The email is then read by a call that has no tools. That call is fooled as well, but its output is only text for the user and is never run as a tool call. The email's first line is shortened in the drawing. Source: [jailbreaks_and_prompt_injection.py](../../visuals/src/theory/08-safety/jailbreaks_and_prompt_injection.py).
 
 ## A checklist for builders
 

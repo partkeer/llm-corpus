@@ -121,9 +121,9 @@ NVIDIA's answer is a pattern regular enough for hardware: in every group of four
 
 For LLMs the gain is limited for a further reason: the doubling is in arithmetic, and decode is limited by memory.
 
-![Animation: three ways to zero half of a weight matrix, and what is left when the survivors are packed together](../../animations/gifs/hardware-engineering/02-inference-optimisation/sparsity-patterns.gif)
+![Animation: three ways to zero half of a weight matrix, and what is left when the survivors are packed together](../../visuals/gifs/hardware-engineering/02-inference-optimisation/sparsity-patterns.gif)
 
-Animation: three 8 by 8 weight matrices, each with 32 of its 64 weights set to zero. Then the surviving weights are packed to the left. Scattered zeros leave rows of different lengths, so the position of every survivor has to be stored and a GPU gains nothing. Two zeros in every group of four leave every row exactly half as long, the regular pattern that tensor cores can exploit. Removing whole columns leaves a smaller dense matrix, which is faster on any chip. The number of zeros is the same in all three, and only the arrangement differs. Source: [pruning_and_sparsity.py](../../animations/src/hardware-engineering/02-inference-optimisation/pruning_and_sparsity.py).
+Animation: three 8 by 8 weight matrices, each with 32 of its 64 weights set to zero. Then the surviving weights are packed to the left. Scattered zeros leave rows of different lengths, so the position of every survivor has to be stored and a GPU gains nothing. Two zeros in every group of four leave every row exactly half as long, the regular pattern that tensor cores can exploit. Removing whole columns leaves a smaller dense matrix, which is faster on any chip. The number of zeros is the same in all three, and only the arrangement differs. Source: [pruning_and_sparsity.py](../../visuals/src/hardware-engineering/02-inference-optimisation/pruning_and_sparsity.py).
 
 ### Where it does pay
 

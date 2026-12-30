@@ -14,7 +14,7 @@ See [styles](styles/heading-colours.css) to customise heading colours in VSCode 
 |---|---|
 | [theory/](theory/) | What the model computes: tokens, architecture, training, generation, behaviour, interpretability, evaluation, safety |
 | [hardware-engineering/](hardware-engineering/) | How it runs: GPUs, memory, caching, batching, quantisation, kernels, training systems, networking, serving |
-| [animations/](animations/) | Manim source code and rendered GIFs for the looping animations embedded in the notes, with a plan for each track: [hardware engineering](animations/PLAN-hardware.md) and [theory](animations/PLAN-theory.md) |
+| [visuals/](visuals/) | Manim source code and rendered GIFs for the looping animations embedded in the notes, with a plan for each track: [hardware engineering](visuals/PLAN-hardware.md) and [theory](visuals/PLAN-theory.md) |
 
 Each track is split into numbered subfolders that follow a natural learning order.
 
@@ -25,7 +25,7 @@ Each track is split into numbered subfolders that follow a natural learning orde
 - Maths is written in LaTeX between dollar signs, which renders in most Markdown viewers.
 - Code snippets are short, runnable NumPy or plain Python examples that have been executed to check their output.
 - Sources are linked inline next to the claim they support.
-- Some notes include a short looping animation. Its caption starts with "Animation:" and links to the Manim source in [animations/](animations/).
+- Some notes include a short looping animation. Its caption starts with "Animation:" and links to the Manim source in [visuals/](visuals/).
 
 ## What is written so far
 

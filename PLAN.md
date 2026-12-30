@@ -40,7 +40,7 @@ hardware-engineering/
   04-training-systems/            Parallelism and memory at training time
   05-serving-systems/             Engines, scheduling, deployment
   06-hardware-landscape/          Chips, memory and networking generations
-animations/
+visuals/
   PLAN-hardware.md                Hardware-engineering animations (H1 to H34), and the notes they belong to
   PLAN-theory.md                  Theory animations (T1 to T38), and the notes they belong to
   common/                         Shared style for every animation
@@ -411,7 +411,7 @@ Safety and misuse:
 
 ## Animations
 
-Selected notes carry a short looping animation made with Manim. The list of animations, their target notes and their status is kept in [animations/PLAN-hardware.md](animations/PLAN-hardware.md) for the hardware-engineering track and in [animations/PLAN-theory.md](animations/PLAN-theory.md) for the theory track. The build instructions are in [animations/README.md](animations/README.md).
+Selected notes carry a short looping animation made with Manim. The list of animations, their target notes and their status is kept in [visuals/PLAN-hardware.md](visuals/PLAN-hardware.md) for the hardware-engineering track and in [visuals/PLAN-theory.md](visuals/PLAN-theory.md) for the theory track. The build instructions are in [visuals/README.md](visuals/README.md).
 
 | Track | Planned | Done |
 |---|---|---|

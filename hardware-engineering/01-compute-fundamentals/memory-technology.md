@@ -146,9 +146,9 @@ Walking through it:
 
 These are ceilings for one sequence, ignoring the KV cache and every overhead. Real speeds are lower, and batching raises total throughput well beyond them. See [inference arithmetic](../02-inference-optimisation/inference-arithmetic.md).
 
-![Animation: three memories reading 16 GB of weights again and again, one token per full read](../../animations/gifs/hardware-engineering/01-compute-fundamentals/memory-sweep-per-token.gif)
+![Animation: three memories reading 16 GB of weights again and again, one token per full read](../../visuals/gifs/hardware-engineering/01-compute-fundamentals/memory-sweep-per-token.gif)
 
-Animation: an 8-billion-parameter model at 16 bits, so 16 GB of weights, in three memories. Each bar fills as the weights are read once, and each full read yields one token. The clock runs to 180 milliseconds of real time, shown 50 times slower. A desktop with DDR5 (90 GB/s) manages 1 token in that time, an Apple M5 Max (614 GB/s) manages 6 and an NVIDIA H100 (3,350 GB/s) manages 37. Dividing bandwidth by model size gives the ceilings of 6, 38 and 209 tokens per second. Source: [memory_technology.py](../../animations/src/hardware-engineering/01-compute-fundamentals/memory_technology.py).
+Animation: an 8-billion-parameter model at 16 bits, so 16 GB of weights, in three memories. Each bar fills as the weights are read once, and each full read yields one token. The clock runs to 180 milliseconds of real time, shown 50 times slower. A desktop with DDR5 (90 GB/s) manages 1 token in that time, an Apple M5 Max (614 GB/s) manages 6 and an NVIDIA H100 (3,350 GB/s) manages 37. Dividing bandwidth by model size gives the ceilings of 6, 38 and 209 tokens per second. Source: [memory_technology.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/memory_technology.py).
 
 ## SRAM as main memory
 

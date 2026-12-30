@@ -141,9 +141,9 @@ Walking through it:
 
 The decoder result in step 3 is also what makes [KV caching](../../hardware-engineering/02-inference-optimisation/kv-caching.md) possible. Since earlier positions never change when a token is appended, their work can be stored and reused.
 
-![Animation: a full mask and a causal mask side by side, showing which outputs change when the last input token is swapped](../../animations/gifs/theory/02-architecture/mask-full-vs-causal.gif)
+![Animation: a full mask and a causal mask side by side, showing which outputs change when the last input token is swapped](../../visuals/gifs/theory/02-architecture/mask-full-vs-causal.gif)
 
-Animation: step 3 of the code above. Each row of a grid shows the inputs one output may see. When the last token is swapped, every encoder output changes (1 1 1 1 1) but only the last decoder output does (0 0 0 0 1). The four unchanged outputs are what a KV cache keeps; the [KV caching animation](../../hardware-engineering/02-inference-optimisation/kv-caching.md#how-it-works-step-by-step) shows the saving. Source: [encoder_decoder_models.py](../../animations/src/theory/02-architecture/encoder_decoder_models.py).
+Animation: step 3 of the code above. Each row of a grid shows the inputs one output may see. When the last token is swapped, every encoder output changes (1 1 1 1 1) but only the last decoder output does (0 0 0 0 1). The four unchanged outputs are what a KV cache keeps; the [KV caching animation](../../hardware-engineering/02-inference-optimisation/kv-caching.md#how-it-works-step-by-step) shows the saving. Source: [encoder_decoder_models.py](../../visuals/src/theory/02-architecture/encoder_decoder_models.py).
 
 ## Which is better?
 

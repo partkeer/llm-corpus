@@ -83,9 +83,9 @@ Arrange the $N$ ranks in a circle. Each rank only ever sends to its right-hand n
 
 This is the algorithm analysed by [Patarasuk and Yuan (2009)](https://www.cs.fsu.edu/~xyuan/paper/09jpdc.pdf) and popularised for deep learning by Horovod.
 
-![Animation: four GPUs in a ring passing chunks to their neighbours, three steps of reduce-scatter then three of all-gather](../../animations/gifs/hardware-engineering/04-training-systems/ring-all-reduce.gif)
+![Animation: four GPUs in a ring passing chunks to their neighbours, three steps of reduce-scatter then three of all-gather](../../visuals/gifs/hardware-engineering/04-training-systems/ring-all-reduce.gif)
 
-Animation: the ring with four GPUs, as in the simulation below. Each chunk carries four small squares, one per GPU, and a filled square means that GPU's gradient is included. In the three reduce-scatter steps every GPU passes one chunk to its neighbour, which adds it, until each GPU holds one finished chunk, shown in green. In the three all-gather steps the finished chunks travel round the ring and overwrite the unfinished copies. Every link carries exactly one chunk in every step, and the total is $2(N-1) = 6$ steps. Source: [collective_communication.py](../../animations/src/hardware-engineering/04-training-systems/collective_communication.py).
+Animation: the ring with four GPUs, as in the simulation below. Each chunk carries four small squares, one per GPU, and a filled square means that GPU's gradient is included. In the three reduce-scatter steps every GPU passes one chunk to its neighbour, which adds it, until each GPU holds one finished chunk, shown in green. In the three all-gather steps the finished chunks travel round the ring and overwrite the unfinished copies. Every link carries exactly one chunk in every step, and the total is $2(N-1) = 6$ steps. Source: [collective_communication.py](../../visuals/src/hardware-engineering/04-training-systems/collective_communication.py).
 
 ### A runnable simulation
 

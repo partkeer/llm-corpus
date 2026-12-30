@@ -53,9 +53,9 @@ Every round therefore produces between 1 and $\gamma + 1$ tokens for one target-
 
 One practical detail: the target model's cache entries for rejected tokens must be discarded too, since those tokens are not part of the final text.
 
-![Animation: a draft model guessing four tokens and the large model checking them in one pass](../../animations/gifs/hardware-engineering/02-inference-optimisation/speculative-decoding-draft-verify.gif)
+![Animation: a draft model guessing four tokens and the large model checking them in one pass](../../visuals/gifs/hardware-engineering/02-inference-optimisation/speculative-decoding-draft-verify.gif)
 
-Animation: two rounds with $\gamma = 4$ and greedy decoding. In round 1 the third guess is wrong, so two drafted tokens are kept, the large model supplies its own third token, and the fourth guess is thrown away. In round 2 all four guesses match and the large model adds a bonus token. The result is 8 tokens for 2 large-model passes instead of 8. Green tokens came from the draft model and blue ones from the large model. For the ordinary loop, with one token per pass, see the animation in [Autoregressive generation loop](../../theory/04-generation/autoregressive-generation-loop.md#the-loop). Source: [speculative_decoding.py](../../animations/src/hardware-engineering/02-inference-optimisation/speculative_decoding.py).
+Animation: two rounds with $\gamma = 4$ and greedy decoding. In round 1 the third guess is wrong, so two drafted tokens are kept, the large model supplies its own third token, and the fourth guess is thrown away. In round 2 all four guesses match and the large model adds a bonus token. The result is 8 tokens for 2 large-model passes instead of 8. Green tokens came from the draft model and blue ones from the large model. For the ordinary loop, with one token per pass, see the animation in [Autoregressive generation loop](../../theory/04-generation/autoregressive-generation-loop.md#the-loop). Source: [speculative_decoding.py](../../visuals/src/hardware-engineering/02-inference-optimisation/speculative_decoding.py).
 
 ## The acceptance rule
 

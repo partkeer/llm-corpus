@@ -46,9 +46,9 @@ There are two phases, described in [Pope et al. (2022)](https://arxiv.org/pdf/22
 5. Append its key and value to the cache.
 6. Use its output to predict the following token.
 
-![Animation: generating four tokens with and without a KV cache](../../animations/gifs/hardware-engineering/02-inference-optimisation/kv-caching-with-vs-without.gif)
+![Animation: generating four tokens with and without a KV cache](../../visuals/gifs/hardware-engineering/02-inference-optimisation/kv-caching-with-vs-without.gif)
 
-Animation: the same four tokens generated twice. Without a cache, every step pushes all earlier tokens through the model again (18 token passes in total). With a cache, each token's keys and values are computed once and kept, so each decode step processes only the new token (6 passes). The loop itself, without the cost, is animated in [Autoregressive generation loop](../../theory/04-generation/autoregressive-generation-loop.md#the-loop). Why the cached work stays valid is animated in [Encoder, decoder and encoder-decoder models](../../theory/02-architecture/encoder-decoder-models.md#seeing-the-difference-in-code). Source: [kv_caching.py](../../animations/src/hardware-engineering/02-inference-optimisation/kv_caching.py).
+Animation: the same four tokens generated twice. Without a cache, every step pushes all earlier tokens through the model again (18 token passes in total). With a cache, each token's keys and values are computed once and kept, so each decode step processes only the new token (6 passes). The loop itself, without the cost, is animated in [Autoregressive generation loop](../../theory/04-generation/autoregressive-generation-loop.md#the-loop). Why the cached work stays valid is animated in [Encoder, decoder and encoder-decoder models](../../theory/02-architecture/encoder-decoder-models.md#seeing-the-difference-in-code). Source: [kv_caching.py](../../visuals/src/hardware-engineering/02-inference-optimisation/kv_caching.py).
 
 ## A runnable check
 

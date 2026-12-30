@@ -89,9 +89,9 @@ What reaches HBM: the inputs once, the output once. The $N \times N$ tables neve
 
 **Training.** The backward pass normally needs the stored $N \times N$ tables. FlashAttention stores only the output and the softmax statistics, and recomputes the tables tile by tile. That is more arithmetic but much less memory traffic, and it is still faster overall.
 
-![Animation: standard attention writing the whole score table to main memory, against FlashAttention computing it one tile at a time](../../animations/gifs/hardware-engineering/02-inference-optimisation/flash-attention-tiles.gif)
+![Animation: standard attention writing the whole score table to main memory, against FlashAttention computing it one tile at a time](../../visuals/gifs/hardware-engineering/02-inference-optimisation/flash-attention-tiles.gif)
 
-Animation: standard attention sends the whole score table through main memory three times. FlashAttention computes it one tile at a time in on-chip memory, carrying a running maximum $m$ and running sum $\ell$ for each row, so the table is never stored. The table is drawn 6 by 6 with 2 by 2 tiles to keep it readable. The traffic figures, 40.3 GB against 4.4 GB, are the paper's measurements from the results table below. Source: [flash_attention.py](../../animations/src/hardware-engineering/02-inference-optimisation/flash_attention.py).
+Animation: standard attention sends the whole score table through main memory three times. FlashAttention computes it one tile at a time in on-chip memory, carrying a running maximum $m$ and running sum $\ell$ for each row, so the table is never stored. The table is drawn 6 by 6 with 2 by 2 tiles to keep it readable. The traffic figures, 40.3 GB against 4.4 GB, are the paper's measurements from the results table below. Source: [flash_attention.py](../../visuals/src/hardware-engineering/02-inference-optimisation/flash_attention.py).
 
 ## Results (version 1)
 

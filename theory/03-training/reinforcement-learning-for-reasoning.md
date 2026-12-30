@@ -89,9 +89,9 @@ Reading it:
 
 One consequence: if every answer in a group gets the same reward, all advantages are zero and the question teaches nothing. Training questions need to be at the edge of the model's ability.
 
-![Animation: eight sampled answers scored 1 or 0, the group mean becoming the zero line, and the advantages +1.73 and −0.58; then eight correct answers with every advantage zero](../../animations/gifs/theory/03-training/grpo-group-baseline.gif)
+![Animation: eight sampled answers scored 1 or 0, the group mean becoming the zero line, and the advantages +1.73 and −0.58; then eight correct answers with every advantage zero](../../visuals/gifs/theory/03-training/grpo-group-baseline.gif)
 
-Animation: the example above as bars. Two of eight answers are correct, so the group's mean reward is 0.25. Measured from that mean and divided by the spread, the two correct answers score +1.73 and the six wrong ones −0.58. Then all eight are correct: no answer differs from the mean, every advantage is zero, and there is nothing to learn from. In that case the formula would divide zero by zero, so the animation shows only that every difference is zero. Source: [reinforcement_learning_for_reasoning.py](../../animations/src/theory/03-training/reinforcement_learning_for_reasoning.py).
+Animation: the example above as bars. Two of eight answers are correct, so the group's mean reward is 0.25. Measured from that mean and divided by the spread, the two correct answers score +1.73 and the six wrong ones −0.58. Then all eight are correct: no answer differs from the mean, every advantage is zero, and there is nothing to learn from. In that case the formula would divide zero by zero, so the animation shows only that every difference is zero. Source: [reinforcement_learning_for_reasoning.py](../../visuals/src/theory/03-training/reinforcement_learning_for_reasoning.py).
 
 ### Why drop the critic
 

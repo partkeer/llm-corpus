@@ -36,9 +36,9 @@ The number of patches is the sequence length: height times width divided by the 
 
 ViT has less built-in knowledge of images than a convolutional network, so it needed far more training data to match one. The paper used datasets of 14 to 300 million images.
 
-![Animation: a picture cut into 256 patches, passed through a vision encoder and a projector, and placed in front of 12 text tokens](../../animations/gifs/theory/02-architecture/image-patches-to-tokens.gif)
+![Animation: a picture cut into 256 patches, passed through a vision encoder and a projector, and placed in front of 12 text tokens](../../visuals/gifs/theory/02-architecture/image-patches-to-tokens.gif)
 
-Animation: an image becoming tokens, with the numbers from Part 1 of [Seeing it in code](#seeing-it-in-code). That code uses 14-pixel patches, so a 224 by 224 image gives 16 × 16 = 256 patches of 588 numbers each; the 16-pixel patches quoted above give 196. A vision encoder and a projector turn each patch into a vector of 4,096 numbers, the language model's width. Joined to 12 text tokens, the model receives 268 tokens in one sequence. The picture and the wording of the question are illustrative. Source: [multimodal_architectures.py](../../animations/src/theory/02-architecture/multimodal_architectures.py).
+Animation: an image becoming tokens, with the numbers from Part 1 of [Seeing it in code](#seeing-it-in-code). That code uses 14-pixel patches, so a 224 by 224 image gives 16 × 16 = 256 patches of 588 numbers each; the 16-pixel patches quoted above give 196. A vision encoder and a projector turn each patch into a vector of 4,096 numbers, the language model's width. Joined to 12 text tokens, the model receives 268 tokens in one sequence. The picture and the wording of the question are illustrative. Source: [multimodal_architectures.py](../../visuals/src/theory/02-architecture/multimodal_architectures.py).
 
 ## Building block 2: contrastive pretraining
 

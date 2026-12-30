@@ -55,9 +55,9 @@ Take a prompt of $T$ tokens, a model width $D$ and a vocabulary of $V$ tokens.
 
 The shape stays $T \times D$ from step 2 until step 5. Layers refine the vectors; they never change the number of tokens or the width.
 
-![Animation: four tokens become a table of numbers, pass through three identical layers and end as next-token probabilities](../../animations/gifs/theory/02-architecture/transformer-forward-pass.gif)
+![Animation: four tokens become a table of numbers, pass through three identical layers and end as next-token probabilities](../../visuals/gifs/theory/02-architecture/transformer-forward-pass.gif)
 
-Animation: the steps above for four tokens, drawn with $D = 6$ and three layers. Embedding fills a $T \times D$ table of numbers. In each layer, attention lets every token read from earlier tokens, and the feed-forward layer then works on each token alone. The table keeps its shape while the numbers in it change. At the end the last token's vector is unembedded into one probability per vocabulary token, and the tallest bar is the prediction. Every position is unembedded in the same way; only the last is drawn, because it is the one used when generating. The shades and bar heights are illustrative, not computed. The attention step is shown in detail in [Self-attention](self-attention.md). Source: [transformer_overview.py](../../animations/src/theory/02-architecture/transformer_overview.py).
+Animation: the steps above for four tokens, drawn with $D = 6$ and three layers. Embedding fills a $T \times D$ table of numbers. In each layer, attention lets every token read from earlier tokens, and the feed-forward layer then works on each token alone. The table keeps its shape while the numbers in it change. At the end the last token's vector is unembedded into one probability per vocabulary token, and the tallest bar is the prediction. Every position is unembedded in the same way; only the last is drawn, because it is the one used when generating. The shades and bar heights are illustrative, not computed. The attention step is shown in detail in [Self-attention](self-attention.md). Source: [transformer_overview.py](../../visuals/src/theory/02-architecture/transformer_overview.py).
 
 ## One forward pass predicts at every position
 

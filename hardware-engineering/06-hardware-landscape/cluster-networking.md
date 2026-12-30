@@ -115,9 +115,9 @@ When two elephants hash to the same uplink, that link is overloaded while its ne
 
 It gets worse with more layers. In a three-layer network the same header is hashed three times, and the collisions compound. Alibaba calls this hash polarisation.
 
-![Animation: ECMP spreading many small flows evenly and colliding on a few huge ones](../../animations/gifs/hardware-engineering/06-hardware-landscape/ecmp-collisions.gif)
+![Animation: ECMP spreading many small flows evenly and colliding on a few huge ones](../../visuals/gifs/hardware-engineering/06-hardware-landscape/ecmp-collisions.gif)
 
-Animation: a switch with four equal uplinks of 400 Gb/s. First, 32 small flows of 25 Gb/s hash onto them and the loads come out close to even. Then four flows of 400 Gb/s: two hash to the same link, which is asked for twice what it can carry, while another link carries nothing. One flow per link would have fitted exactly. The assignments shown are one possible draw, chosen to match the text. Source: [cluster_networking.py](../../animations/src/hardware-engineering/06-hardware-landscape/cluster_networking.py).
+Animation: a switch with four equal uplinks of 400 Gb/s. First, 32 small flows of 25 Gb/s hash onto them and the loads come out close to even. Then four flows of 400 Gb/s: two hash to the same link, which is asked for twice what it can carry, while another link carries nothing. One flow per link would have fitted exactly. The assignments shown are one possible draw, chosen to match the text. Source: [cluster_networking.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking.py).
 
 ### Checking both ideas with code
 

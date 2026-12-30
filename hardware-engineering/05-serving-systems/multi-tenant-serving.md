@@ -71,9 +71,9 @@ S-LoRA builds a full system on this idea:
 
 It reports serving thousands of adapters on a single GPU, with throughput up to 30 times that of the Hugging Face PEFT library and up to 4 times that of vLLM's then-naive adapter support. Those are the authors' 2023 measurements. Per-request adapter serving is now a documented feature of vLLM, described next.
 
-![Animation: three requests with different adapters sharing one multiply by the base weights](../../animations/gifs/hardware-engineering/05-serving-systems/lora-multiplexing.gif)
+![Animation: three requests with different adapters sharing one multiply by the base weights](../../visuals/gifs/hardware-engineering/05-serving-systems/lora-multiplexing.gif)
 
-Animation: a batch of three requests, each from a customer with its own adapter. All three pass through the base weights $W$ together, in one multiply. Each request then passes through its own two small matrices, $A$ then $B$. The two results are added to give each request's answer. Only the small multiplies differ between requests, so any mix of adapters can share a batch. How one adapter is built, trained and merged is animated in [Fine-tuning and PEFT](../../theory/03-training/fine-tuning-and-peft.md#the-details-that-make-it-work). Source: [multi_tenant_serving.py](../../animations/src/hardware-engineering/05-serving-systems/multi_tenant_serving.py).
+Animation: a batch of three requests, each from a customer with its own adapter. All three pass through the base weights $W$ together, in one multiply. Each request then passes through its own two small matrices, $A$ then $B$. The two results are added to give each request's answer. Only the small multiplies differ between requests, so any mix of adapters can share a batch. How one adapter is built, trained and merged is animated in [Fine-tuning and PEFT](../../theory/03-training/fine-tuning-and-peft.md#the-details-that-make-it-work). Source: [multi_tenant_serving.py](../../visuals/src/hardware-engineering/05-serving-systems/multi_tenant_serving.py).
 
 ### What this looks like in an engine
 

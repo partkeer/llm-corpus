@@ -158,9 +158,9 @@ Walking through it:
 
 So with caching, the money argument for trimming is weaker than it first looks. The stronger argument is quality: a 254,000-token window full of stale tool output is where [context rot](../02-architecture/context-window-behaviour.md) sets in. The simulation says nothing about quality, and its sizes are invented.
 
-![Animation: three bars for the size of an agent's context over 80 steps: one only grows, the other two rise to a limit of 60,000 tokens and fall back](../../animations/gifs/theory/05-capabilities/context-policies-keep-clear-compact.gif)
+![Animation: three bars for the size of an agent's context over 80 steps: one only grows, the other two rise to a limit of 60,000 tokens and fall back](../../visuals/gifs/theory/05-capabilities/context-policies-keep-clear-compact.gif)
 
-Animation: the simulation above, one bar per policy, with the bar's length showing the size of the context at each step. "Keep everything" grows to 253,850 tokens. The other two rise to the 60,000-token limit, fall back and rise again, peaking at 59,650 and 58,550. Compacting leaves a short summary block beside the system prompt. The sizes are the simulation's invented ones. What a full window does to attention is animated under [The softmax has a fixed budget](../02-architecture/context-window-behaviour.md#the-softmax-has-a-fixed-budget). Source: [context_engineering_and_memory.py](../../animations/src/theory/05-capabilities/context_engineering_and_memory.py).
+Animation: the simulation above, one bar per policy, with the bar's length showing the size of the context at each step. "Keep everything" grows to 253,850 tokens. The other two rise to the 60,000-token limit, fall back and rise again, peaking at 59,650 and 58,550. Compacting leaves a short summary block beside the system prompt. The sizes are the simulation's invented ones. What a full window does to attention is animated under [The softmax has a fixed budget](../02-architecture/context-window-behaviour.md#the-softmax-has-a-fixed-budget). Source: [context_engineering_and_memory.py](../../visuals/src/theory/05-capabilities/context_engineering_and_memory.py).
 
 ## What the evidence says about trimming
 

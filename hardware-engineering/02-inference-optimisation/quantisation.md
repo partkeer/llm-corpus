@@ -67,9 +67,9 @@ print(np.round(w_out / scale_out).astype(np.int8))  # [  3  -8   0   6  -3 127]
 
 Most of the cleverness in LLM quantisation is about handling outliers and about spending precision where it matters.
 
-![Animation: five weights snapping to a grid of levels, and one outlier stretching that grid](../../animations/gifs/hardware-engineering/02-inference-optimisation/quantisation-grid-and-outlier.gif)
+![Animation: five weights snapping to a grid of levels, and one outlier stretching that grid](../../visuals/gifs/hardware-engineering/02-inference-optimisation/quantisation-grid-and-outlier.gif)
 
-Animation: the five weights from the worked example snap to a grid of evenly spaced levels. Then the outlier 20.0 arrives and stretches the grid until all five round to 0. The animation uses 4 bits (15 levels, from $-7$ to $7$) instead of the 8 bits in the code, so that the levels are few enough to draw. With 8 bits the five weights keep a handful of levels, as the printout above shows. The last step shows the usual remedy of handling the outlier separately, which is what LLM.int8 below does. Source: [quantisation.py](../../animations/src/hardware-engineering/02-inference-optimisation/quantisation.py).
+Animation: the five weights from the worked example snap to a grid of evenly spaced levels. Then the outlier 20.0 arrives and stretches the grid until all five round to 0. The animation uses 4 bits (15 levels, from $-7$ to $7$) instead of the 8 bits in the code, so that the levels are few enough to draw. With 8 bits the five weights keep a handful of levels, as the printout above shows. The last step shows the usual remedy of handling the outlier separately, which is what LLM.int8 below does. Source: [quantisation.py](../../visuals/src/hardware-engineering/02-inference-optimisation/quantisation.py).
 
 ## Design choices
 

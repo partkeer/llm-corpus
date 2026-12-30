@@ -72,9 +72,9 @@ Where do the negatives come from? The trick described in [DPR (Karpukhin et al.,
 
 Each query gets $B - 1$ negatives at no extra encoding cost. This is why embedding models are trained with very large batches: [E5](https://arxiv.org/pdf/2212.03533) used a batch size of 32,768.
 
-![Animation: an 8 by 8 table of query-passage probabilities whose diagonal lights up as sixteen embeddings spread around a circle](../../animations/gifs/theory/03-training/contrastive-in-batch-negatives.gif)
+![Animation: an 8 by 8 table of query-passage probabilities whose diagonal lights up as sixteen embeddings spread around a circle](../../visuals/gifs/theory/03-training/contrastive-in-batch-negatives.gif)
 
-Animation: a batch of 8 pairs. Each row of the table holds one query's probabilities over the 8 passages, so the diagonal holds the true pairs. Gradient descent on the loss from the code below spreads the pairs around a circle, and the loss falls from 2.04, close to a blind guess, to 0.01. The two-dimensional embeddings are illustrative; the code uses 32 dimensions. Source: [embedding_model_training.py](../../animations/src/theory/03-training/embedding_model_training.py).
+Animation: a batch of 8 pairs. Each row of the table holds one query's probabilities over the 8 passages, so the diagonal holds the true pairs. Gradient descent on the loss from the code below spreads the pairs around a circle, and the loss falls from 2.04, close to a blind guess, to 0.01. The two-dimensional embeddings are illustrative; the code uses 32 dimensions. Source: [embedding_model_training.py](../../visuals/src/theory/03-training/embedding_model_training.py).
 
 ### In code
 

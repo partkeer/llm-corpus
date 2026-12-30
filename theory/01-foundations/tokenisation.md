@@ -45,9 +45,9 @@ A tiny example. Suppose the training text contains `low` 6 times, `lowest` twice
 
 After four merges, `lowest` is two tokens, `low` and `est`. Nothing told the algorithm about English suffixes. It found `est` purely because those letters often appear together.
 
-![Animation: four training words drawn as rows of letter boxes, with the most frequent neighbouring pair glued into one box four times over](../../animations/gifs/theory/01-foundations/bpe-merges.gif)
+![Animation: four training words drawn as rows of letter boxes, with the most frequent neighbouring pair glued into one box four times over](../../visuals/gifs/theory/01-foundations/bpe-merges.gif)
 
-Animation: the four merges in the table. Each row is one training word with its count. A pair's count is the sum of the counts of the words that contain it, so `e` + `s` scores 2 + 3 + 4 = 9. Every occurrence of the winning pair is glued into one symbol, and the new symbol joins the vocabulary. After `es`, `est`, `lo` and `low`, the word `lowest` is two pieces. Source: [tokenisation.py](../../animations/src/theory/01-foundations/tokenisation.py).
+Animation: the four merges in the table. Each row is one training word with its count. A pair's count is the sum of the counts of the words that contain it, so `e` + `s` scores 2 + 3 + 4 = 9. Every occurrence of the winning pair is glued into one symbol, and the new symbol joins the vocabulary. After `es`, `est`, `lo` and `low`, the word `lowest` is two pieces. Source: [tokenisation.py](../../visuals/src/theory/01-foundations/tokenisation.py).
 
 Using the tokeniser:
 

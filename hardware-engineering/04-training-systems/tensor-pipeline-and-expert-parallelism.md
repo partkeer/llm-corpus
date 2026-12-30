@@ -43,9 +43,9 @@ Attention is cut the same way, by heads:
 
 Per layer, this costs two all-reduces in the forward pass and two in the backward pass.
 
-![Animation: a feed-forward block cut between two GPUs, with one all-reduce adding the partial outputs](../../animations/gifs/hardware-engineering/04-training-systems/tensor-parallel-split.gif)
+![Animation: a feed-forward block cut between two GPUs, with one all-reduce adding the partial outputs](../../visuals/gifs/hardware-engineering/04-training-systems/tensor-parallel-split.gif)
 
-Animation: the feed-forward block $Y = \text{act}(XA)B$, first on one GPU. Then $A$ is cut by columns and $B$ by rows, and each GPU receives one half of each. Each GPU computes its own half of the hidden units and a partial output ($Y_1$, $Y_2$) without talking to the other. One all-reduce adds the two partial outputs, giving the same $Y$ as the single GPU. Source: [tensor_pipeline_and_expert_parallelism.py](../../animations/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py).
+Animation: the feed-forward block $Y = \text{act}(XA)B$, first on one GPU. Then $A$ is cut by columns and $B$ by rows, and each GPU receives one half of each. Each GPU computes its own half of the hidden units and a partial output ($Y_1$, $Y_2$) without talking to the other. One all-reduce adds the two partial outputs, giving the same $Y$ as the single GPU. Source: [tensor_pipeline_and_expert_parallelism.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py).
 
 ### A runnable check
 
@@ -125,9 +125,9 @@ So the first rule is: use many more micro-batches than stages. GPipe found the b
 
 Gradients from all micro-batches are accumulated and applied once per batch, exactly as in [gradient accumulation](activation-checkpointing-and-gradient-accumulation.md). The result is the same as training without a pipeline.
 
-![Animation: one pipeline step on four GPUs with 4, 8 and 16 micro-batches](../../animations/gifs/hardware-engineering/04-training-systems/pipeline-bubble.gif)
+![Animation: one pipeline step on four GPUs with 4, 8 and 16 micro-batches](../../visuals/gifs/hardware-engineering/04-training-systems/pipeline-bubble.gif)
 
-Animation: one training step on a line of 4 GPUs, drawn three times at the same width. Blue cells are forward work, violet cells are backward work, and dark red cells are a GPU waiting. With 4 micro-batches the bubble is 3 / 4 = 75%. With 8 it is 37.5% and with 16 it is 18.75%: each micro-batch is a smaller piece, so the wait for the first one to arrive is shorter. Source: [tensor_pipeline_and_expert_parallelism.py](../../animations/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py).
+Animation: one training step on a line of 4 GPUs, drawn three times at the same width. Blue cells are forward work, violet cells are backward work, and dark red cells are a GPU waiting. With 4 micro-batches the bubble is 3 / 4 = 75%. With 8 it is 37.5% and with 16 it is 18.75%: each micro-batch is a smaller piece, so the wait for the first one to arrive is shorter. Source: [tensor_pipeline_and_expert_parallelism.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism.py).
 
 ### Schedules
 

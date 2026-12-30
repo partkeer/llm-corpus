@@ -33,9 +33,9 @@ How to read this:
 
 Nothing is learned. The same paper tried learned position vectors too and found nearly identical results.
 
-![Animation: four dials whose hands turn at different speeds as a position counter runs, stamped at positions 20 and 100](../../animations/gifs/theory/02-architecture/sinusoidal-clock-hands.gif)
+![Animation: four dials whose hands turn at different speeds as a position counter runs, stamped at positions 20 and 100](../../visuals/gifs/theory/02-architecture/sinusoidal-clock-hands.gif)
 
-Animation: the three points above with four pairs of dimensions. The formula with $D = 8$ gives speeds of 1, 0.1, 0.01 and 0.001 radians per position, so the first hand spins while the last barely moves. Each pair stores its hand's height (the sine) and width (the cosine). The hand positions are stamped at positions 20 and 100, and the two sets differ. The width of 8 is illustrative; real models have hundreds of pairs. The [RoPE animation](#method-3-rotary-position-embedding-rope) further down uses the same turning hand, applied to queries and keys. Source: [positional_encoding.py](../../animations/src/theory/02-architecture/positional_encoding.py).
+Animation: the three points above with four pairs of dimensions. The formula with $D = 8$ gives speeds of 1, 0.1, 0.01 and 0.001 radians per position, so the first hand spins while the last barely moves. Each pair stores its hand's height (the sine) and width (the cosine). The hand positions are stamped at positions 20 and 100, and the two sets differ. The width of 8 is illustrative; real models have hundreds of pairs. The [RoPE animation](#method-3-rotary-position-embedding-rope) further down uses the same turning hand, applied to queries and keys. Source: [positional_encoding.py](../../visuals/src/theory/02-architecture/positional_encoding.py).
 
 ## Method 2: learned absolute
 
@@ -68,9 +68,9 @@ Worked micro-example with a single pair and $\theta = 0.1$:
 
 Both rows give the same score contribution, because the tokens are 3 apart in each case.
 
-![Animation: a query arrow and a key arrow turn round a circle by amounts set by their positions, and the angle between them stays at 0.3 radians](../../animations/gifs/theory/02-architecture/rope-rotation.gif)
+![Animation: a query arrow and a key arrow turn round a circle by amounts set by their positions, and the angle between them stays at 0.3 radians](../../visuals/gifs/theory/02-architecture/rope-rotation.gif)
 
-Animation: the table above on one pair of dimensions. Each position turns the vector by 0.1 rad, so the query at position 5 is turned by 0.5 rad and the key at position 2 by 0.2 rad, which leaves 0.3 rad between them. Moving both 100 positions along spins each arrow more than once round the circle, to 10.5 rad and 10.2 rad, and the angle between them is still 0.3 rad. The small dial is a second pair of dimensions that turns at half the speed, a value chosen for the drawing. Source: [positional_encoding.py](../../animations/src/theory/02-architecture/positional_encoding.py).
+Animation: the table above on one pair of dimensions. Each position turns the vector by 0.1 rad, so the query at position 5 is turned by 0.5 rad and the key at position 2 by 0.2 rad, which leaves 0.3 rad between them. Moving both 100 positions along spins each arrow more than once round the circle, to 10.5 rad and 10.2 rad, and the angle between them is still 0.3 rad. The small dial is a second pair of dimensions that turns at half the speed, a value chosen for the drawing. Source: [positional_encoding.py](../../visuals/src/theory/02-architecture/positional_encoding.py).
 
 Other properties:
 

@@ -235,9 +235,9 @@ This is recognisably the attention in [self-attention](../02-architecture/self-a
 
 Attention-equipped LSTMs went into production. Google's neural translation system used 8 encoder and 8 decoder LSTM layers with attention and residual connections, and cut translation errors by an average of 60% against the earlier phrase-based system in human evaluations ([Wu et al., 2016](https://arxiv.org/abs/1609.08144)). It also used wordpieces, an early form of [subword tokenisation](tokenisation.md).
 
-![Animation: an encoder-decoder squeezing a sentence through one vector, then attention letting the decoder look back at every source word](../../animations/gifs/theory/01-foundations/seq2seq-bottleneck-to-attention.gif)
+![Animation: an encoder-decoder squeezing a sentence through one vector, then attention letting the decoder look back at every source word](../../visuals/gifs/theory/01-foundations/seq2seq-bottleneck-to-attention.gif)
 
-Animation: first, only the encoder's last state reaches the decoder, so the whole sentence must fit in one vector. With attention every encoder state is kept, and for each output word the decoder weighs all of them and blends them into a context vector. The sentence and the weights are illustrative, chosen so that the word order differs between the two languages. Source: [before_transformers.py](../../animations/src/theory/01-foundations/before_transformers.py).
+Animation: first, only the encoder's last state reaches the decoder, so the whole sentence must fit in one vector. With attention every encoder state is kept, and for each output word the decoder weighs all of them and blends them into a context vector. The sentence and the weights are illustrative, chosen so that the word order differs between the two languages. Source: [before_transformers.py](../../visuals/src/theory/01-foundations/before_transformers.py).
 
 ## Stage 6: remove the recurrence
 

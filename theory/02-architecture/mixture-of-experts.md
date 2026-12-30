@@ -45,9 +45,9 @@ This is how [Mixtral](https://arxiv.org/pdf/2401.04088) describes it, with $G(x)
 
 Routing is decided separately for every token and in every layer. A single sentence spreads across many experts.
 
-![Animation: a router scoring eight experts for each token and running only the top two](../../animations/gifs/theory/02-architecture/moe-top-k-routing.gif)
+![Animation: a router scoring eight experts for each token and running only the top two](../../visuals/gifs/theory/02-architecture/moe-top-k-routing.gif)
 
-Animation: the layer from the code below, with 8 experts and 2 used per token. The router scores all eight, the top two run, and a softmax over those two scores gives the gates that blend their outputs. Each token gets its own pair, and over 1,000 tokens the experts are used 212 to 310 times each. The scores and gates for single tokens are not printed by the code; they are read from the same run. Source: [mixture_of_experts.py](../../animations/src/theory/02-architecture/mixture_of_experts.py).
+Animation: the layer from the code below, with 8 experts and 2 used per token. The router scores all eight, the top two run, and a softmax over those two scores gives the gates that blend their outputs. Each token gets its own pair, and over 1,000 tokens the experts are used 212 to 310 times each. The scores and gates for single tokens are not printed by the code; they are read from the same run. Source: [mixture_of_experts.py](../../visuals/src/theory/02-architecture/mixture_of_experts.py).
 
 ## A runnable version
 

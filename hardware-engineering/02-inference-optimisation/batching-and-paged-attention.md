@@ -64,9 +64,9 @@ Reported effects:
 - Orca: 36.9× the throughput of NVIDIA FasterTransformer at the same latency on a 175B model.
 - Anyscale's benchmark: up to 23× over naive static batching when combined with vLLM's memory optimisations.
 
-![Animation: four GPU slots under static batching and under continuous batching](../../animations/gifs/hardware-engineering/02-inference-optimisation/batching-static-vs-continuous.gif)
+![Animation: four GPU slots under static batching and under continuous batching](../../visuals/gifs/hardware-engineering/02-inference-optimisation/batching-static-vs-continuous.gif)
 
-Animation: the four-slot example above, run both ways. With static batching, finished requests hold their slots idle for 18 of the 40 slot-steps while E, F and G wait. With continuous batching, each freed slot is refilled on the next step and no slot-step is idle. Source: [batching_and_paged_attention.py](../../animations/src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py).
+Animation: the four-slot example above, run both ways. With static batching, finished requests hold their slots idle for 18 of the 40 slot-steps while E, F and G wait. With continuous batching, each freed slot is refilled on the next step and no slot-step is idle. Source: [batching_and_paged_attention.py](../../visuals/src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py).
 
 ### A complication: mixed phases
 
@@ -121,9 +121,9 @@ Because blocks are reached through a table, two sequences can point at the same 
 
 Memory saved in the paper's tests: 6.1% to 9.8% for parallel sampling (several replies to one prompt), and 37.6% to 55.2% for beam search. The same block structure is what makes [prefix caching](kv-caching.md) across requests possible.
 
-![Animation: KV cache blocks handed out through block tables, then shared and copied on write](../../animations/gifs/hardware-engineering/02-inference-optimisation/paged-attention-block-table.gif)
+![Animation: KV cache blocks handed out through block tables, then shared and copied on write](../../visuals/gifs/hardware-engineering/02-inference-optimisation/paged-attention-block-table.gif)
 
-Animation: three stages. First the old way: one slab per request, reserved at maximum length, where only 15 of the 32 token places are ever used. Then PagedAttention with the block tables from the example above, A in physical blocks 7, 1, 3 and B in blocks 2, 5. Finally a third request, C, with the same prompt as B. It shares B's blocks until it writes a token, at which point block 5 is copied to block 4 and only C's table changes. The slab size of 16 tokens and request C are added for illustration. Source: [batching_and_paged_attention.py](../../animations/src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py).
+Animation: three stages. First the old way: one slab per request, reserved at maximum length, where only 15 of the 32 token places are ever used. Then PagedAttention with the block tables from the example above, A in physical blocks 7, 1, 3 and B in blocks 2, 5. Finally a third request, C, with the same prompt as B. It shares B's blocks until it writes a token, at which point block 5 is copied to block 4 and only C's table changes. The slab size of 16 tokens and request C are added for illustration. Source: [batching_and_paged_attention.py](../../visuals/src/hardware-engineering/02-inference-optimisation/batching_and_paged_attention.py).
 
 ## Throughput versus latency
 

@@ -40,9 +40,9 @@ In a transformer, every attention block and every feed-forward block is wrapped 
 
 This is why the tensor shape never changes between layers (see [Transformer overview](transformer-overview.md)).
 
-![Animation: attention and feed-forward blocks reading from one token's residual stream and adding their outputs back](../../animations/gifs/theory/02-architecture/residual-stream-read-write.gif)
+![Animation: attention and feed-forward blocks reading from one token's residual stream and adding their outputs back](../../visuals/gifs/theory/02-architecture/residual-stream-read-write.gif)
 
-Animation: one token's stream as a track running up from the embedding. Each block reads the track and adds its output back at a plus sign, so the track gains a stripe and nothing is overwritten. On the way back, the gradient runs straight down the track, with a copy turning off into each block. Source: [normalisation_and_residuals.py](../../animations/src/theory/02-architecture/normalisation_and_residuals.py).
+Animation: one token's stream as a track running up from the embedding. Each block reads the track and adds its output back at a plus sign, so the track gains a stripe and nothing is overwritten. On the way back, the gradient runs straight down the track, with a copy turning off into each block. Source: [normalisation_and_residuals.py](../../visuals/src/theory/02-architecture/normalisation_and_residuals.py).
 
 ## Normalisation
 

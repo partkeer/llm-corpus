@@ -81,9 +81,9 @@ In words: a group of four neighbouring lanes covers one row of $C$ (and the row 
 
 The important consequence: a thread does not hold the inputs needed for its own outputs. Lane 5 receives 4 results that depend on 32 elements of $A$, and it supplies only 8 of them. The multiplication only makes sense for the warp as a whole. The tensor core reads all 32 threads' registers together.
 
-![Animation: which elements of A, B and C each of the 32 threads of a warp holds for one tensor core instruction](../../animations/gifs/hardware-engineering/03-gpu-kernels/tensor-core-fragments.gif)
+![Animation: which elements of A, B and C each of the 32 threads of a warp holds for one tensor core instruction](../../visuals/gifs/hardware-engineering/03-gpu-kernels/tensor-core-fragments.gif)
 
-Animation: one `mma.m16n8k16` instruction, with $A$ (16 by 16), $B$ (16 by 8) and $C$ (16 by 8) drawn as grids and the warp's 32 threads as a strip above them. Each thread in turn lights up the 8 values of $A$, 4 values of $B$ and 4 results of $C$ that it holds, following the formulas above. After all 32, every element is covered exactly once. Then thread 5 alone: its 4 results sit in rows 1 and 9 of $C$, which need all 32 values in rows 1 and 9 of $A$, and it holds only 8 of them. Source: [tensor_core_instructions.py](../../animations/src/hardware-engineering/03-gpu-kernels/tensor_core_instructions.py).
+Animation: one `mma.m16n8k16` instruction, with $A$ (16 by 16), $B$ (16 by 8) and $C$ (16 by 8) drawn as grids and the warp's 32 threads as a strip above them. Each thread in turn lights up the 8 values of $A$, 4 values of $B$ and 4 results of $C$ that it holds, following the formulas above. After all 32, every element is covered exactly once. Then thread 5 alone: its 4 results sit in rows 1 and 9 of $C$, which need all 32 values in rows 1 and 9 of $A$, and it holds only 8 of them. Source: [tensor_core_instructions.py](../../visuals/src/hardware-engineering/03-gpu-kernels/tensor_core_instructions.py).
 
 ## A runnable check
 

@@ -65,9 +65,9 @@ Details from the same document:
 - The default hash has been SHA-256 since version 0.11, to avoid two different prefixes colliding on one name.
 - The "extra identifiers" include adapter IDs, hashes of image inputs, and an optional per-request salt (see the security section).
 
-![Animation: three prompts cut into blocks, each block named by a hash chained to the block before it](../../animations/gifs/hardware-engineering/02-inference-optimisation/prefix-caching-hash-chain.gif)
+![Animation: three prompts cut into blocks, each block named by a hash chained to the block before it](../../visuals/gifs/hardware-engineering/02-inference-optimisation/prefix-caching-hash-chain.gif)
 
-Animation: three prompts from the runnable example below, in blocks of 4 tokens. B shares A's system prompt, so its first three block names match and 12 of its 17 tokens are reused. C changes one token in the first block, so every name changes and nothing is reused. The four-character names are the start of the real hashes produced by that code, where prompt C is called D. Source: [prompt_and_prefix_caching.py](../../animations/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching.py).
+Animation: three prompts from the runnable example below, in blocks of 4 tokens. B shares A's system prompt, so its first three block names match and 12 of its 17 tokens are reused. C changes one token in the first block, so every name changes and nothing is reused. The four-character names are the start of the real hashes produced by that code, where prompt C is called D. Source: [prompt_and_prefix_caching.py](../../visuals/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching.py).
 
 ### Method 2: a radix tree (SGLang)
 

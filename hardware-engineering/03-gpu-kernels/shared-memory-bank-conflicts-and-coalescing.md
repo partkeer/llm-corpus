@@ -68,9 +68,9 @@ Details from the Best Practices Guide that are easy to miss:
 - **Unused threads do not help.** If only some threads take part, any sector they touch is still fetched whole.
 - **Alignment is nearly free to get right.** Memory from `cudaMalloc()` is aligned to at least 256 bytes. Choosing block sizes that are multiples of 32 keeps each warp's slice aligned.
 
-![Animation: one warp's 32 reads landing in global memory for strides 1, 2 and 8, with the sectors fetched and the share used](../../animations/gifs/hardware-engineering/03-gpu-kernels/coalescing-transactions.gif)
+![Animation: one warp's 32 reads landing in global memory for strides 1, 2 and 8, with the sectors fetched and the share used](../../visuals/gifs/hardware-engineering/03-gpu-kernels/coalescing-transactions.gif)
 
-Animation: three rows of the table. Each small box is one 4-byte value, and each outlined group of eight is one 32-byte sector. With a stride of 1 the 32 values fill 4 sectors exactly. With a stride of 2 they spread over 8 sectors, and half of every sector is fetched for nothing. With a stride of 8 values (32 bytes) every thread lands in its own sector: 32 sectors, 1,024 bytes fetched for the same 128 bytes wanted. Source: [shared_memory_bank_conflicts_and_coalescing.py](../../animations/src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing.py).
+Animation: three rows of the table. Each small box is one 4-byte value, and each outlined group of eight is one 32-byte sector. With a stride of 1 the 32 values fill 4 sectors exactly. With a stride of 2 they spread over 8 sectors, and half of every sector is fetched for nothing. With a stride of 8 values (32 bytes) every thread lands in its own sector: 32 sectors, 1,024 bytes fetched for the same 128 bytes wanted. Source: [shared_memory_bank_conflicts_and_coalescing.py](../../visuals/src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing.py).
 
 ### Measured effect
 
@@ -131,9 +131,9 @@ Two things follow.
 - Powers of two are the worst strides, and powers of two are exactly the tile widths programmers like.
 - A stride of 33 is as good as a stride of 1. That observation is the whole basis of the padding fix below.
 
-![Animation: one warp's 32 requests queueing at the 32 banks for strides 1, 2 and 32](../../animations/gifs/hardware-engineering/03-gpu-kernels/bank-conflicts-stride.gif)
+![Animation: one warp's 32 requests queueing at the 32 banks for strides 1, 2 and 32](../../visuals/gifs/hardware-engineering/03-gpu-kernels/bank-conflicts-stride.gif)
 
-Animation: the stride table as queues. Each slab is one thread's request, and each box along the bottom is one bank, which serves one word per cycle. With a stride of 1 every request has its own bank, so all 32 are served in 1 cycle. With a stride of 2 they pair up, and half wait a turn. With a stride of 32 they all queue at bank 0, which needs 32 cycles while the other 31 banks sit idle. Source: [shared_memory_bank_conflicts_and_coalescing.py](../../animations/src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing.py).
+Animation: the stride table as queues. Each slab is one thread's request, and each box along the bottom is one bank, which serves one word per cycle. With a stride of 1 every request has its own bank, so all 32 are served in 1 cycle. With a stride of 2 they pair up, and half wait a turn. With a stride of 32 they all queue at bank 0, which needs 32 cycles while the other 31 banks sit idle. Source: [shared_memory_bank_conflicts_and_coalescing.py](../../visuals/src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing.py).
 
 ### Notice the difference from Rule 1
 

@@ -235,9 +235,9 @@ This is the pattern Brown et al. measured on real models: coverage keeps rising 
 
 One caveat: the simulation assumes attempts are independent. Real samples from one model share its blind spots, which is closer to case B than case A.
 
-![Animation: two tallies of sampled answers filling up: in case A the right answer pulls ahead, in case B a popular wrong answer overtakes it](../../animations/gifs/theory/04-generation/self-consistency-voting.gif)
+![Animation: two tallies of sampled answers filling up: in case A the right answer pulls ahead, in case B a popular wrong answer overtakes it](../../visuals/gifs/theory/04-generation/self-consistency-voting.gif)
 
-Animation: cases A and B side by side. Each sample adds one block to the column of the answer it gave. The figure under each panel is the simulation's accuracy for a majority vote over 1, 5, 15 and 40 samples: it climbs from 0.392 to 0.990 in case A and falls from 0.299 to 0.140 in case B. Those figures are averages over 20,000 questions. The tallies show a single illustrative question, drawn from the same probabilities; in case B its right answer leads after five samples and is overtaken later. Source: [reasoning_models_and_test_time_compute.py](../../animations/src/theory/04-generation/reasoning_models_and_test_time_compute.py).
+Animation: cases A and B side by side. Each sample adds one block to the column of the answer it gave. The figure under each panel is the simulation's accuracy for a majority vote over 1, 5, 15 and 40 samples: it climbs from 0.392 to 0.990 in case A and falls from 0.299 to 0.140 in case B. Those figures are averages over 20,000 questions. The tallies show a single illustrative question, drawn from the same probabilities; in case B its right answer leads after five samples and is overtaken later. Source: [reasoning_models_and_test_time_compute.py](../../visuals/src/theory/04-generation/reasoning_models_and_test_time_compute.py).
 
 ## When thinking helps, and when it does not
 
