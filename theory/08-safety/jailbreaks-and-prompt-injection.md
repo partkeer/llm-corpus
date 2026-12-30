@@ -32,6 +32,10 @@ The term **prompt injection** comes from [Simon Willison (2022)](https://simonwi
 
 The analogy also shows what is missing. SQL injection was solved by parameterised queries, which pass data to the database through a separate channel from the code. A language model has no such channel. Everything is tokens.
 
+![Diagram: two scenes with the same sources: developer, user and outside text. In the jailbreak, the user attacks the developer and no outside text is involved. In the prompt injection, the outside text attacks the user. In both scenes the words of every source end up in one row of tokens inside the model.](../../visuals/diagrams/theory/08-safety/jailbreak-or-injection.svg)
+
+Diagram: the same three sources in both scenes, with the attacker in red and the victim outlined (yellow). A jailbreak goes against the rules that the developer or provider set. An injection goes against the user, or whoever runs the application. The model receives one row of tokens either way. The messages are made up, with one cell per word, and the markers that chat templates put between roles are left out. Source: [jailbreaks_and_prompt_injection_diagrams.py](../../visuals/src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py).
+
 ## Why jailbreaks work
 
 [Wei et al. (2023)](https://arxiv.org/abs/2307.02483) gave the explanation that has held up best. They "hypothesize two failure modes of safety training".
@@ -86,6 +90,10 @@ Hughes et al. reached attack success rates of "89% on GPT-4o and 78% on Claude 3
 
 The lesson is about arithmetic, not cleverness. Model outputs are random draws. A refusal that holds 99.9% of the time fails once in a thousand tries, and tries are cheap. The worked example below puts numbers on this.
 
+![Diagram: three S-shaped curves on a logarithmic axis from 1 to 100,000 attempts, for chances of 1%, 0.1% and 0.01% per attempt. Each climbs from almost nothing to 100%. A point on the middle curve marks 63.2% after 1,000 attempts.](../../visuals/diagrams/theory/08-safety/retries-at-scale.svg)
+
+Diagram: the 99.9% refusal is the blue curve. The chance that at least one of 1,000 attempts gets through is 63.2% (yellow). Making each attempt ten times less likely moves the curve one mark to the right, so the attacker needs ten times as many tries. The curves assume that every attempt has the same chance and does not depend on the others. Source: [jailbreaks_and_prompt_injection_diagrams.py](../../visuals/src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py).
+
 ## Prompt injection
 
 ### Direct and indirect
@@ -123,6 +131,10 @@ The tool-use note describes Willison's lethal trifecta. Meta's [Agents Rule of T
 
 If a task needs all three, the agent should not run on its own: it needs human approval or some other reliable check.
 
+![Diagram: three overlapping circles: reads untrusted input, can change or send things, and reaches private data. Each overlap of two has an example agent. One reads email and files but cannot change or send anything. One browses the web and fills in forms but sees nothing private. One edits internal code but reads only trusted sources. The centre, where all three meet, is red and marked human check.](../../visuals/diagrams/theory/08-safety/rule-of-two.svg)
+
+Diagram: each circle is something an AI agent is able to do, and each overlap of two has an example that leaves out the third. In the centre, a stranger's text could make the agent leak or change private things. A person, or another reliable check, has to approve what it does (yellow). The examples for the web and for code are adapted from Meta's post. The sizes of the areas mean nothing. Source: [jailbreaks_and_prompt_injection_diagrams.py](../../visuals/src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py).
+
 ## Defences, layer by layer
 
 | Layer | Examples | What it gives | Limit |
@@ -132,6 +144,10 @@ If a task needs all three, the agent should not run on its own: it needs human a
 | Classify inputs and outputs | Guard models, perplexity filters | Catches known patterns; independent of the main model | Adaptive attackers; false alarms; latency |
 | Design the system | Least privilege, isolating untrusted data, human approval | Can give guarantees that do not depend on the model behaving | Costs capability and convenience |
 | Monitor use | Rate limits, flagging accounts, reviewing logs | Catches the many failed attempts an attack needs | Works after the fact |
+
+![Diagram: seven attacks, drawn as red arrows, meet four barriers from left to right: train the model, shape the prompt, classify in and out, and design the system. The first three barriers have holes. Each stops some attacks and lets others through. The fourth is solid and stops the last two, so harmful actions stay out of reach.](../../visuals/diagrams/theory/08-safety/defence-layers.svg)
+
+Diagram: the first four layers of the table. The first three have holes, so each stops some attacks and lets others through. Only the last one can be solid (yellow), because it does not depend on what the model does. It protects actions: the text of an answer can still be corrupted. The seven attacks are made up. Monitoring is left out because it works after the fact. Source: [jailbreaks_and_prompt_injection_diagrams.py](../../visuals/src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py).
 
 ### Training the model
 

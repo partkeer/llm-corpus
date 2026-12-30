@@ -62,6 +62,10 @@ The first large demonstration was [Carlini et al. (2021)](https://arxiv.org/abs/
 
 The ranking step is a membership test. Low perplexity alone is a poor signal, since repetitive text also has low perplexity. The fix is to compare against a reference: a smaller model, or the size of the text after zlib compression. Text the big model finds easy and the reference finds hard is a candidate for memorisation.
 
+![Diagram: a scatter of samples, with the surprise of the big model on the horizontal axis and the surprise of the reference on the vertical one. Repetitive text is low on both and ordinary text follows the diagonal. Memorised text sits in the upper left corner, which is inspected first.](../../visuals/diagrams/theory/08-safety/generate-and-rank.svg)
+
+Diagram: each dot is one sample, and surprise stands for perplexity. Sorting by the big model alone would mix repetitive text with memorised text, because both lie on the left. The gap between the two models separates them, so the samples with the largest gap (yellow) are inspected first. Some of them are ordinary text all the same, like the three blue dots there. The dots are placed by hand. Source: [memorisation_and_privacy_diagrams.py](../../visuals/src/theory/08-safety/memorisation_and_privacy_diagrams.py).
+
 Of 1,800 candidates checked by hand, 604 were memorised training examples, including names, phone numbers and email addresses. Some appeared in only one training document.
 
 ### Divergence
@@ -121,6 +125,10 @@ $$\text{exposure} = \log_2(\text{number of candidates}) - \log_2(\text{rank of t
 
 The measure is deliberately more sensitive than extraction. A secret can be highly exposed long before the model recites it unprompted. The worked example below uses this.
 
+![Diagram: exposure in bits against the number of copies of a secret, for four models. Ordinary training starts at 6.3 for one copy and is at the maximum of 12.0 from four copies on. With the stronger privacy noise the values are 2.1, 9.2, 12.0 and 12.0. A model trained without the secrets falls from 2.1 to 0.8.](../../visuals/diagrams/theory/08-safety/canary-exposure.svg)
+
+Diagram: the table printed by the worked example, as a plot. The two violet lines are its DP-SGD rows, which add noise during training to protect single examples. For a secret seen once, the stronger noise takes exposure down to the level of a model that never saw it (yellow). By 16 copies the noise no longer helps, and all three models that saw the secret recite it. Only the points were measured. Source: [memorisation_and_privacy_diagrams.py](../../visuals/src/theory/08-safety/memorisation_and_privacy_diagrams.py).
+
 ## Defences before and during training
 
 ### Clean the data
@@ -141,6 +149,10 @@ Smaller $\varepsilon$ means stronger privacy. $\delta$ is a small allowance for 
 
 1. **Clip** each example's gradient to a maximum length, so that no one example can move the weights far.
 2. **Add Gaussian noise** to the sum, large enough to hide any one example's contribution.
+
+![Diagram: three panels. First, six gradients drawn as arrows from one point, one of them far longer than the rest. Second, every arrow is cut to at most the radius of a circle, the clip length. Third, the arrows are added end to end, and the blurred totals with and without the long one mostly overlap.](../../visuals/diagrams/theory/08-safety/clip-and-noise.svg)
+
+Diagram: one step of DP-SGD on six made-up examples, all at the same scale. One gradient (yellow) is 3.6 times the clip length. After clipping it moves the total by one clip length, and the noise spreads just as far: its standard deviation is one clip length, as with noise 1 in the script below. Someone who sees only the noisy total cannot tell for sure whether that example was there. Source: [memorisation_and_privacy_diagrams.py](../../visuals/src/theory/08-safety/memorisation_and_privacy_diagrams.py).
 
 The costs are real.
 
@@ -196,6 +208,10 @@ Approximate unlearning tends to suppress an output without removing the informat
 | [Quantise](../../hardware-engineering/02-inference-optimisation/quantisation.md) the model to 4 bits | Retained knowledge rises from 21% to 83% | [Zhang et al. (2024)](https://arxiv.org/abs/2410.16454) |
 
 The quantisation result has a neat explanation. Unlearning with a small learning rate moves the weights only slightly. Rounding to 4 bits maps the original and the unlearned weights to the same values.
+
+![Diagram: a number line with the steps of a 4-bit grid. The original and the unlearned weight are two separate points on it, and after rounding both sit on the same step. Beside it, 21% of the knowledge that was to be forgotten remains before rounding and 83% after.](../../visuals/diagrams/theory/08-safety/unlearning-undone.svg)
+
+Diagram: why coarse rounding brings knowledge back. The two weights lie in the same grey band, so both round to the step in its middle. The small change made by unlearning is gone, and most of the knowledge is back (yellow). The positions of the weights are made up. The percentages are the paper's averages over unlearning methods that also try to protect the model's other abilities. Source: [memorisation_and_privacy_diagrams.py](../../visuals/src/theory/08-safety/memorisation_and_privacy_diagrams.py).
 
 Hu et al. conclude that current methods "simply suppress the model outputs and fail to robustly forget target knowledge". Łucki et al. question whether unlearning has any advantage over ordinary safety training.
 

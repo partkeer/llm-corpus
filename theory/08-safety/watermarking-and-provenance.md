@@ -28,6 +28,10 @@ A watermark is a hidden statistical pattern that a provider plants in a model's 
 | **Provenance metadata** | The tool that made the file | A signed record attached to the file | Stripped by copy and paste |
 | **Retrieval from a log** | The provider | A database of everything it generated | Privacy, and one provider only |
 
+![Diagram: the life of a text as five stages: generated, saved, shared, edited, checked. The watermark and the provider's log act when the text is generated, signed metadata when it is saved, and the detector only when it is checked. A cross marks where each is defeated: the watermark at editing, metadata at sharing, the log and the detector at checking.](../../visuals/diagrams/theory/08-safety/where-each-check-acts.svg)
+
+Diagram: when each approach does its work (yellow), and what defeats it. A blue line shows how long its evidence lasts. Three of the four must act early, so they cannot help with a text that was never marked, signed or logged. The detector needs no preparation, but it has only the text to go on. The order of the middle stages is a typical one, and light editing often leaves a watermark readable. Source: [watermarking_and_provenance_diagrams.py](../../visuals/src/theory/08-safety/watermarking_and_provenance_diagrams.py).
+
 The first three sections below cover watermarks. The later ones cover the other three approaches, then deployment and law.
 
 ## How a green-list watermark works
@@ -105,6 +109,10 @@ The KGW paper states the problem plainly: "it is difficult to watermark low entr
 ### Edits
 
 Each scored token depends on its neighbours through the hash. Changing a token breaks its own score and the score of the tokens hashed from it.
+
+![Diagram: a sentence of eleven tokens with one of them replaced. Below it, each score spans a token and the two before it. The three scores that span the replaced token are crossed out and the other six are ticked. Two bars show the average z-score of a 200-token text falling from 9.9 to 5.2 when 20% of its tokens are replaced.](../../visuals/diagrams/theory/08-safety/one-edit-three-scores.svg)
+
+Diagram: what one replaced token (yellow) does when the hash covers the two tokens before each one, as in the worked example below. Three scores were computed from that token, so all three are now down to chance. The other six are untouched. The sentence is made up, with one word per token. The bars are the worked example's green-list scores, and each replaced token there is a random one. Source: [watermarking_and_provenance_diagrams.py](../../visuals/src/theory/08-safety/watermarking_and_provenance_diagrams.py).
 
 - Light editing leaves most of the signal. [Kirchenbauer et al. (2023)](https://arxiv.org/abs/2306.04634) found that watermarks "remain detectable even after human and machine paraphrasing", but more text is needed: "after strong human paraphrasing the watermark is detectable after observing 800 tokens on average, when setting a 1e-5 false positive rate".
 - A longer hash window (more previous tokens) makes the pattern harder to work out from samples, and makes each edit more destructive (my reading). [Zhao et al. (2023)](https://arxiv.org/abs/2306.17439) go to the other extreme: one fixed green list for every position, which survives edits best.
@@ -223,6 +231,10 @@ A watermark escapes this ceiling because it does not rely on machine text being 
 ### Base rates
 
 Even a good detector misleads when most writers are honest. Suppose 10% of essays are machine-written. A detector that wrongly flags 1% of honest work still produces many false accusations, because honest work is nine times more common. The worked example below does the arithmetic. This is the same base-rate effect described in [Probability essentials](../01-foundations/probability-essentials.md).
+
+![Diagram: a block of squares stands for 10,000 essays, 1,000 of them written with AI. Beside it are the essays that three detectors flag. The first catches 260 and accuses 810 honest writers, the second catches 900 and accuses 90, and a watermark test catches 900 and accuses 0.3.](../../visuals/diagrams/theory/08-safety/detector-base-rates.svg)
+
+Diagram: the three detectors of the worked example's block E, with every area to scale. With the first classifier, more honest writers are accused (yellow) than AI essays are caught. Its rates are the ones OpenAI reported for its own classifier. The other two catch 90% by assumption. The watermark test's 0.3 is an average over many such piles, drawn as a speck of the right area. It holds only if every AI essay was watermarked. Source: [watermarking_and_provenance_diagrams.py](../../visuals/src/theory/08-safety/watermarking_and_provenance_diagrams.py).
 
 ## Provenance metadata
 

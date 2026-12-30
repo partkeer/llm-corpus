@@ -29,6 +29,10 @@ A model is **aligned** if it does what its developers and users actually intend.
 
 The second is subtler. [Shah et al. (2022)](https://arxiv.org/abs/2210.01790) describe it as a learned program that "competently pursues an undesired goal that leads to good performance in training situations but bad performance in novel test situations". The model keeps its skills and aims them at the wrong target. [Langosco et al. (2021)](https://arxiv.org/abs/2105.14111) gave the first demonstrations in reinforcement learning.
 
+![Diagram: two copies of a small grid with an agent at the left. In training the reward is at the right end, and the paths for go to the reward and go right run side by side to it. Later the reward has moved up and to the left. The path for go to the reward turns up to it, while the path for go right carries on to an empty square.](../../visuals/diagrams/theory/08-safety/intended-and-learned-goal.svg)
+
+Diagram: the agent from the table's second row, in a made-up level. In training, the goal we intended (blue) and the goal it learned (yellow) produce the same moves and earn the same reward, so nothing in the training data tells them apart. Once the reward has moved, the learned goal still takes the agent across the level without a mistake, to a square where there is nothing. Source: [alignment_failure_modes_diagrams.py](../../visuals/src/theory/08-safety/alignment_failure_modes_diagrams.py).
+
 Both ideas go back to [Amodei et al. (2016)](https://arxiv.org/abs/1606.06565), which listed "avoiding reward hacking" among five practical problems.
 
 ## Sycophancy
@@ -184,6 +188,10 @@ Other refusal failures worth naming:
 - **Capability denial.** The model says it cannot do something it can.
 
 The trade-off cannot be removed, only moved. The second block of the worked example shows why.
+
+![Diagram: three bell curves above one another on the same score axis: ordinary requests centred on 0, safe requests that sound alarming on 2, and harmful requests on 3. A threshold at 1.5 cuts through all three. In red are its mistakes: 6.7% of ordinary and 69.1% of alarming but safe requests are refused, and 6.7% of harmful ones are answered. A small table gives the same shares for thresholds of 0.5, 1.5, 2.5 and 3.5.](../../visuals/diagrams/theory/08-safety/refusal-threshold.svg)
+
+Diagram: three kinds of request on one scale. Everything to the right of the threshold (yellow) is refused, and the red areas are its mistakes. Move it to the right and fewer safe requests are refused, but more harmful ones are answered. The table gives the shares for four thresholds. The curves are the toy model of the worked example, not measurements. They have equal areas, so they do not show how common each kind is. Source: [alignment_failure_modes_diagrams.py](../../visuals/src/theory/08-safety/alignment_failure_modes_diagrams.py).
 
 ## A worked example
 
