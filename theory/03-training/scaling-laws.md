@@ -34,6 +34,10 @@ $$L(N) \propto N^{-\alpha}$$
 - Each tenfold increase in $N$ multiplies the loss by the same fixed factor.
 - The exponent $\alpha$ is small, so returns diminish: every further gain costs ten times more than the last.
 
+![Diagram: the same falling curve on two pairs of axes, for 1 to 1,000 billion parameters. On ordinary axes it drops steeply and then flattens. On logarithmic axes it is a straight line, with three equal steps that each multiply the parameters by 10 and cut the loss by 16%.](../../visuals/diagrams/theory/03-training/power-law-straight-line.svg)
+
+Diagram: one power law drawn twice, with the exponent 0.076 that the next section gives for parameters. Each step (yellow) is ten times the parameters, and each cuts the loss by the same 16% (my arithmetic, $1 - 10^{-0.076}$). Only logarithmic axes show the steps as equal. The loss is relative to a 1-billion-parameter model, and its axis does not start at zero. Source: [scaling_laws_diagrams.py](../../visuals/src/theory/03-training/scaling_laws_diagrams.py).
+
 ## Kaplan et al. (2020): the first laws
 
 [Kaplan et al.](https://arxiv.org/pdf/2001.08361) trained many transformers and fitted these exponents:
@@ -165,6 +169,10 @@ Many later models train well past 20 tokens per parameter. Worked ratios from pu
 | Chinchilla | 70 billion | 1.4 trillion | 20 |
 | LLaMA 65B ([Touvron et al. (2023)](https://arxiv.org/pdf/2302.13971)) | 65.2 billion | 1.4 trillion | About 21 |
 | Llama 3 405B ([Meta (2024)](https://arxiv.org/pdf/2407.21783)) | 405 billion | 15.6 trillion | About 39 |
+
+![Diagram: training tokens against parameters on logarithmic axes, with a dashed line at 20 tokens per parameter. GPT-3 lies far below the line at 1.7, Chinchilla lies on it at 20, LLaMA 65B lies just above it at 21, and Llama 3 405B lies clearly above it at 39.](../../visuals/diagrams/theory/03-training/tokens-per-parameter.svg)
+
+Diagram: the four models of the table on one map. The arrows (yellow) show how far a model is from the 20-to-1 line. GPT-3 is about twelve times below it and Llama 3 405B about twice above it (my arithmetic). On these axes equal lengths mean equal ratios, so the two arrows can be compared. The years are those of the papers. Source: [scaling_laws_diagrams.py](../../visuals/src/theory/03-training/scaling_laws_diagrams.py).
 
 Why go beyond the "optimal" ratio? The Chinchilla analysis minimises loss for a fixed **training** budget. It ignores what the model costs to run afterwards. A model that will serve billions of requests is worth over-training, because a smaller model that is trained for longer is cheaper at inference for the same quality.
 

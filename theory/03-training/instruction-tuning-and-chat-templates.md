@@ -141,6 +141,10 @@ The second is a standard option in fine-tuning libraries, for example `assistant
 
 Either way, the model still **reads** every token. Masking only removes those positions from the average loss.
 
+![Diagram: a system message, a user message and an assistant reply written out as 33 Llama 3 tokens, with a bar under every token. The bar says "read, not counted in the loss" everywhere except under the words of the reply and the end-of-turn token after them](../../visuals/diagrams/theory/03-training/template-and-loss-mask.svg)
+
+Diagram: a short chat in the Llama 3 format, trained with the second option. The model reads all 33 tokens, but only 6 count towards the loss: the reply, and the `<|eot_id|>` that ends it (yellow). Counting that last token is how the model learns to stop. The assistant header is not counted, as in [TRL's training template for Llama 3](https://github.com/huggingface/trl/blob/main/trl/chat_templates/llama3_training.jinja). Source: [instruction_tuning_and_chat_templates_diagrams.py](../../visuals/src/theory/03-training/instruction_tuning_and_chat_templates_diagrams.py).
+
 ## Why roles matter for safety
 
 The [ChatML document](https://github.com/openai/openai-python/blob/v0.28.1/chatml.md) makes a comparison with SQL injection. If instructions and user text are simply joined into one string, a user can type text that looks like instructions.

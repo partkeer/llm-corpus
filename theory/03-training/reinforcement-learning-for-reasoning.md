@@ -149,6 +149,10 @@ R1-Zero showed that the method works. The released DeepSeek-R1 added human-align
 
 The same 800,000 examples were also used to fine-tune much smaller open models, which is a form of [distillation](distillation-and-synthetic-data.md).
 
+![Diagram: two pipelines. R1-Zero: base model, then RL. R1: a few thousand readable examples fine-tune the base model, RL follows, and that model writes about 800,000 filtered examples. Those examples fine-tune the base model again, a final RL stage follows, and the result is R1. The same examples also go to smaller models](../../visuals/diagrams/theory/03-training/r1-training-stages.svg)
+
+Diagram: R1-Zero is reinforcement learning (blue) and nothing else. R1 puts a fine-tune on readable examples (yellow) in front of each RL stage. R1 has the base model twice because, according to the paper, the second fine-tune starts from it again: the first run hands over its examples, not its weights. About 200,000 of the 800,000 are the general data, which come from elsewhere (my subtraction). Source: [reinforcement_learning_for_reasoning_diagrams.py](../../visuals/src/theory/03-training/reinforcement_learning_for_reasoning_diagrams.py).
+
 ## What RL is and is not improving
 
 A caution from the [DeepSeekMath paper](https://arxiv.org/pdf/2402.03300): RL raised the chance that the model's most favoured answer was correct, but did not raise the chance that a correct answer appeared somewhere among many samples.

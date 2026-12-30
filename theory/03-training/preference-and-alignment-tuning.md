@@ -30,6 +30,10 @@ The idea predates LLMs. [Christiano et al. (2017)](https://arxiv.org/pdf/1706.03
 
 Reinforcement learning from human feedback, as applied to language models by [InstructGPT (Ouyang et al., 2022)](https://arxiv.org/pdf/2203.02155):
 
+![Diagram: two rows. In RLHF, demonstrations make a starting model, which is copied to the model being tuned; rankings make a reward model; the tuned model sends answers to the reward model and gets scores back, many times. In DPO, the same rankings, as pairs, go directly to the model being tuned. In both rows a dashed leash ties the tuned model to the starting model](../../visuals/diagrams/theory/03-training/rlhf-and-dpo.svg)
+
+Diagram: RLHF turns people's rankings into a judge, the reward model (yellow), and then tunes the model against its scores. DPO, described in the next section, has no judge: the same rankings go straight into the training loss. In both, the leash is a penalty for drifting from the starting model. Left out: the ranked answers are themselves written by a model, usually the starting one. Source: [preference_and_alignment_tuning_diagrams.py](../../visuals/src/theory/03-training/preference_and_alignment_tuning_diagrams.py).
+
 ### Step 1. Supervised fine-tuning
 
 Fine-tune the pretrained model on human-written demonstrations (about 13,000 prompts). This gives a reasonable starting assistant.

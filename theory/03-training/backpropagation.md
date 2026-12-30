@@ -66,6 +66,10 @@ Backpropagation is a special case of **reverse-mode automatic differentiation** 
 
 A neural network has millions of inputs (the weights) and one output (the loss), so reverse mode is the right fit. The same survey notes that the cost of the backward pass is a small constant multiple of the forward pass, typically two to three times.
 
+![Diagram: the same graph twice, with eight weights joined step by step into one loss. On the left, arrows run from a single weight to the loss. On the right, arrows run from the loss back to all eight weights.](../../visuals/diagrams/theory/03-training/forward-and-reverse-mode.svg)
+
+Diagram: the same made-up graph in both modes, with the weights that one sweep covers (yellow). Going forwards, a sweep starts from one weight and follows that weight's effect, so eight weights take eight sweeps. Going backwards, one sweep branches out to all of them. The reverse sweep also needs an ordinary forward pass first, which is not drawn. Source: [backpropagation_diagrams.py](../../visuals/src/theory/03-training/backpropagation_diagrams.py).
+
 The price is memory: storage grows with the number of operations, because the forward-pass values are needed on the way back.
 
 ## How frameworks do it
@@ -153,6 +157,10 @@ The $s^2$ term is the attention pattern: one number for every pair of positions,
 
 - One layer: about 0.96 GB.
 - 32 layers: about 31 GB, for a single sequence.
+
+![Diagram: one bar for a single layer's 0.96 GB, split into attention pattern 0.67 GB, other attention values 0.09 GB, feed-forward 0.16 GB and layer norms 0.03 GB. Below it, 32 small copies of the same bar make 31 GB.](../../visuals/diagrams/theory/03-training/activation-memory.svg)
+
+Diagram: the estimate above, split between the parts of the layer. The attention pattern (yellow) takes about 70% of the memory. The lower bar is drawn on a scale about 32 times smaller, so the whole upper bar is one of its slices. The split is my arithmetic from the formula, and the rounded parts add up to 0.95 rather than 0.96. Source: [backpropagation_diagrams.py](../../visuals/src/theory/03-training/backpropagation_diagrams.py).
 
 Inference needs none of this, because nothing has to be kept for a backward pass.
 

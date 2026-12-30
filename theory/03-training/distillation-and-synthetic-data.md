@@ -57,7 +57,11 @@ From [Hinton et al. (2015)](https://arxiv.org/pdf/1503.02531):
 4. Combine the two as a weighted average, multiplying the soft-target term by $T^2$ to keep the two in balance.
 5. After training, use the student at temperature 1.
 
-Evidence from that paper:
+![Diagram: an input goes to a frozen teacher and to a student. The student gives two outputs. The one at T = 4 is compared with the teacher's output at T = 4, and that loss is multiplied by T squared. The one at T = 1 is compared with the true label. The two losses meet in a weighted average](../../visuals/diagrams/theory/03-training/teacher-and-student.svg)
+
+Diagram: the student has two targets (yellow). The teacher's softened answer says that dog and fox are near misses; the true label says only "cat". The teacher's bars are the note's example at T = 4, and all bars share one scale. The student's scores are made up, to show it part of the way through training. Only the student's weights are updated. Source: [distillation_and_synthetic_data_diagrams.py](../../visuals/src/theory/03-training/distillation_and_synthetic_data_diagrams.py).
+
+Evidence from Hinton et al.:
 
 - On handwritten digits, a small network made 146 errors when trained normally and 74 when distilled from a larger network that made 67.
 - In a speech task with only 3% of the training data, soft targets gave 57.0% accuracy against 44.5% for hard labels. Soft targets carry much more information per example.
@@ -154,6 +158,10 @@ What happens when models are trained on the output of models, generation after g
 - **Late collapse:** the distribution narrows to something with little variety that bears little resemblance to the original.
 
 **The mitigation.** In their language-model experiment, keeping 10% of the original human-written data in each generation's training set led to only minor degradation. Their conclusion is that access to real, human-produced data remains essential.
+
+![Diagram: two rows of bar charts of the shares of 40 kinds of text, from common to rare, at the start and after 5, 20 and 50 generations. Trained on model output only, 5, then 15, then 21 kinds are missing, nearly all of them rare, and a few kinds have grown large. With 10% original data only 3, 1 and 2 kinds are missing and the shape stays close to the original](../../visuals/diagrams/theory/03-training/model-collapse.svg)
+
+Diagram: each bar is one kind of text, and a yellow mark under the axis is a kind that is missing. In the top row a missing kind can never return. In the lower row the original data bring it back. The dashed line is the original shape. The numbers come from one run of a small simulation in the source file, with 1,000 texts per generation, and not from the paper. Source: [distillation_and_synthetic_data_diagrams.py](../../visuals/src/theory/03-training/distillation_and_synthetic_data_diagrams.py).
 
 ## Trade-offs
 

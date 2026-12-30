@@ -65,6 +65,10 @@ AdamW applies the shrink directly to the weights, outside the Adam step. This is
 
 The learning rate is not constant. The standard shape has two phases.
 
+![Diagram: learning rate against training step. The rate climbs in a straight line to 3 × 10⁻⁴ at step 2,000, then follows an S-shaped curve down through 1.65 × 10⁻⁴ at step 51,000 to 0.3 × 10⁻⁴ at step 100,000. An inset enlarges the first 4,000 steps.](../../visuals/diagrams/theory/03-training/warmup-and-cosine.svg)
+
+Diagram: the schedule that the code below computes. Warm-up is a straight climb, but it takes only 2% of the run, so the corner shows it enlarged. The decay then starts slowly, speeds up and slows down again. The middle half of it (yellow) makes about 71% of the whole drop, by my arithmetic. It ends at a tenth of the peak, not at zero. Source: [optimisers_and_schedules_diagrams.py](../../visuals/src/theory/03-training/optimisers_and_schedules_diagrams.py).
+
 ### Warm-up
 
 For the first few thousand steps the rate climbs linearly from zero to its peak.
@@ -97,6 +101,10 @@ Occasionally a batch produces an enormous gradient. One such step can wreck the 
 - The direction is unchanged; only the size is capped.
 
 The paper's picture: the loss surface sometimes has a steep wall. A normal step at the wall launches the weights far away. Clipping keeps the step small so training can continue.
+
+![Diagram: a contour map of a loss surface over two weights, with a wide shallow valley and a steep wall on its right. From a point on the wall, a long red arrow, the raw step, crosses the whole valley. A short yellow arrow, the clipped step, points the same way and ends on a dashed circle around the point.](../../visuals/diagrams/theory/03-training/gradient-clipping.svg)
+
+Diagram: a made-up loss surface seen from above. Each line joins points of equal loss, so crowded lines mean a steep slope. The clipped step (yellow) lies along the raw one and stops at the threshold. The dashed circle shows the longest step allowed from this point. A real model has billions of weights rather than two, but the rule is the same. Source: [optimisers_and_schedules_diagrams.py](../../visuals/src/theory/03-training/optimisers_and_schedules_diagrams.py).
 
 ## All three in code
 

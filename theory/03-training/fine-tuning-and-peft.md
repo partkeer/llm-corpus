@@ -41,6 +41,10 @@ Four main families, in order of appearance:
 | Prompt tuning | Learned vectors | Prepended at the input layer only | Uses up context positions | [Lester et al. (2021)](https://arxiv.org/pdf/2104.08691) |
 | LoRA | Two small matrices per adapted weight matrix | Alongside existing weight matrices | None once merged | [Hu et al. (2021)](https://arxiv.org/pdf/2106.09685) |
 
+![Diagram: four copies of the same two frozen layers, each with small trained parts added. Adapters sit after attention and after the feed-forward network. Prefix tuning adds vectors at the attention of every layer. Prompt tuning adds vectors to the input only. LoRA adds a side path of two thin matrices next to attention.](../../visuals/diagrams/theory/03-training/where-peft-attaches.svg)
+
+Diagram: the same frozen layers four times, each with its own trained parts (yellow). The methods differ mainly in where those parts sit. LoRA is drawn beside the whole attention box, but each pair really sits beside one weight matrix inside it. Normalisation and skip connections are left out, and the sizes are not to scale. Source: [fine_tuning_and_peft_diagrams.py](../../visuals/src/theory/03-training/fine_tuning_and_peft_diagrams.py).
+
 ### Adapters
 
 An adapter squeezes the hidden vector down to a small size $m$, applies a non-linearity, and expands it back, with a skip connection around the whole thing. Initialised near zero, it starts as a pass-through.

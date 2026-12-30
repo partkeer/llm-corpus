@@ -102,6 +102,10 @@ Concrete cases:
 
 The [survey](https://arxiv.org/pdf/2404.16789) groups methods into families. The three most used:
 
+![Diagram: four copies of one map of weight space, with an oval of weights that suit the old task, an oval that suits the new task, and a small overlap that suits both. From the same start in the old oval, plain fine-tuning ends in the new oval outside the overlap. Replay and EWC end inside the overlap, EWC held back by a spring. Freeze and add stays at the start and points to new weights off the map](../../visuals/diagrams/theory/03-training/weight-space-paths.svg)
+
+Diagram: the aim is the small region that suits both tasks (yellow). Plain fine-tuning takes the steepest way to the new task and misses it. Replay and elastic weight consolidation (EWC) bend the path towards it. Freezing keeps the old weights where they are and learns in added ones. The map is made up: it has two weights where a real model has billions. The paths are gradient descent on it. Source: [catastrophic_forgetting_diagrams.py](../../visuals/src/theory/03-training/catastrophic_forgetting_diagrams.py).
+
 ### 1. Replay (rehearsal)
 
 Keep some old data and mix it into the new training.

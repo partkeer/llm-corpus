@@ -165,6 +165,10 @@ After stage one alone, E5 was the first model trained without labelled data to b
 
 Both are needed. Perfect alignment alone is satisfied by mapping every text to the same point, which is useless. Negatives prevent that collapse.
 
+![Diagram: three circles holding the same eight pairs of texts. In the first, all 16 texts sit at one point: pairs together, not spread out. In the second, the texts are evenly spaced but partners are far apart. In the third, partners sit side by side and the eight pairs are spread evenly round the circle](../../visuals/diagrams/theory/03-training/alignment-and-uniformity.svg)
+
+Diagram: one matching pair (yellow) followed through three embeddings of the same 16 texts. Lines join partners. At one point, partners match perfectly but so does everything else, so a search cannot tell texts apart. Even spacing alone separates partners. The third circle has both properties. Positions are made up, and real embeddings have hundreds of dimensions, not two. Source: [embedding_model_training_diagrams.py](../../visuals/src/theory/03-training/embedding_model_training_diagrams.py).
+
 ## Matryoshka embeddings: one vector, many sizes
 
 Long vectors are accurate but costly to store and search. [Matryoshka Representation Learning (Kusupati et al., 2022)](https://arxiv.org/pdf/2205.13147) trains a vector whose **first** $m$ numbers are themselves a good embedding, for several values of $m$.
@@ -172,6 +176,10 @@ Long vectors are accurate but costly to store and search. [Matryoshka Representa
 - **How:** compute the loss on the first 8 numbers, the first 16, the first 32 and so on, and add the losses together.
 - **Result:** the paper reports that the first $m$ dimensions are as accurate as a separately trained $m$-dimensional model.
 - **Use:** shortlist candidates with a short prefix, then re-rank the shortlist with the full vector.
+
+![Diagram: above, one vector of 2048 numbers with spans marking its first 8, first 16, first 32 and all 2048 numbers. Each span leads to its own loss and the losses join into a total. Below, eight documents are compared by a short prefix, three are shortlisted, and those three are put in a new order using their full vectors](../../visuals/diagrams/theory/03-training/matryoshka-prefixes.svg)
+
+Diagram: every loss trains the first 8 numbers (yellow), and the top loss sees nothing else, so they learn to work alone. The sizes are from [the paper's](https://arxiv.org/pdf/2205.13147) 2048-number model; those between 32 and 2048 are left out, and the vector is not to scale there. In the search below, yellow is any short prefix, not always 8 numbers. The documents and their order are made up. Source: [embedding_model_training_diagrams.py](../../visuals/src/theory/03-training/embedding_model_training_diagrams.py).
 
 ```python
 import numpy as np

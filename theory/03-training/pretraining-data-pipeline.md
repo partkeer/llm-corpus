@@ -105,6 +105,10 @@ The text is then [tokenised](../01-foundations/tokenisation.md), shuffled and cu
 
 The RefinedWeb figures are shares of the original total, although the paper's caption says "24% of remaining". The chart in [Figure 2](https://arxiv.org/pdf/2306.01116) shows 47.5% left after the language filter, 23.3% after quality filtering and 11.7% after removing duplicates. So each of the last two steps roughly halves what is left.
 
+![Diagram: nine horizontal bars, one per step of the RefinedWeb pipeline. The share of Common Crawl that is kept shrinks from 100% to 11.67%. The language filter takes away the largest piece, from 96.31% down to 47.51%.](../../visuals/diagrams/theory/03-training/refinedweb-funnel.svg)
+
+Diagram: what is left of Common Crawl after each step. The language filter removes the most (yellow), and under an eighth survives the last step. The paper counts documents for the first steps and tokens after that, so the drop from the fourth bar to the fifth mixes two units. The shares are printed in the chart of [Figure 2](https://arxiv.org/pdf/2306.01116). Source: [pretraining_data_pipeline_diagrams.py](../../visuals/src/theory/03-training/pretraining_data_pipeline_diagrams.py).
+
 ## Near-duplicate detection in detail
 
 Exact hashing misses pages that differ by one word. Near-duplicate detection works on overlapping word runs instead.
@@ -136,6 +140,10 @@ Comparing every pair of billions of documents this way is impossible. **MinHash*
 4. Group the signature into buckets. Documents that match on a whole bucket are treated as duplicates.
 
 [FineWeb](https://arxiv.org/pdf/2406.17557) uses 5-word shingles and 112 hash functions in 14 buckets of 8. The chance that two documents with similarity $s$ are caught is $1 - (1 - s^8)^{14}$.
+
+![Diagram: top, two pages that are the same except for one extra word, with 27 of their 36 five-word shingles in common. Bottom left, their signatures compared: 14 columns of 8 cells, two of which match in every cell. Bottom right, an S-shaped curve of the chance of being flagged, which passes 5% at similarity 0.5, 77% at 0.75 and 92% at 0.8.](../../visuals/diagrams/theory/03-training/minhash-buckets.svg)
+
+Diagram: one extra word changes a quarter of the shingles, yet most minimums stay the same. A single bucket with all 8 equal (yellow) is enough to flag the pair, and here there happen to be two. The pages are the example above, made longer so that their similarity is exactly 0.75. The hash values are random numbers, so another draw would match in other places. Source: [pretraining_data_pipeline_diagrams.py](../../visuals/src/theory/03-training/pretraining_data_pipeline_diagrams.py).
 
 Worked values from that formula:
 
