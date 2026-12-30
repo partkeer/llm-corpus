@@ -39,6 +39,10 @@ Sentence-BERT's design, now standard, is the **bi-encoder**:
 
 Because each text is encoded on its own, document vectors can be computed once, stored and reused for every future query.
 
+![Diagram: three designs side by side. In a bi-encoder, the query and the passage pass through encoders separately, and only their two finished vectors are compared. In late interaction they are also encoded separately, but every query token is matched with one passage token. In a cross-encoder, both texts go through one encoder together. Search gets slower and judgement sharper from left to right](../../visuals/diagrams/theory/05-capabilities/encoders-compared.svg)
+
+Diagram: the bi-encoder is on the left. Query and passage pass through the encoder separately, and only their two finished vectors meet (yellow). The two encoder boxes are one network, used twice. The dashed part is done once, in advance. The other two designs compare the texts more closely, but search more slowly. The [RAG note](../05-capabilities/retrieval-augmented-generation.md#reranking) explains them. Source: [retrieval_augmented_generation_diagrams.py](../../visuals/src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py).
+
 ## The contrastive objective
 
 ### The idea

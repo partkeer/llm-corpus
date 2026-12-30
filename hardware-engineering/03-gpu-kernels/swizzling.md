@@ -267,6 +267,10 @@ This meaning is a general systems idea, not an LLM technique. It is included bec
 
 The article claims load times improved by up to 100× on Linux, once the file is in the page cache.
 
+![Diagram: two processes each see all 42 pages of one file as a row of outlines. Three pages are filled in both rows, and arrows lead from them to the same three pages in the page cache in main memory. One arrow shows those pages being read from the file on disk. The rest of the file is not read.](../../visuals/diagrams/hardware-engineering/05-serving-systems/memory-mapping.svg)
+
+Diagram: steps 3 and 4, for a small file of 42 pages. Two processes use the file as if it were in their own memory, but each page (yellow) is read from disk once and kept once. This works because the bytes on disk are already laid out as the program needs them, so there is nothing to convert. The file is a toy from [Model file formats and loading](../05-serving-systems/model-file-formats-and-loading.md). Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
+
 **safetensors.** Per its [specification](https://github.com/safetensors/safetensors):
 
 | Part of file | Contents |

@@ -89,6 +89,10 @@ The Manus team calls cache hit rate the single most important metric for a produ
 2. **Append only.** Do not edit earlier actions or results. Make serialisation deterministic, so the same data always produces the same tokens.
 3. **Do not add or remove tools mid-run.** Tool definitions sit near the start, so changing them invalidates everything after. Manus keeps all tools defined and blocks unavailable ones at decoding time, by masking their tokens. See [structured output and constrained decoding](../04-generation/structured-output-and-constrained-decoding.md).
 
+![Diagram: the same prompt sent twice. With the time at the start, the second request reuses nothing. With the time at the end, it reuses the tools, system prompt, documents and history.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/cache-friendly-prompt.svg)
+
+Diagram: rule 1 in practice, for one prompt sent twice, a minute apart. The time is the only thing that changes. At the start it forces the server to process everything again (blue). At the end, the rest of the prompt is reused (yellow). The lengths are made up, and the user's new message is left out. Source: [prompt_and_prefix_caching_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py).
+
 Clearing and compaction both break the append-only rule. Anthropic's documentation says so directly: clearing tool results invalidates the cached prefix, so clear enough at once to make that worthwhile. The practical consequence is to edit rarely and in large steps, not a little on every turn.
 
 ## Simulating the policies

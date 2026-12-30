@@ -28,6 +28,10 @@ For LLMs the indicators are the ones defined in [Serving engines compared](servi
 - **Time per output token (TPOT)**: the gap between tokens once streaming starts.
 - **End-to-end time**: matters for callers that wait for the whole answer, such as tool-using agents.
 
+![Diagram: Two timelines. In the first, one request waits in a queue, goes through prefill and then produces ten evenly spaced tokens, with brackets for time to first token, inter-token latency and end-to-end latency. In the second, four overlapping requests share the GPU, and a frame picks out a stretch of time in which 11 tokens arrive.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/request-timeline.svg)
+
+Diagram: the three indicators on one request's timeline. Waiting in the queue delays the first token, and slow decode steps widen the gaps between later ones (yellow), so each needs its own target. The gap is labelled inter-token latency here. In the lower half four requests share one GPU, and throughput counts the tokens of all of them. The times are made up. Source: [inference_arithmetic_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/inference_arithmetic_diagrams.py).
+
 Two properties make LLM targets unusual:
 
 - **They are per stage.** A request can meet its TTFT target and then miss its TPOT target, or the reverse. The [SLOs-Serve paper](https://arxiv.org/html/2504.08784) (Chen et al., 2025) treats these as separate prefill-stage and decode-stage objectives.

@@ -49,6 +49,10 @@ The training column is animated in that note, under [One sequence gives many tra
 
 The gap between the two columns has a name, **exposure bias**. In training the model never sees its own mistakes. In generation it must continue from them. [Bengio et al. (2015)](https://arxiv.org/abs/1506.03099) described how this lets errors accumulate along a sequence.
 
+![Diagram: the sentence "The cat sat on the mat" in two lanes. In both, the model wrongly predicts "in" after "The cat sat". In training the true token "on" goes in next, and the later predictions are right. In generation "in" goes in next, and the model continues with "a box"](../../visuals/diagrams/theory/01-foundations/teacher-forcing.svg)
+
+Diagram: how one wrong guess plays out under each column of the table. In training the true token goes in next (yellow, top), so the words after it are not affected. In generation the wrong guess goes in (yellow, bottom), and the model builds on it. The sentence and the mistake are made up, and a real model does not always drift like this. Source: [language_modelling_objective_diagrams.py](../../visuals/src/theory/01-foundations/language_modelling_objective_diagrams.py).
+
 In practice large LLMs cope well, but the effect is visible. Once a model has written something wrong, it tends to continue as if it were true, because the wrong text is now part of the input and the most probable continuation of a confident statement is more of the same. See [hallucination](../05-capabilities/hallucination.md).
 
 ## Stop conditions
@@ -190,6 +194,10 @@ This splits generation into two phases with very different characters:
 | Billed as | Input tokens | Output tokens |
 
 That is why output tokens are priced several times higher than input tokens, and why a long prompt delays the first word but barely slows the rest. The numbers are worked through in [inference arithmetic](../../hardware-engineering/02-inference-optimisation/inference-arithmetic.md).
+
+![Diagram: Two timelines. In the first, one request waits in a queue, goes through prefill and then produces ten evenly spaced tokens, with brackets for time to first token, inter-token latency and end-to-end latency. In the second, four overlapping requests share the GPU, and a frame picks out a stretch of time in which 11 tokens arrive.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/request-timeline.svg)
+
+Diagram: the two phases on a timeline. Prefill (violet) reads the whole prompt in one pass and ends with the first token. After that, every decode step (blue) gives one token (yellow) at an even pace. In the lower half four requests share the GPU, and throughput counts the tokens of all of them. The times are made up. Source: [inference_arithmetic_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/inference_arithmetic_diagrams.py).
 
 ## Streaming
 

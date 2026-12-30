@@ -120,6 +120,10 @@ Batching makes each step slower and the system faster.
 
 The worked example below shows one user getting 205 tokens per second alone, or 102 when sharing with 63 others, while total output rises from 205 to over 6,500 tokens per second.
 
+![Diagram: a curve of cost per million output tokens, on a log scale, against the speed each user sees. Batch 1 gives 205 tokens per second at \$3.546, batch 8 gives 185 at \$0.493, batch 32 gives 137 at \$0.166, batch 64 gives 102 at \$0.111, and batch 128 gives 68 at \$0.084.](../../visuals/diagrams/hardware-engineering/05-serving-systems/speed-against-cost.svg)
+
+Diagram: the same trade in money, for the model and chip of the worked example below. Each point is a batch: the number of users served together. Going from one user to 64 halves each user's speed and makes a token 32 times cheaper (yellow). The GPU is assumed to cost \$2.62 an hour and to be always busy. [Inference economics](../05-serving-systems/inference-economics.md) works out the prices. Source: [inference_economics_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py).
+
 This is the central trade of serving. See [batching and paged attention](batching-and-paged-attention.md).
 
 ## Why output tokens cost more than input tokens

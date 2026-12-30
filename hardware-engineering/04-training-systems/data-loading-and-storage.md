@@ -45,6 +45,10 @@ Shards allow:
 
 **Memory mapping** asks the operating system to treat a file as if it were an array in memory. Nothing is read until a slice is touched. Then only the needed pages are fetched, and the operating system caches them.
 
+![Diagram: two processes each see all 42 pages of one file as a row of outlines. Three pages are filled in both rows, and arrows lead from them to the same three pages in the page cache in main memory. One arrow shows those pages being read from the file on disk. The rest of the file is not read.](../../visuals/diagrams/hardware-engineering/05-serving-systems/memory-mapping.svg)
+
+Diagram: what happens when a program touches one slice. Only the pages that hold the slice (yellow) are read from disk. A second process that needs the same slice, such as another data-loading worker, uses the copy that is already in memory. The file here is a small one of 42 pages. A token file is far larger, but works the same way. Source: [model_file_formats_and_loading_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py).
+
 The benefits:
 
 - A dataset far larger than RAM can be indexed like an ordinary array.

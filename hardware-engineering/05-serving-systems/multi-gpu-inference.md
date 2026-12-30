@@ -19,6 +19,10 @@ When a model or its working memory does not fit on one GPU, it is split across s
 | Tensor parallelism | Each weight matrix, across GPUs | Twice per layer | Fit a large model; lower latency |
 | Pipeline parallelism | The stack of layers, into consecutive stages | Once per stage boundary | Fit a very large model across servers |
 
+![Diagram: the same batch of four examples and four-layer model, drawn four times and shared between two GPUs. Data parallelism splits the examples, tensor parallelism halves every matrix, pipeline parallelism gives each GPU two layers, and expert parallelism gives each GPU two of the four experts in every layer.](../../visuals/diagrams/hardware-engineering/04-training-systems/four-ways-to-split.svg)
+
+Diagram: the table's three ways are the first three columns. A replica has the whole model and serves its own requests. Tensor parallelism halves every matrix, and pipeline parallelism gives each GPU some of the layers. The cut is yellow. The last column is for mixture-of-experts models. The "once per step" at the bottom is for training: when serving, replicas do not talk to each other at all. Source: [tensor_pipeline_and_expert_parallelism_diagrams.py](../../visuals/src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py).
+
 The [vLLM documentation](https://docs.vllm.ai/en/latest/serving/parallelism_scaling/) (read December 2026) gives a decision ladder:
 
 1. **Fits on one GPU**: do not distribute. Run it on that GPU.

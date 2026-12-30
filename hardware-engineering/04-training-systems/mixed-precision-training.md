@@ -33,6 +33,10 @@ The key comparison is FP16 against BF16. Both use 16 bits, but they spend them d
 - **FP16** has more fraction bits, so it is more precise, but its range is narrow. NVIDIA's guide puts it at 40 powers of two, against 264 for FP32.
 - **BF16** ("brain float") keeps FP32's 8 exponent bits, so it has the same range as FP32, and gives up precision instead.
 
+![Diagram: seven number formats, one cell per bit, coloured by sign, exponent and fraction. FP32 has 1 + 8 + 23 bits, BF16 1 + 8 + 7, FP16 1 + 5 + 10, FP8 E4M3 1 + 4 + 3, FP8 E5M2 1 + 5 + 2, FP4 E2M1 1 + 2 + 1, and INT8 has 8 bits for a whole number. Beside each is its largest value and the size of its steps](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/bit-layouts.svg)
+
+Diagram: the table with one cell per bit. Exponent bits (yellow) set the range, and fraction bits (blue) set the precision. BF16 is FP32 with its last 16 bits cut off, so the range stays and the steps get coarser: 0.8% of the number, against 0.1% for FP16. FP4 and INT8 are not in the table; [Number formats](../01-compute-fundamentals/number-formats.md) covers them. Source: [number_formats_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/number_formats_diagrams.py).
+
 ## What goes wrong in 16 bits, and the three fixes
 
 ### Problem 1: small gradients become zero

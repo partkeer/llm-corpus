@@ -161,6 +161,10 @@ The "best fit" and "watch out" columns are this note's summary, not a benchmark 
 
 SLO stands for service-level objective: a target such as "TTFT under 500 ms". TTFT, TPOT and goodput are defined this way in [DistServe](https://arxiv.org/pdf/2401.09670). Interactivity is defined by [InferenceX](https://inferencex.semianalysis.com/about).
 
+![Diagram: Two timelines. In the first, one request waits in a queue, goes through prefill and then produces ten evenly spaced tokens, with brackets for time to first token, inter-token latency and end-to-end latency. In the second, four overlapping requests share the GPU, and a frame picks out a stretch of time in which 11 tokens arrive.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/request-timeline.svg)
+
+Diagram: where the metrics sit on one request's timeline. TTFT covers the queue as well as prefill, so a busy server makes it longer even for a short prompt. The gaps between the later tokens (yellow) are the inter-token latency, and TPOT is their average. Throughput, in the lower half, counts the tokens of every request in a stretch of time. The times are made up. Source: [inference_arithmetic_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/inference_arithmetic_diagrams.py).
+
 Throughput alone is misleading. The [DistServe authors' example](https://haoailab.com/blogs/distserve/): a system completes 10 requests per second, but only 3 per second meet the latency targets. Its goodput is 3.
 
 ### A metrics harness

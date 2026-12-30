@@ -30,6 +30,10 @@ That leaves three levers.
 | Faster pins | Bandwidth | Harder signalling, more power, more demanding circuits in the base die |
 | More layers, or denser dies | Capacity | Thinner dies in a fixed height, worse heat removal, lower yield |
 
+![Diagram: a side view. A stack of 12 memory dies on a base die stands beside a processor, both on a shared base and under one cooler. Wires run down through the dies, across the shared base and up into the processor. An ordinary memory module stands further away on the circuit board](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/hbm-cross-section.svg)
+
+Diagram: where the first and last levers meet their limits. More pins means more vertical wires through every die. More layers means thinner dies, because the stack may be no taller than the processor beside it: one flat cooler has to sit on both ([Tom's Hardware, 2026](https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling)). The ordinary memory module is drawn for contrast. Source: [memory_technology_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py).
+
 A Samsung engineer quoted at the Hot Chips 2026 conference gave the designers' view: capacity has grown each generation, but the main motivation is still bandwidth, and the two bottlenecks are the vertical wires and the interface circuits in the base die ([Semiconductor Engineering, 2026](https://semiengineering.com/issues-stack-up-with-more-hbm-layers/)).
 
 ## The story so far

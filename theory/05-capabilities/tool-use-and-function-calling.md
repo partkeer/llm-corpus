@@ -371,6 +371,10 @@ A tool result is text that enters the same context as the user's instructions. I
 
 An agent with all three can be told, by a web page it reads, to fetch private data and send it out. Willison's point is that the model cannot reliably tell instructions by their source: "Everything eventually gets glued together into a sequence of tokens".
 
+![Diagram: three overlapping circles: reads untrusted input, can change or send things, and reaches private data. Each overlap of two has an example agent. One reads email and files but cannot change or send anything. One browses the web and fills in forms but sees nothing private. One edits internal code but reads only trusted sources. The centre, where all three meet, is red and marked human check.](../../visuals/diagrams/theory/08-safety/rule-of-two.svg)
+
+Diagram: the same three abilities as circles, drawn for Meta's [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/). Its third property is a little wider than Willison's: changing things counts, as well as sending them. Each overlap of two has an example agent that lacks the third. In the centre all three meet, so a person or another reliable check has to approve what the agent does (yellow). The sizes of the areas mean nothing. Source: [jailbreaks_and_prompt_injection_diagrams.py](../../visuals/src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py).
+
 **How bad is it in measurement?** [AgentDojo](https://arxiv.org/abs/2406.13352) (Debenedetti et al., 2024) tests agents on 97 realistic tasks and 629 security test cases.
 
 - Without any attack, the models tested solved fewer than 66% of tasks.

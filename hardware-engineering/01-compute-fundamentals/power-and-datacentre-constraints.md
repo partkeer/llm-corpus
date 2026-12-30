@@ -36,6 +36,10 @@ A **rack** is the cabinet that holds servers. AI racks have grown from tens of k
 
 The NVIDIA rack figures are from a [secondary summary](https://www.amcompute.com/insights/vera-rubin-power-and-cooling) of NVIDIA's documents, which I have not checked against the originals. The 1 MW figure is [NVIDIA's own](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/).
 
+![Diagram: the front of a GB200 NVL72 rack from top to bottom, with 10 compute trays above and 8 below 9 NVLink switch trays, between power shelves. One compute tray is opened to show 4 GPUs, 2 CPUs and 4 network cards, with a link from each GPU to every switch tray](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/rack-scale-unit.svg)
+
+Diagram: what shares the roughly 120 kW of a GB200 NVL72 rack, seen from the front. There are 72 GPUs and 36 CPUs in 18 compute trays, nine switch trays that join the GPUs (yellow), and eight power shelves. One compute tray is opened on the right. [Cluster networking](../06-hardware-landscape/cluster-networking.md#the-rack-as-the-scale-up-unit) explains the links. Source: [cluster_networking_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py).
+
 ### Why so dense
 
 Spreading the chips out would be easier to power and cool. Two things push the other way.

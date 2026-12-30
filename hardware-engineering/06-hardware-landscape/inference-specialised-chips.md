@@ -45,6 +45,10 @@ Diagram: the balance point of six chips, with decoding for one user at 8 bits on
 - **Why it is fast.** The memory sits beside the arithmetic. No data crosses a package boundary. The survey by Ali et al. puts on-chip SRAM bandwidth at 100 to 10,000 TB/s, against 3.35 TB/s for an H100.
 - **Why it is small.** SRAM takes far more silicon per bit than DRAM. A chip holds megabytes to a few gigabytes, not hundreds of gigabytes.
 
+![Diagram: seven chips placed by memory per chip and by how fast it can be read, both on logarithmic scales. Four HBM chips sit close together, from 80 to 288 GB and 3 to 9 TB/s. The Cerebras wafer has 44 GB but reads it at 21,000 TB/s. The Groq chip has only 0.23 GB, at 80 TB/s. The Apple laptop chip has 128 GB at 0.6 TB/s. A line at 40 GB separates the Groq chip from the other six](../../visuals/diagrams/hardware-engineering/01-compute-fundamentals/capacity-and-bandwidth.svg)
+
+Diagram: the trade in one picture. The two chips that keep weights in on-chip SRAM (violet) read them far faster than the chips with HBM (blue), but hold less. A 40 GB model (yellow) just fits on one Cerebras wafer and has to be spread over 174 of Groq's first chip. One mark up is a factor of 100, and one mark across a factor of 10. [Other accelerators](../01-compute-fundamentals/other-accelerators.md) compares the same chips in more detail. Source: [other_accelerators_diagrams.py](../../visuals/src/hardware-engineering/01-compute-fundamentals/other_accelerators_diagrams.py).
+
 Everything else follows from that trade. The designs differ in how they get enough capacity.
 
 | Approach | How it gets capacity | Example |
@@ -175,6 +179,10 @@ In 2026 nearly every one of these chips is deployed beside GPUs. Three reasons.
 - **Capacity is scarce.** SRAM spent on a waiting conversation is SRAM not holding weights.
 
 The resulting pattern is a GPU pool that reads prompts and holds context, and an SRAM pool that generates. The survey calls the SRAM chip "a natural partner" for a memory-rich GPU, not a replacement.
+
+![Diagram: a router sends each request to one GPU in a pool of prefill workers and one in a pool of decode workers. A thick arrow between the two chosen GPUs carries the 10.5 GB KV cache of a 4,000-token prompt. Two bars show how long that takes: 3,355 ms over 25 Gb Ethernet and 210 ms over 400 Gb RDMA.](../../visuals/diagrams/hardware-engineering/05-serving-systems/split-pools.svg)
+
+Diagram: the ordinary version of this split, with GPUs in both pools. The KV cache has to travel to the chips that write the answer (yellow). Most SRAM chips have no room for it, which is one reason the pattern above leaves the context on the GPUs. The 10.5 GB is for 16-bit values, with no sharing of keys and values between heads. That is 16 times more per token than the estimate above (my arithmetic). Source: [disaggregated_prefill_and_decode_diagrams.py](../../visuals/src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode_diagrams.py).
 
 ## What it costs
 

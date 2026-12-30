@@ -126,6 +126,10 @@ The cache is not just stored. It is read in full on every decode step.
 | Offloading and tiering | Move idle caches to CPU memory, SSD or remote storage | [KV cache compression and tiering](kv-cache-compression-and-tiering.md) |
 | Prefix sharing | Share cache blocks between requests with the same opening | Next section, and [Prompt and prefix caching](prompt-and-prefix-caching.md) |
 
+![Diagram: three rows, each with eight query heads. Multi-head attention gives them eight key and value heads, grouped-query attention two, and multi-query attention one. The cache on the right shrinks from full size to a quarter and an eighth.](../../visuals/diagrams/theory/02-architecture/mha-gqa-mqa.svg)
+
+Diagram: the first row of the table. When several query heads share one key and value head, each token adds fewer numbers to the cache (yellow): a quarter with two groups, an eighth with one. Queries are not cached, so all eight can stay. Eight heads and two groups are example numbers. Source: [self_attention_diagrams.py](../../visuals/src/theory/02-architecture/self_attention_diagrams.py).
+
 ## Prompt caching: reusing the cache across requests
 
 Because a token's keys and values depend only on the tokens before it, two requests that start with the same text have identical cache entries for that shared start.

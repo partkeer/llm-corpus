@@ -273,6 +273,10 @@ Modern chat models take a structured prompt, not one block of text. The roles ar
 
 The last row links prompting to hardware. A long block of fixed instructions and examples is expensive to reprocess on every request, but if it sits at the very start and never changes, the server can reuse the stored attention state. See [Prompt and prefix caching](../../hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md).
 
+![Diagram: the same prompt sent twice. With the time at the start, the second request reuses nothing. With the time at the end, it reuses the tools, system prompt, documents and history.](../../visuals/diagrams/hardware-engineering/02-inference-optimisation/cache-friendly-prompt.svg)
+
+Diagram: one prompt sent twice, a minute apart. A server can reuse saved work only up to the first difference. With the time at the start, nothing is reused, although the rest has not changed. With the time at the end, everything before it is reused (yellow). The lengths are made up. The user's new message, which would also go at the end, is left out. Source: [prompt_and_prefix_caching_diagrams.py](../../visuals/src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py).
+
 A useful test from Anthropic's guide: show the prompt to a colleague who knows nothing about the task. If they would be confused, so will the model.
 
 ## Chain of thought, briefly
