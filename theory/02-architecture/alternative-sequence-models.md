@@ -104,6 +104,10 @@ The practical answer has been to mix the two.
 | Qwen3.5 (Alibaba, 2026) | Gated DeltaNet | 3 recurrent per 1 full attention | [Hugging Face documentation](https://huggingface.co/docs/transformers/model_doc/qwen3_5) |
 | Kimi K3 (Moonshot, 2026) | Kimi Delta Attention | 3 recurrent per 1 full attention | [Kimi Team](https://arxiv.org/html/2607.24653v1) |
 
+![Diagram: six rows with one cell per layer. Llama 3.1 8B has full attention in all 32 layers. Gemma 3 27B and Gemma 4 31B have sliding-window layers with full attention in every 6th. Qwen3.5 9B and Kimi K3 have recurrent layers with full attention in every 4th, and Kimi K3 also in its last layer. Jamba is recurrent with full attention in every 8th](../../visuals/diagrams/theory/02-architecture/layer-stripes.svg)
+
+Diagram: each cell is one layer, in order. In the last three models most layers are recurrent (violet), and only the full-attention layers (yellow) need a KV cache. Kimi K3 repeats its 3 to 1 pattern for 92 layers and ends with one more full-attention layer. Llama 3.1 and Gemma are there for contrast: they have no recurrent layers, and Gemma uses sliding windows (blue) instead. The sources of the layer counts are listed in [Model anatomy case studies](model-anatomy-case-studies.md#case-5-the-2026-long-context-designs). Source: [model_anatomy_case_studies_diagrams.py](../../visuals/src/theory/02-architecture/model_anatomy_case_studies_diagrams.py).
+
 Reported results, all from the developers themselves:
 
 - Jamba needed 4 GB of KV cache at 256,000 tokens where a comparable transformer needed 32 GB. Even with one attention layer in eight, in-context learning worked.
@@ -161,6 +165,10 @@ The DiffusionGemma report shows how a current design handles the practical probl
 - **The number of steps adapts.** Up to 48 are allowed, and early stopping brings the average to about 12.
 - **Speed.** About 20 tokens per forward pass on average, and roughly 1,500 tokens per second on one H100.
 - **The cost.** The report states plainly that converting to diffusion introduces a performance penalty relative to the original model. Tokens can be revised inside the current canvas, but earlier canvases are frozen.
+
+![Diagram: an attention grid with history and canvas along both sides. The history rows fill a triangle, so each token reads only what came before it, and none reads the canvas. The canvas rows are filled all the way across, over the whole history and the whole canvas.](../../visuals/diagrams/theory/02-architecture/diffusion-canvas-mask.svg)
+
+Diagram: one denoising step as an attention grid. The triangle is ordinary causal attention. In the yellow block every canvas token reads every other, including those to its right, which is what lets early words be revised to suit later ones. The history never reads the canvas, so its cache stays valid from step to step. Each cell stands for 32 tokens, and the history of 384 is an example. Source: [alternative_sequence_models_diagrams.py](../../visuals/src/theory/02-architecture/alternative_sequence_models_diagrams.py).
 
 ### Strengths and weaknesses
 
@@ -279,6 +287,10 @@ Walking through it:
 7. **Part 4** is arithmetic on DiffusionGemma's published step counts: a 256-token canvas in 12 passes is about 21 tokens per pass. Each pass costs more than an autoregressive step, so the real speedup is smaller than 21 times.
 
 These are toy calculations with random vectors. Trained models use their state more cleverly, with gating and the delta rule, but the capacity is still bounded by the state's size.
+
+![Diagram: two plots. On the left, numbers stored against tokens read: the attention cache climbs from about 2 million to 2 billion, and the fixed state stays flat at 262,144. On the right, recall from a fixed state against pairs stored: close to 100% up to 64 pairs, then 66.6% at 256 and 9.0% at 1,024.](../../visuals/diagrams/theory/02-architecture/fixed-state-capacity.svg)
+
+Diagram: the results of Parts 2 and 3. The flat line on the left is the saving, and the fall on the right (yellow) is its price. The two panels use different states: 262,144 numbers on the left, and one 64 by 64 matrix, or 4,096 numbers, on the right. A larger state would move the fall to the right but not remove it. Source: [alternative_sequence_models_diagrams.py](../../visuals/src/theory/02-architecture/alternative_sequence_models_diagrams.py).
 
 ## Trade-offs
 

@@ -134,6 +134,10 @@ How to read the two numbers:
 
 So an MoE model is cheap to compute for its size, and not cheap to hold in memory.
 
+![Diagram: two bars on one scale. Mixtral 8x7B is a short bar of 47 billion parameters, of which 13 billion are used per token. DeepSeek-V3 is a bar 14 times longer, 671 billion, of which only 37 billion are used per token.](../../visuals/diagrams/theory/02-architecture/total-vs-active.svg)
+
+Diagram: both models on one scale. The whole bar has to fit in memory, and only the yellow part is computed for any one token. DeepSeek-V3 needs 14 times the memory of Mixtral but under 3 times the compute per token. These ratios and the percentages are my arithmetic. The yellow part is drawn as one block, but the experts in it change from token to token. Source: [mixture_of_experts_diagrams.py](../../visuals/src/theory/02-architecture/mixture_of_experts_diagrams.py).
+
 Two data points on the gap. [ST-MoE](https://arxiv.org/pdf/2202.08906) scaled a sparse model to 269 billion parameters at a computational cost comparable to a 32-billion-parameter dense model. And Mixtral's authors note that with 5 times fewer active parameters it outperforms Llama 2 70B on most of their benchmarks.
 
 ## The main difficulty: keeping experts balanced
@@ -168,6 +172,10 @@ Hardware prefers fixed-size batches. So Switch Transformer gives each expert a f
 $$\text{capacity} = \frac{\text{tokens per batch}}{\text{number of experts}} \times \text{capacity factor}$$
 
 If more tokens are routed to an expert than it has room for, the overflow is not processed by that layer. Those tokens pass through on the residual connection alone. A larger capacity factor reduces overflow and costs more compute and communication.
+
+![Diagram: two bar charts of the same eight expert loads, from 212 to 310 tokens. With a capacity of 250, four experts are over the line, and 2, 13, 60 and 34 tokens skip them. With a capacity of 312, every bar is under the line and nothing skips.](../../visuals/diagrams/theory/02-architecture/expert-capacity.svg)
+
+Diagram: the eight loads printed by the code above, under two capacities (yellow) that I chose. At factor 1, four experts overflow, and 109 of the 2,000 places asked for are refused (red). At 1.25 all fit, but every expert reserves room for 312. This code sends each token to two experts, so I counted each token twice, and a token that one expert refuses may still be served by the other. Source: [mixture_of_experts_diagrams.py](../../visuals/src/theory/02-architecture/mixture_of_experts_diagrams.py).
 
 ### Balancing without a loss
 

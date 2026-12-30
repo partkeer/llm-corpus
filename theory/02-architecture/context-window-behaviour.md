@@ -57,6 +57,10 @@ Two details to notice:
 
 The first is a number on a pricing page. The third is the one that matters for results, and it has no single value: it depends on the task.
 
+![Diagram: three bars on one axis of tokens. Maximum ends at a hard edge, after which text is rejected or cut short. Trained ends at a hard edge, after which output can become nonsense, and an arrow says that either of the two can be longer. Effective is shorter and fades out with no edge, marked quiet loss of accuracy.](../../visuals/diagrams/theory/02-architecture/three-length-limits.svg)
+
+Diagram: what happens as a context grows past each limit. The first two have a definite edge. The effective length (yellow) has none, so nothing warns you when you pass it. The lengths are made up, and only the order of the effective limit follows from the evidence below: it is usually well short of the other two. Source: [context_window_behaviour_diagrams.py](../../visuals/src/theory/02-architecture/context_window_behaviour_diagrams.py).
+
 ## Position effects
 
 ### Lost in the middle
@@ -66,6 +70,10 @@ The first is a number on a pricing page. The third is the one that matters for r
 - Accuracy was highest when the answer was at the **beginning or end** of the context and lowest in the **middle**. Plotted against position, it forms a U.
 - For GPT-3.5-Turbo the drop was more than 20%. In the worst cases, with 20 or 30 documents, accuracy fell below the 56.1% the model scored with **no documents at all**.
 - A version of the same model with a larger window showed nearly identical behaviour on inputs that fitted both. A bigger window did not mean better use of it.
+
+![Diagram: accuracy of GPT-3.5-Turbo against the place of the answer among 20 documents. It is 75.8% at place 1, 57.2% at 5, 53.8% at 10, 55.4% at 15 and 63.2% at 20. A dashed line at 56.1% marks the score with no documents, and the middle of the curve dips below it.](../../visuals/diagrams/theory/02-architecture/lost-in-the-middle.svg)
+
+Diagram: GPT-3.5-Turbo with 20 documents. In the yellow stretch the right answer is in the prompt, and the model does worse than it did with no documents. Only the five dots were measured, and the axis starts at 50%, which makes the dip look deeper. The figures are from Tables 1 and 6 of [Liu et al. (2023)](https://arxiv.org/pdf/2307.03172), which counts places from 0. Source: [context_window_behaviour_diagrams.py](../../visuals/src/theory/02-architecture/context_window_behaviour_diagrams.py).
 
 The same shape has been found in how attention is distributed. [Hsieh et al. (2024)](https://arxiv.org/abs/2406.16008) report that models give more attention to tokens at the start and end regardless of relevance, and that correcting for this bias improved retrieval-augmented answers by up to 15 percentage points.
 
@@ -198,6 +206,10 @@ A separate question is what happens when a model is given more tokens than it ev
 2. **Some position schemes extrapolate by design.** ALiBi adds a penalty to attention scores that grows with distance instead of adding position vectors. A model trained on 1,024 tokens matched, at 2,048, a sinusoidal model trained on 2,048 ([Press, Smith and Lewis, 2021](https://arxiv.org/abs/2108.12409)).
 3. **Interpolation works better than extrapolation.** Position Interpolation squeezes the new, longer range of positions into the old trained range, then fine-tunes briefly. It extended RoPE models to 32,768 tokens with under 1,000 fine-tuning steps.
 4. **YaRN refines this**, needing 10 times fewer tokens and 2.5 times fewer steps than earlier methods ([Peng et al., 2023](https://arxiv.org/abs/2309.00071)).
+
+![Diagram: the same text of 4,096 tokens placed twice on a line of positions. When extrapolating, the second half lies past 2,048, in a red zone of angles never seen. When interpolating, lines lead every token to a place half as far along, so all of them lie inside the trained range.](../../visuals/diagrams/theory/02-architecture/position-interpolation.svg)
+
+Diagram: one text, given positions in two ways. Lines join the same token in both rows. Squeezed to half the spacing (yellow), even the last token gets a position from the trained range. The price is that neighbours now sit half a step apart, closer than in training, which is why a short fine-tune follows. The lengths are an example I chose, and each dot stands for 128 tokens. Source: [context_window_behaviour_diagrams.py](../../visuals/src/theory/02-architecture/context_window_behaviour_diagrams.py).
 
 For most users this is handled by the model provider. It matters when running open models with a context setting above the documented one.
 

@@ -19,6 +19,10 @@ Positional encoding tells the model where each token sits in the sequence, becau
 
 Relative schemes match how language works: the meaning of a phrase rarely depends on whether it starts at token 10 or token 1,000.
 
+![Diagram: a token vector enters a stack of layers. Sinusoidal and learned position vectors are added before the first layer. Inside every layer, RoPE rotates the queries and keys, and ALiBi subtracts a penalty from the scores before the softmax.](../../visuals/diagrams/theory/02-architecture/where-position-enters.svg)
+
+Diagram: the three places where position can enter (yellow), with the four methods described below. A model normally uses one of them, not all. The absolute methods act once, before the first layer. The relative ones act inside the attention step of every layer, and never touch the values. Normalisation, the shortcut connections and the feed-forward half of each layer are left out. Source: [positional_encoding_diagrams.py](../../visuals/src/theory/02-architecture/positional_encoding_diagrams.py).
+
 ## Method 1: sinusoidal (absolute)
 
 The original transformer adds a fixed vector to each token embedding ([Vaswani et al., 2017](https://arxiv.org/pdf/1706.03762)):
@@ -87,6 +91,10 @@ Other properties:
 3. Give each head a different fixed slope $m$. For 8 heads the slopes are $\tfrac{1}{2}, \tfrac{1}{4}, \dots, \tfrac{1}{256}$.
 
 Heads with steep slopes focus on nearby tokens. Heads with shallow slopes can see far.
+
+![Diagram: two ten-by-ten grids of tokens looking at earlier tokens. With slope 1/2 the cells fade to almost nothing within a few tokens. With slope 1/256 every cell stays bright, even nine tokens back.](../../visuals/diagrams/theory/02-architecture/alibi-penalty.svg)
+
+Diagram: the first and last of the 8 slopes. Token 10's row (yellow) lists the penalty at four distances, and below it what is left of the attention weight. A penalty $p$ multiplies the weight by $e^{-p}$, before softmax rescales the row to sum to 1. Brighter cells keep more. Both rows of figures are my arithmetic. The slopes in between are not shown. Source: [positional_encoding_diagrams.py](../../visuals/src/theory/02-architecture/positional_encoding_diagrams.py).
 
 The paper's headline result is length extrapolation: a model trained on 1,024-token sequences matched a sinusoidal model trained on 2,048 tokens when both were tested at 2,048, while training 11% faster and using 11% less memory.
 

@@ -147,6 +147,10 @@ The models released in 2026 differ from each other more than the 2024 models did
 
 Three different mechanisms, one shared structure: **most layers are cheap, and every fourth to sixth layer can see everything**. The recurrent layers are explained in [alternative sequence models](alternative-sequence-models.md).
 
+![Diagram: six rows with one cell per layer. Llama 3.1 8B has full attention in all 32 layers. Gemma 3 27B and Gemma 4 31B have sliding-window layers with full attention in every 6th. Qwen3.5 9B and Kimi K3 have recurrent layers with full attention in every 4th, and Kimi K3 also in its last layer. Jamba is recurrent with full attention in every 8th](../../visuals/diagrams/theory/02-architecture/layer-stripes.svg)
+
+Diagram: each cell is one layer, in order. Full-attention layers (yellow) can look back at every earlier token. Kimi K3's are latent attention, which can do that too. Jamba, from 2024, spaces them more widely than the 2026 designs. The layer counts and orders are from the published configs of [Gemma 3 27B](https://huggingface.co/unsloth/gemma-3-27b-it/raw/main/config.json) (a mirror), [Gemma 4 31B](https://huggingface.co/google/gemma-4-31B-it/raw/main/config.json), [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3/raw/main/config.json), [Jamba](https://huggingface.co/ai21labs/Jamba-v0.1/raw/main/config.json) and the two models covered above. Source: [model_anatomy_case_studies_diagrams.py](../../visuals/src/theory/02-architecture/model_anatomy_case_studies_diagrams.py).
+
 The Qwen3.5-9B config shows what a hybrid looks like on disk. It has 32 layers, and a `layer_types` list naming each one: `linear_attention` three times, then `full_attention`, repeated eight times. The full-attention layers have 16 query heads and 4 key-value heads. The same file holds a vision encoder configuration, because the model is multimodal from the start.
 
 DeepSeek-V4 also changes two things outside attention: the residual connections are replaced by a learned mixing scheme, and training uses a different optimiser from the usual AdamW. Both are developer-reported and recent, so their general value is not yet established.
@@ -246,7 +250,11 @@ Walking through it:
 7. One expert is 44 million parameters. There are 257 per layer over 58 layers, which is 97.8% of the model.
 8. Per token, only 9 experts per layer run (8 routed, 1 shared). That gives 37.4 billion, matching the paper's 37 billion "activated" figure. The total, 670.9 billion, matches the paper's 671 billion.
 
-This counts language-model weights only. It leaves out vision encoders, DeepSeek-V3's extra next-next-token module and router weights, which are small by comparison.
+![Diagram: seven bars of equal length, one per model, split into feed-forward, attention and embedding tables. Feed-forward is the largest part of every one: 46% in GPT-2 small, 63% in GPT-2 XL, 78% in Mistral 7B, 70% in Llama 3.1 8B, 66% in Qwen3-8B, 62% in Gemma 3 1B. In DeepSeek-V3 the experts alone are 97.8%](../../visuals/diagrams/theory/02-architecture/where-parameters-sit.svg)
+
+Diagram: feed-forward weights (yellow) are the largest part of every model here, and DeepSeek-V3's experts are feed-forward networks too. Every bar is 100% of its own model, so lengths compare shares and not sizes. Only the Llama and DeepSeek splits are printed above. The others are calculated with the same formulas. Normalisation weights, under 0.1%, are left out, and rounding makes some rows add up to 99 or 101%. Source: [model_anatomy_case_studies_diagrams.py](../../visuals/src/theory/02-architecture/model_anatomy_case_studies_diagrams.py).
+
+The count covers language-model weights only. It leaves out vision encoders, DeepSeek-V3's extra next-next-token module and router weights, which are small by comparison.
 
 ## What has converged and what has not
 
@@ -258,6 +266,10 @@ This counts language-model weights only. It leaves out vision encoders, DeepSeek
 | SwiGLU feed-forward | Vocabulary size, from 128,000 to 262,000 |
 | Grouped-query attention or a stronger compression | Separate vision encoder, or raw patches |
 | No biases, untied embeddings at large sizes | Extra normalisation: QK-norm, post-norm |
+
+![Diagram: one layer of four designs side by side, each a stream that attention and then feed-forward read from and add to. From the 2017 transformer to GPT-2, normalisation moves in front of each block, positions become a learned table and ReLU becomes GELU. The Llama style brings RMSNorm, RoPE inside attention, grouped-query attention and SwiGLU. DeepSeek-V3 brings latent attention and 257 experts](../../visuals/diagrams/theory/02-architecture/block-line-up.svg)
+
+Diagram: the outline stays the same, and each design swaps a few parts of the one to its left (yellow). GPT-2's LayerNorm counts as changed because it moved. Position is added once, before the first layer, until RoPE takes it inside every attention block. The 2017 model is shown by one encoder layer. DeepSeek-V3's first three layers have an ordinary feed-forward block instead of experts. Source: [model_anatomy_case_studies_diagrams.py](../../visuals/src/theory/02-architecture/model_anatomy_case_studies_diagrams.py).
 
 A [gallery of architecture diagrams](https://sebastianraschka.com/llm-architecture-gallery/) maintained by Sebastian Raschka makes the same point visually: most open models are small variations on one drawing.
 

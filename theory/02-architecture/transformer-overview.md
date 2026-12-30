@@ -12,31 +12,9 @@ Every other file in this corpus zooms in on one part of this pipeline. This file
 
 Modern LLMs are **decoder-only** transformers. The data flows in one direction:
 
-```
-token IDs
-   │
-   ▼
-[ embedding table ]            IDs → vectors
-   │
-   ▼
-┌─────────────────────────┐
-│ normalise               │
-│ self-attention          │──┐  tokens exchange information
-│ add back to the stream  │◄─┘
-│ normalise               │
-│ feed-forward (MLP)      │──┐  each token is processed alone
-│ add back to the stream  │◄─┘
-└─────────────────────────┘   × L layers
-   │
-   ▼
-[ final normalise ]
-   │
-   ▼
-[ unembedding ]                vectors → one score per vocabulary entry
-   │
-   ▼
-softmax → probabilities for the next token
-```
+![Diagram: token IDs pass through an embedding table and become the residual stream, which runs straight down through L identical layers. In each layer the stream feeds self-attention and then a feed-forward network, each after a normalisation, and each result is added back. A final normalisation, the unembedding and a softmax then give probabilities for the next token](../../visuals/diagrams/theory/02-architecture/decoder-only-transformer.svg)
+
+Diagram: one stream of vectors (blue) runs from the embedding table to the unembedding. The layers never replace it. Each half of a layer reads from the stream, computes something and adds the result back (yellow). Position information is left out, because models add it in different places. Source: [transformer_overview_diagrams.py](../../visuals/src/theory/02-architecture/transformer_overview_diagrams.py).
 
 ## Step by step, with shapes
 
@@ -80,6 +58,10 @@ The original transformer had an encoder and a decoder, built for translation. To
 | Width of feed-forward layer | $4D$ | $\tfrac{2}{3} \cdot 4D$ with a gated design |
 
 The left column is from [Attention Is All You Need](https://arxiv.org/pdf/1706.03762). The right column is from the [LLaMA paper](https://arxiv.org/pdf/2302.13971), which lists pre-normalisation with RMSNorm, SwiGLU and rotary embeddings as its three changes.
+
+![Diagram: one layer of four designs side by side, each a stream that attention and then feed-forward read from and add to. From the 2017 transformer to GPT-2, normalisation moves in front of each block, positions become a learned table and ReLU becomes GELU. The Llama style brings RMSNorm, RoPE inside attention, grouped-query attention and SwiGLU. DeepSeek-V3 brings latent attention and 257 experts](../../visuals/diagrams/theory/02-architecture/block-line-up.svg)
+
+Diagram: the table's changes inside one layer, with two more designs for context. The outline stays the same, and yellow marks what each design changed from the one to its left. The Llama column includes grouped-query attention, which the table leaves out because it is not one of the LLaMA paper's three changes. The 2017 model is shown by one encoder layer. [Model anatomy case studies](model-anatomy-case-studies.md) goes through the designs one by one. Source: [model_anatomy_case_studies_diagrams.py](../../visuals/src/theory/02-architecture/model_anatomy_case_studies_diagrams.py).
 
 ## Typical sizes
 

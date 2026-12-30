@@ -54,6 +54,10 @@ The result is an image encoder whose outputs are organised by meaning in a way t
 
 ## Three ways to connect vision to an LLM
 
+![Diagram: three designs side by side, each with the same frozen vision encoder and the same stack of LLM layers. Flamingo turns the image into 64 vectors, which enter from the side through new cross-attention layers. BLIP-2 turns 257 features into 32 vectors that join the text sequence. LLaVA projects all 256 features and puts all of them in the sequence](../../visuals/diagrams/theory/02-architecture/three-vision-connectors.svg)
+
+Diagram: the image as each LLM receives it. Every small yellow square is one image vector, so the areas can be compared. Flamingo keeps them out of the text sequence, and the other two put them in it. LLaVA's 256 is for a 224-pixel image, as in [Seeing it in code](#seeing-it-in-code). Its LLM is frozen at first and trained only in the second stage. The 32 text tokens are made up. Source: [multimodal_architectures_diagrams.py](../../visuals/src/theory/02-architecture/multimodal_architectures_diagrams.py).
+
 ### A. Cross-attention into a frozen LLM
 
 **Flamingo** ([Alayrac et al., 2022](https://arxiv.org/pdf/2204.14198)) kept a pretrained vision encoder and a pretrained LLM frozen and added two new parts:
@@ -146,6 +150,10 @@ The designs so far bolt an encoder onto a text model. The alternative is to make
 
 A **VQ-VAE** ([van den Oord, Vinyals and Kavukcuoglu, 2017](https://arxiv.org/abs/1711.00937)) learns a **codebook**: a fixed list of vectors. An encoder turns an image into a grid of vectors, and each is replaced by the index of its nearest codebook entry. The image becomes a grid of integers, which is exactly what a language model's vocabulary is made of. A decoder turns the integers back into pixels.
 
+![Diagram: a small picture cut into 6 by 6 patches becomes 36 vectors, then a grid of 36 numbers from 0 to 7, then a rougher version of the picture. One patch is followed through. Its vector is compared with all eight entries of the codebook, entry 5 is the nearest at a distance of 0.09, and the number 5 is kept](../../visuals/diagrams/theory/02-architecture/vq-codebook.svg)
+
+Diagram: one patch followed all the way through (yellow). Its vector is closest to entry 5, so 5 is all that is kept of it. The rebuilt picture is rougher because all 36 patches share eight entries. This is a real calculation on a made-up picture, and the brightness of each quarter of a patch stands in for a trained encoder. Chameleon's codebook has 8,192 entries. Source: [multimodal_architectures_diagrams.py](../../visuals/src/theory/02-architecture/multimodal_architectures_diagrams.py).
+
 ### Chameleon
 
 [Chameleon](https://arxiv.org/pdf/2405.09818) (Meta, 2024) applied this fully.
@@ -163,6 +171,10 @@ The paper is candid about two costs. Training became unstable at scale and neede
 The term is used loosely. [Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/) is described as early fusion and jointly pretrained on text, image and video, yet it still uses a separate vision encoder. So "early fusion" today usually means "trained jointly from the start", not "no encoder".
 
 Gemma 4's 12B model goes furthest in the open: it is **encoder-free**. A 550 million parameter vision encoder is replaced by a single 35 million parameter matrix that projects raw 48 by 48 pixel patches straight into the model, and raw audio chunks are projected the same way.
+
+![Diagram: three routes from one image to an LLM. A vision encoder and a connector give vectors. An encoder and a codebook give token numbers. A single matrix applied to 48 by 48 pixel patches gives vectors with no encoder at all. Two bars below compare Gemma 4's 550 million parameter vision encoder with the 35 million parameter matrix that replaces it](../../visuals/diagrams/theory/02-architecture/three-routes-for-pixels.svg)
+
+Diagram: the third route skips the encoder, and one matrix does its job (yellow). The two bars are to scale: the matrix has about a sixteenth of the encoder's parameters (my arithmetic). Nothing else in the picture is to scale. The shades of the vectors are made up, and the three token numbers are from the output of the code below. Source: [multimodal_architectures_diagrams.py](../../visuals/src/theory/02-architecture/multimodal_architectures_diagrams.py).
 
 | | Soft tokens from an encoder | Discrete tokens (VQ) | Encoder-free patches |
 |---|---|---|---|

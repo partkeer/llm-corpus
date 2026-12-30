@@ -34,6 +34,10 @@ The transformer of [Vaswani et al. (2017)](https://arxiv.org/pdf/1706.03762) was
 
 In short: the encoder builds a representation of the input, and the decoder consults it while writing.
 
+![Diagram: three models built from the same parts. The encoder's self-attention joins every position to every other, and the decoder's joins each position only to itself and earlier ones. The encoder-decoder has both halves, linked by cross-attention from the encoder's output into the decoder.](../../visuals/diagrams/theory/02-architecture/three-transformer-shapes.svg)
+
+Diagram: in each attention box, a position in the lower row looks at the positions it is joined to in the upper row. The bright lines follow the second position: it sees everything in an encoder, and only the first two in a decoder. Cross-attention (yellow) is the only link between the halves, and every decoder layer has one. The outline behind each frame stands for the other layers. Normalisation and shortcuts are left out. Source: [encoder_decoder_models_diagrams.py](../../visuals/src/theory/02-architecture/encoder_decoder_models_diagrams.py).
+
 ## Encoder-only: BERT
 
 [BERT](https://arxiv.org/pdf/1810.04805) keeps only the encoder. Its name stands for Bidirectional Encoder Representations from Transformers.

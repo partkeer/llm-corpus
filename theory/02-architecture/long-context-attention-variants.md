@@ -43,6 +43,10 @@ Information from further back is not lost outright. Layer 2 reads the outputs of
 - **Mistral 7B** ([Jiang et al., 2023](https://arxiv.org/pdf/2310.06825)) used a window of 4,096 in every layer. The paper gives a theoretical reach of about 131,000 tokens at the last layer. Because old keys and values are never needed again, the cache becomes a fixed-size rolling buffer, which cut cache memory by 8 times for a 32,000-token sequence.
 - **Gemma 3** ([Gemma Team, 2025](https://arxiv.org/pdf/2503.19786)) alternates: five local layers with a 1,024-token window for every one global layer. The report measured KV cache overhead at 32,000 tokens falling from 60% with global-only attention to under 15% with local layers mixed in, and found minimal effect on perplexity from changing the ratio.
 
+![Diagram: six rows with one cell per layer. Llama 3.1 8B has full attention in all 32 layers. Gemma 3 27B and Gemma 4 31B have sliding-window layers with full attention in every 6th. Qwen3.5 9B and Kimi K3 have recurrent layers with full attention in every 4th, and Kimi K3 also in its last layer. Jamba is recurrent with full attention in every 8th](../../visuals/diagrams/theory/02-architecture/layer-stripes.svg)
+
+Diagram: each cell is one layer, in order. The Gemma rows show the pattern above: five layers with a sliding window (blue), then one that can look back at every earlier token (yellow). Llama 3.1 has no windows. The last three models use recurrent layers in place of windows, as described in [Alternative sequence models](alternative-sequence-models.md#hybrids-mostly-recurrent-some-attention). The sources of the layer counts are listed in [Model anatomy case studies](model-anatomy-case-studies.md#case-5-the-2026-long-context-designs). Source: [model_anatomy_case_studies_diagrams.py](../../visuals/src/theory/02-architecture/model_anatomy_case_studies_diagrams.py).
+
 ### The catch
 
 The "reach" from stacking windows is a best case. Information must be relayed layer by layer, and each relay is lossy. Exact recall of a distant detail is unreliable with windows alone.
@@ -56,6 +60,10 @@ Animation: a window of 8 tokens under five stacked layers, following the last to
 ## Move 2: selected attention (sparse patterns)
 
 Local attention fixes which tokens are visible by distance. Sparse attention also lets a token see some distant ones.
+
+![Diagram: six triangular grids for the same 16 tokens, with the cells each pattern reads filled in. Full attention fills the triangle, a sliding window fills a diagonal band, and the others add columns, stripes or scattered cells to the band. The last has no band, only four scattered cells per row.](../../visuals/diagrams/theory/02-architecture/attention-pattern-gallery.svg)
+
+Diagram: blue cells are read because they are near, or because everything is. Yellow cells are chosen in some other way. The black corner is the future. The window and the top-scoring pattern both read at most four tokens, so they cost the same and differ only in where they look. The random links and the scores are made up. With only 16 tokens the savings look small, and BigBird was designed without the causal limit drawn here. Source: [long_context_attention_variants_diagrams.py](../../visuals/src/theory/02-architecture/long_context_attention_variants_diagrams.py).
 
 ### Fixed patterns
 
@@ -122,6 +130,10 @@ These methods leave the set of visible tokens alone and shrink the cache.
 
 **Grouped-query attention (GQA)** lets several query heads share one set of keys and values. It is covered in [self-attention](self-attention.md). With 8 groups in place of 128 heads, the cache is 16 times smaller.
 
+![Diagram: three rows, each with eight query heads. Multi-head attention gives them eight key and value heads, grouped-query attention two, and multi-query attention one. The cache on the right shrinks from full size to a quarter and an eighth.](../../visuals/diagrams/theory/02-architecture/mha-gqa-mqa.svg)
+
+Diagram: eight query heads served in three ways. Each yellow square is one head's key and value for one token, and the right side packs those squares together to scale. Two groups in place of eight heads cut the cache to a quarter. With the 8 groups and 128 heads mentioned above, it falls to a sixteenth. Source: [self_attention_diagrams.py](../../visuals/src/theory/02-architecture/self_attention_diagrams.py).
+
 ### Multi-head latent attention (MLA)
 
 MLA, from [DeepSeek-V2](https://arxiv.org/pdf/2405.04434), goes further. Instead of storing keys and values, it stores one small **latent vector** per token, from which the keys and values for all heads are rebuilt when needed.
@@ -136,6 +148,10 @@ Step by step:
 There is one complication. [RoPE](positional-encoding.md) rotates keys by position, and a rotation applied after step 3 cannot be folded away. The paper's fix is **decoupled RoPE**: a small extra key of size $d_h^R = 64$ carries the positional part separately and is cached alongside the latent.
 
 The cache per token per layer is therefore $d_c + d_h^R = 576$ numbers. The paper states this equals GQA with 2.25 groups, while performing better than standard multi-head attention in its tests.
+
+![Diagram: three bars on one scale. Multi-head attention stores 32,768 numbers per token and layer and fills the page. Grouped-query attention with 8 groups stores 2,048. Multi-head latent attention stores 576, a thin sliver, from which an arrow leads to a dashed bar as long as the first one.](../../visuals/diagrams/theory/02-architecture/latent-cache.svg)
+
+Diagram: the three caches to scale, for 128 heads of 128 numbers each. The latent vector (yellow) carries enough to produce keys and values as large as the whole first bar. The dashed bar shows what the vector stands for: with the shortcut in step 4 it is never written out in full. The thin white edge is the position key, which is stored as it is. Source: [long_context_attention_variants_diagrams.py](../../visuals/src/theory/02-architecture/long_context_attention_variants_diagrams.py).
 
 MLA is harder to implement and serve than GQA. One [practitioner summary](https://sebastianraschka.com/llm-architecture-gallery/mla/) notes it becomes more attractive at large model sizes and long contexts, when cache traffic dominates.
 
@@ -225,6 +241,10 @@ Walking through it:
 7. Part 3: standard attention with 128 heads of width 128 stores 32,768 numbers per token per layer. MLA stores 576, which is 56.9 times smaller and matches the paper's "2.25 groups" statement.
 
 Part 2 shows that information **can** flow, not that the model uses the route well. And the pair counts ignore the indexer's own cost in DSA, which still scales with $n^2$ at a much lower cost per pair.
+
+![Diagram: pairs scored against sequence length on two logarithmic axes, from 4,096 to 1,048,576 tokens. The line for full attention climbs twice as steeply as the lines for a 4,096-token window and for top-k with 2,048 tokens. At the right-hand end full attention is 256 times above top-k.](../../visuals/diagrams/theory/02-architecture/pairs-against-length.svg)
+
+Diagram: the table from Part 1. On these axes a steeper line means a higher power of the length, so the slopes matter more than the heights. All three start close together, and the gap (yellow) opens only as the text outgrows the cap. Source: [long_context_attention_variants_diagrams.py](../../visuals/src/theory/02-architecture/long_context_attention_variants_diagrams.py).
 
 ## Other approaches worth knowing
 

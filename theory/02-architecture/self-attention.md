@@ -99,6 +99,10 @@ One set of weights can only express one kind of relationship at a time. So the m
 
 The 2017 base model used 8 heads of size 64 with $D = 512$. Splitting keeps the total cost about the same as a single full-width head.
 
+![Diagram: one token's vector of 512 numbers goes to all eight heads. Each head has its own attention pattern and returns 64 numbers. The eight results sit end to end, making 512 again, and pass through the output projection.](../../visuals/diagrams/theory/02-architecture/multi-head-split-join.svg)
+
+Diagram: the 2017 base model, with bar lengths to scale. Follow head 3 (yellow): it reads the whole vector and returns only 64 numbers, one eighth of the joined result. The small grids are attention weights over six tokens, one row per token and brighter for a larger weight. Their patterns are made up, to show that each head can look in different places. Source: [self_attention_diagrams.py](../../visuals/src/theory/02-architecture/self_attention_diagrams.py).
+
 Different heads can specialise. One might track grammar while another copies names. See the interpretability section of the [plan](../../PLAN.md).
 
 ## Sharing keys and values across heads: MQA and GQA
@@ -113,6 +117,10 @@ During generation, the keys and values of all past tokens are stored in the [KV 
 
 - [Multi-query attention (Shazeer, 2019)](https://arxiv.org/pdf/1911.02150) keeps separate queries per head but shares one set of keys and values. The paper shows step-by-step decoding is limited by memory traffic, and sharing cuts it sharply.
 - [Grouped-query attention (Ainslie et al., 2023)](https://arxiv.org/pdf/2305.13245) is the middle ground. The paper reports quality close to multi-head with speed close to multi-query.
+
+![Diagram: three rows, each with eight query heads. Multi-head attention gives them eight key and value heads, grouped-query attention two, and multi-query attention one. The cache on the right shrinks from full size to a quarter and an eighth.](../../visuals/diagrams/theory/02-architecture/mha-gqa-mqa.svg)
+
+Diagram: three ways to serve the same eight query heads. Each yellow square is one head's key and value for one token in one layer, and the right side packs those squares together to scale. Fewer of them means a smaller KV cache (yellow), while the queries stay as they are. Eight heads and two groups are example numbers. Source: [self_attention_diagrams.py](../../visuals/src/theory/02-architecture/self_attention_diagrams.py).
 
 ## Cost
 

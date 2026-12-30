@@ -63,6 +63,10 @@ $$\text{LayerNorm}(a)_i = g_i \cdot \frac{a_i - \mu}{\sigma} + b_i$$
 
 Statistics are computed per example, across the features. Batch normalisation instead computes them per feature, across the batch. LayerNorm therefore does not depend on batch size and behaves identically in training and inference, which suits variable-length text.
 
+![Diagram: the same four-by-four table of numbers twice, examples down the side and features across the top. LayerNorm takes the mean and spread of one row. Batch normalisation takes them of one column.](../../visuals/diagrams/theory/02-architecture/layernorm-vs-batchnorm.svg)
+
+Diagram: one table of numbers, normalised in two ways. Yellow marks the numbers that share one mean and one standard deviation (σ). LayerNorm needs only its own row, so the other examples cannot affect it. Example 2 is the vector from the worked example in the next section. The other rows are made up, and the column's figures are my arithmetic. In a language model, each token's vector counts as an example. Source: [normalisation_and_residuals_diagrams.py](../../visuals/src/theory/02-architecture/normalisation_and_residuals_diagrams.py).
+
 ### RMSNorm
 
 [RMSNorm (Zhang and Sennrich, 2019)](https://arxiv.org/pdf/1910.07467) asks whether subtracting the mean is needed at all. Its hypothesis is that the rescaling does the useful work, not the re-centring.
@@ -100,6 +104,10 @@ The original transformer used post-norm: $\text{LayerNorm}(x + \text{Sublayer}(x
 - With pre-norm, gradients are well behaved across layers from the start. The paper shows warm-up can be removed and training converges faster.
 
 In pre-norm, the stream itself is never normalised between layers. Only each block's private copy of the input is. This is the "clean shortcut" that makes very deep models trainable.
+
+![Diagram: two layers of each design side by side. In post-norm a normalisation box sits on the main line after every addition, four in all. In pre-norm the boxes sit on the side branches, and the main line meets only one, just before the output.](../../visuals/diagrams/theory/02-architecture/pre-norm-vs-post-norm.svg)
+
+Diagram: follow the shortcut (yellow) from input to output. In post-norm it runs into a normalisation after every addition, four times in two layers. In pre-norm nothing but additions touches it until the final normalisation. The attention and feed-forward blocks are the same in both designs. The embedding and unembedding are left out. Source: [normalisation_and_residuals_diagrams.py](../../visuals/src/theory/02-architecture/normalisation_and_residuals_diagrams.py).
 
 ## Common confusions
 

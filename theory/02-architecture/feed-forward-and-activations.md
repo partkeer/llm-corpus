@@ -77,6 +77,10 @@ $\sigma$ is the logistic sigmoid. The shape is very close to GELU. The GELU pape
 | 1 | 1 | 0.841 | 0.731 |
 | 3 | 3 | 2.996 | 2.858 |
 
+![Diagram: three curves from -3 to 3. ReLU is flat at zero and then turns sharply into a straight line. GELU and Swish bend smoothly and dip below zero for negative inputs. An enlargement shows the dip, where Swish goes deeper than GELU.](../../visuals/diagrams/theory/02-architecture/activation-curves.svg)
+
+Diagram: the table as curves, with its values as dots. The frame (yellow) enlarges the part below zero, stretched upwards about eight times more than sideways. There ReLU is flat, while GELU and Swish dip and come back up. The values written in the enlargement are for $x = -1$. For large positive inputs all three curves almost meet. Source: [feed_forward_and_activations_diagrams.py](../../visuals/src/theory/02-architecture/feed_forward_and_activations_diagrams.py).
+
 ## The gated design: SwiGLU
 
 [Shazeer (2020)](https://arxiv.org/pdf/2002.05202) replaced the single expand-then-activate step with two parallel branches that multiply each other:
@@ -89,6 +93,10 @@ Step by step:
 2. Compute a second branch $Vx$ with no activation. Think of this as the content.
 3. Multiply the two branches entry by entry. Each gate scales its matching content entry.
 4. Contract back to width $D$ with $W_2$.
+
+![Diagram: on the left, the classic layer widens a vector from D to 4D, applies ReLU and narrows it again. On the right, SwiGLU makes two vectors of width 8/3 D, passes one through Swish to act as gates, multiplies the two entry by entry and narrows the result.](../../visuals/diagrams/theory/02-architecture/swiglu-two-branches.svg)
+
+Diagram: the classic layer beside SwiGLU, with all widths to scale and D drawn as three cells. The gates (yellow) decide how much of the content gets through: where a gate is dark, the product is dark too. SwiGLU's hidden vectors are narrower so that three matrices hold as many weights as two, as the next table works out. The shades are made up, and real gates can also be negative or larger than 1. Source: [feed_forward_and_activations_diagrams.py](../../visuals/src/theory/02-architecture/feed_forward_and_activations_diagrams.py).
 
 ### Keeping the parameter count fair
 
