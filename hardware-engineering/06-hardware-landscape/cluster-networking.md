@@ -34,6 +34,10 @@ These three terms organise everything else.
 
 The definitions follow [Broadcom's explainer](https://www.broadcom.com/topics/what-is-scale-up-networking-for-ai-clusters) and [Semiconductor Engineering](https://semiengineering.com/ai-interconnect-scale-up-vs-scale-out-explained/).
 
+![Diagram: three nested areas. In a rack, eight accelerators each have one thick link to a central switch. In the data centre around it, thinner links join that rack and four others through several switches. One thin line, broken to show distance, leads to a second data centre](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/three-network-scales.svg)
+
+Diagram: the three networks (yellow), from the inside out. Each reaches further than the last and takes longer to cross, which the thinner links stand for. The widths show the order only. Across 200 km, light in a fibre takes about a millisecond (my arithmetic), against a target of under 250 nanoseconds inside the rack. The numbers of accelerators (blue), racks and switches are made up for the picture. Source: [cluster_networking_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py).
+
 How the two inner tiers differ:
 
 - In a scale-up network, every accelerator reaches every other through a single switch hop. Broadcom lists a latency target under 250 nanoseconds.
@@ -84,6 +88,10 @@ The standard answer is a **Clos network**, also called a fat tree.
 - $(k/2)^2$ different shortest paths between servers in different pods.
 
 With 48-port switches that gives 27,648 servers.
+
+![Diagram: four pods, each with four servers, two leaf switches and two spine switches, under a row of four core switches. Four highlighted paths join a server in pod 1 to one in pod 4, each through a different core switch. A small table compares 4-port and 48-port switches](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/fat-tree.svg)
+
+Diagram: the smallest useful case, built from 20 identical switches (blue) with four cables each. Two servers in different pods are joined by four equally short paths (yellow), one through each core switch. The same pattern with 48-port switches joins 27,648 servers with 576 such paths. In the paper, leaf and spine switches are called edge and aggregation switches. Source: [cluster_networking_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py).
 
 ### Oversubscription
 
@@ -209,7 +217,11 @@ A server with 8 GPUs has 8 network cards, one per GPU. Each card and its GPU is 
 - The obvious wiring sends all 8 cards to the same one or two leaf switches. A leaf then serves few servers.
 - **Rail-optimised** wiring sends card 1 of every server to leaf group 1, card 2 of every server to leaf group 2, and so on.
 
-The effect:
+![Diagram: two servers of eight numbered network cards under a row of leaf switches and a row of spine switches, wired in two ways. With one leaf per server, the route from GPU 3 to GPU 3 climbs through a leaf, a spine and another leaf. With one leaf per rail, both cards numbered 3 join leaf 3](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/rail-wiring.svg)
+
+Diagram: the same servers, cards and switches, wired in two ways. With one leaf per server, data from GPU 3 to GPU 3 passes three switches (yellow). With one leaf per rail it passes one, because both cards numbered 3 join leaf 3. Only two servers are drawn; the dashed leaves serve others. The number of spine switches is made up. Source: [cluster_networking_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py).
+
+The effect of rail-optimised wiring:
 
 1. GPU 3 in one server reaches GPU 3 in any other server through a single leaf. No spine, no hashing.
 2. To reach a GPU on a different rail, data first hops inside the server over NVLink, which is faster than the network anyway.
@@ -260,6 +272,10 @@ Since 2024 the scale-up group has grown from one server to one rack.
 - Each compute tray also has 4 network cards for the scale-out network: 400 Gb/s on GB200, 800 Gb/s on GB300.
 
 All 72 GPUs sit in one NVLink group, so a model can be tensor-parallel across the whole rack. A SuperPOD scalable unit is now 8 racks, 576 GPUs.
+
+![Diagram: the front of a GB200 NVL72 rack from top to bottom, with 10 compute trays above and 8 below 9 NVLink switch trays, between power shelves. One compute tray is opened to show 4 GPUs, 2 CPUs and 4 network cards, with a link from each GPU to every switch tray](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/rack-scale-unit.svg)
+
+Diagram: the front of a GB200 NVL72 rack, with one of its 18 compute trays opened. Each GPU is joined to all nine switch trays (yellow), and every other tray is wired the same way. So any of the 72 GPUs reaches any other through a single switch. The real cables run down the back, and the two switches at the top only manage the rack. The order of the trays follows [NVIDIA's guide](https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html). Source: [cluster_networking_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py).
 
 **Vera Rubin NVL72** keeps the shape (72 GPUs, 18 compute trays, 9 switch trays) on NVLink 6, with eight network cards per tray, per its [reference architecture](https://docs.nvidia.com/dgx-superpod-reference-architecture-with-dgx-vera-rubin-nvl72.pdf).
 

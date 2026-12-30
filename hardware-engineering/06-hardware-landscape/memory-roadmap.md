@@ -50,6 +50,10 @@ Two things stand out.
 - **For a decade the pin count did not change.** Every gain from 2013 to 2023 came from driving the same 1,024 data pins faster, by nearly ten times.
 - **HBM4 is the first generation to widen the interface.** It doubles the pins, and the standard's speed per pin is actually lower than the fastest HBM3E.
 
+![Diagram: six rectangles for the HBM generations, each as wide as its data pins and as tall as its speed per pin. The first five have 1,024 pins and grow from 1 to about 9.6 Gb/s. HBM4 is twice as wide, with 2,048 pins at 8 Gb/s](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/pins-times-speed.svg)
+
+Diagram: each stack's bandwidth as an area: data pins across, speed per pin upwards, both to scale. For ten years the rectangles only grew taller. HBM4 (yellow) is the first to grow wider, so it carries about two thirds more than HBM3E at a lower speed per pin (my arithmetic). Speeds are the top figures in the table above. Source: [memory_roadmap_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/memory_roadmap_diagrams.py).
+
 ## HBM4: the generation shipping now
 
 The JEDEC standard, JESD270-4, was published in April 2025 ([JEDEC, 2025](https://www.jedec.org/news/pressreleases/jedec%C2%AE-and-industry-leaders-collaborate-release-jesd270-4-hbm4-standard-advancing)).
@@ -125,6 +129,10 @@ Adding layers is the obvious way to add capacity. Four limits push back. Unless 
 - **Heat has further to travel.** A taller stack has more power in the same footprint and a longer path to the cooler.
 - **More layers mean more ways to fail.** One bad joint can spoil a whole stack, so yield falls as height rises.
 
+![Diagram: two memory stacks side by side, 12 layers in 720 micrometres and 16 layers in 775, each on a base die and under a cooler, with vertical wires and an arrow for heat rising to the cooler. An enlarged view shows that the 16-layer die is 10% thinner and has half the gap below it](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/stack-height-limit.svg)
+
+Diagram: two stacks at one vertical scale. The new limit adds 55 µm for four more layers, so each die (yellow) must be about 10% thinner ([Semiconductor Engineering, 2026](https://semiengineering.com/issues-stack-up-with-more-hbm-layers/)) and each gap half as high ([Tom's Hardware, 2026](https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling)). Heat from the bottom crosses every layer to reach the cooler. The split between die, gap and base die is my estimate, and widths are not to scale. Source: [memory_roadmap_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/memory_roadmap_diagrams.py).
+
 ### How the dies are joined
 
 Today the layers are joined with **microbumps**, tiny solder balls, with a filler material between dies. The makers differ in how they apply the filler ([MLQ.ai, 2026](https://mlq.ai/academy/advanced-packaging-and-hbm-memory/hbm-stacking-mr-muf-tc-ncf-and-hybrid-bonding/), a teaching article that collects trade-press reports).
@@ -139,7 +147,11 @@ The planned successor is **hybrid bonding**: polished copper pads are pressed di
 - It conducts heat better, because fewer insulating layers sit between dies.
 - It is unforgiving. Every surface must be extremely flat and free of particles, and one failed interface can scrap the stack.
 
-As of the reports collected in that article, hybrid bonding had not entered mass production for HBM, and was expected at the earliest in part of the 16-layer HBM4E range.
+![Diagram: two dies joined in two ways. On the left, balls of solder 30 micrometres apart hold the dies apart and filler takes up the gap. On the right, copper pads under 18 micrometres apart touch, with no gap, so the pair is shorter](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/bump-or-bond.svg)
+
+Diagram: the joints between two dies, enlarged. Solder balls (yellow, left) hold the dies apart, and heat has to cross the filler. Copper pressed on copper (yellow, right) leaves no gap, so the pair is shorter and the joints can sit closer. The spacing across is to scale and comes from [Tom's Hardware, 2026](https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-says-hybrid-bonding-wont-be-ready-for-hbm4e-as-ai-memory-runs-into-a-775-micron-ceiling). Heights and shapes are not to scale. Source: [memory_roadmap_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/memory_roadmap_diagrams.py).
+
+As of the reports collected in the MLQ.ai article, hybrid bonding had not entered mass production for HBM, and was expected at the earliest in part of the 16-layer HBM4E range.
 
 ### Stacking memory on top of the processor
 

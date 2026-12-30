@@ -105,6 +105,10 @@ The platform also pairs GPUs with a different kind of chip for generation: racks
 
 ## What the pattern shows
 
+![Diagram: five lines on a logarithmic scale from the A100 in 2020 to Rubin in 2026. Compute in the narrowest format ends at 112.2 times, 16-bit compute at 12.8, memory bandwidth at 9.7, power at 4.5 and memory size at 3.6](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/six-years-of-growth.svg)
+
+Diagram: each quantity for one GPU, divided by its value for the A100. Compute in the narrowest format each chip supports (yellow) pulls far ahead of memory, because the format shrank from 16 bits to 8 and then 4. At a fixed 16 bits, compute grew only a little faster than memory bandwidth. All are published peaks, and equal steps up the axis multiply by the same amount. Source: [nvidia_gpu_generations_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/nvidia_gpu_generations_diagrams.py).
+
 ### Arithmetic grew through narrower numbers
 
 | Generation | Narrowest tensor-core format | Dense peak in that format |
@@ -136,6 +140,10 @@ Bandwidth went from 2 to 8 TB/s over three generations, then to about 20 with HB
 | 2027, planned | Kyber NVL144 rack | 144 |
 
 A rack of 72 GPUs on one fast network behaves, for [multi-GPU inference](../05-serving-systems/multi-gpu-inference.md) and [training](../04-training-systems/tensor-pipeline-and-expert-parallelism.md), like one very large machine.
+
+![Diagram: the front of a GB200 NVL72 rack from top to bottom, with 10 compute trays above and 8 below 9 NVLink switch trays, between power shelves. One compute tray is opened to show 4 GPUs, 2 CPUs and 4 network cards, with a link from each GPU to every switch tray](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/rack-scale-unit.svg)
+
+Diagram: the 2024 row of the table, seen from the front. The 72 GPUs (blue) sit in 18 compute trays, one of them opened on the right. Each GPU is joined to all nine switch trays (yellow), so any GPU reaches any other through a single switch. The Vera Rubin rack keeps this layout. [Cluster networking](cluster-networking.md#the-rack-as-the-scale-up-unit) covers both racks and the links between them. Source: [cluster_networking_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py).
 
 ### The cadence is now yearly
 

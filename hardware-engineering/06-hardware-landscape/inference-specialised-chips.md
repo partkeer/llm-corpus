@@ -34,6 +34,10 @@ Every chip has a **balance point**: its peak arithmetic rate divided by its memo
 
 So a GPU is built for a workload about a hundred times more arithmetic-heavy than single-user decoding. Batching hundreds of users closes the gap. An inference-specialised chip closes it from the other side, by raising bandwidth until the balance point sits where decoding actually is.
 
+![Diagram: a logarithmic axis of operations per byte. Decoding for 1 user sits at 2 and the H100 at about 300, 148 times apart. A batching arrow moves the work right to 148 users, and a faster memory arrow points left towards four chips with weights in on-chip SRAM, between 2.4 and 16. Rubin lies far to the right](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/balance-points.svg)
+
+Diagram: the balance point of six chips, with decoding for one user at 8 bits on the left. The gap to the H100 (yellow) can be closed by moving the work right or the chip left. The figures come from the worked example below. Each chip is shown at the precision quoted there, from 4 to 16 bits, and the Cerebras point is an upper estimate. Source: [inference_specialised_chips_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/inference_specialised_chips_diagrams.py).
+
 ## The main idea: weights in on-chip SRAM
 
 **SRAM** is the fast memory built from ordinary transistors on the processor itself. See [Memory technology](../01-compute-fundamentals/memory-technology.md).
@@ -49,6 +53,10 @@ Everything else follows from that trade. The designs differ in how they get enou
 | Many small chips | Link hundreds in a rack | Groq, now NVIDIA |
 | Tiers of memory | Small fast memory backed by larger slow memory | SambaNova, d-Matrix |
 | Fix the model in silicon | Store weights in the chip's wiring | Taalas |
+
+![Diagram: five side views that show where the weights sit. Beside the processor in an H100, 80 GB at 3.35 TB/s. Between the cores of a wafer, 44 GB at 21,000 TB/s. In 256 linked chips, 128 GB at 150 TB/s per chip. In two tiers, 2 GB at 150 TB/s and 256 GB at 0.4 TB/s. In the wiring, one 8B model](../../visuals/diagrams/hardware-engineering/06-hardware-landscape/where-weights-sit.svg)
+
+Diagram: five designs seen from the side, not to scale, with the weights in yellow. The closer they sit to the arithmetic, the faster they are read and the fewer fit on one chip. Only 8 of the 256 linked chips are drawn. The other parts of each chip are left out. The sources of this note give no reading speed for weights fixed in the wiring. Source: [inference_specialised_chips_diagrams.py](../../visuals/src/hardware-engineering/06-hardware-landscape/inference_specialised_chips_diagrams.py).
 
 ## Wafer-scale: one very large chip
 
