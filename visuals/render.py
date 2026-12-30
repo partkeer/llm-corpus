@@ -18,12 +18,14 @@ kept, so the repository never fills up with Manim's media files.
 import argparse
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.dont_write_bytecode = True                  # leave no __pycache__ folders among the sources
+from common.palette import BG                   # the same background as the scenes and the diagrams
 
 ROOT = Path(__file__).resolve().parent          # the visuals/ folder
 MANIFEST = ROOT / "manifest.json"
@@ -31,12 +33,6 @@ MANIFEST = ROOT / "manifest.json"
 GIF_WIDTH = 800        # pixels; 16:9, so 800 x 450
 GIF_FPS = 20           # 20 fps is exactly 5 hundredths of a second per frame, which GIF can store
 RENDER_SCALE = 2       # render at twice the GIF size, then downscale for sharper text
-
-
-def background_colour():
-    """Read the BG colour from common/style.py so the two files cannot drift apart."""
-    match = re.search(r'^BG\s*=\s*"#([0-9A-Fa-f]{6})"', (ROOT / "common" / "style.py").read_text(), re.M)
-    return match.group(1)
 
 
 def run(cmd, **kw):
@@ -60,7 +56,7 @@ def render(entry, draft=False, keep_mp4=False):
         mov = next(Path(tmp).rglob("scene.mov"))
 
         gif.parent.mkdir(parents=True, exist_ok=True)
-        backdrop = f"color=c=0x{background_colour()}:s={width}x{height}:r={GIF_FPS}"
+        backdrop = f"color=c=0x{BG.lstrip('#')}:s={width}x{height}:r={GIF_FPS}"
         filters = (f"[0][1]overlay=shortest=1,fps={GIF_FPS},scale={GIF_WIDTH}:-1:flags=lanczos,split[a][b];"
                    "[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle")
         run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", backdrop, "-i", str(mov),

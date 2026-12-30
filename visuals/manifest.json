@@ -648,5 +648,2445 @@
       "note": "theory/08-safety/jailbreaks-and-prompt-injection.md",
       "status": "done"
     }
+  ],
+  "diagrams": [
+    {
+      "number": "DT1",
+      "id": "one-sentence-three-splits",
+      "kind": "strip",
+      "tier": 3,
+      "source": "src/theory/01-foundations/tokenisation_diagrams.py",
+      "output": "diagrams/theory/01-foundations/one-sentence-three-splits.svg",
+      "note": "theory/01-foundations/tokenisation.md",
+      "heading": "The three options",
+      "status": "done"
+    },
+    {
+      "number": "DT2",
+      "id": "cross-entropy-split",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/01-foundations/probability_essentials_diagrams.py",
+      "output": "diagrams/theory/01-foundations/cross-entropy-split.svg",
+      "note": "theory/01-foundations/probability-essentials.md",
+      "heading": "Step 5: cross-entropy and KL divergence",
+      "status": "done"
+    },
+    {
+      "number": "DT3",
+      "id": "surprise-curve",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/01-foundations/language_modelling_objective_diagrams.py",
+      "output": "diagrams/theory/01-foundations/surprise-curve.svg",
+      "note": "theory/01-foundations/language-modelling-objective.md",
+      "heading": "Cross-entropy loss, with numbers",
+      "status": "done"
+    },
+    {
+      "number": "DT4",
+      "id": "teacher-forcing",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/01-foundations/language_modelling_objective_diagrams.py",
+      "output": "diagrams/theory/01-foundations/teacher-forcing.svg",
+      "note": "theory/01-foundations/language-modelling-objective.md",
+      "heading": "Teacher forcing",
+      "also_in": [
+        {
+          "note": "theory/04-generation/autoregressive-generation-loop.md",
+          "heading": "Training and generation are different procedures"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT5",
+      "id": "softmax-bottleneck",
+      "kind": "grid",
+      "tier": 3,
+      "source": "src/theory/01-foundations/embeddings_and_unembedding_diagrams.py",
+      "output": "diagrams/theory/01-foundations/softmax-bottleneck.svg",
+      "note": "theory/01-foundations/embeddings-and-unembedding.md",
+      "heading": "The width limit: the softmax bottleneck",
+      "status": "done"
+    },
+    {
+      "number": "DT6",
+      "id": "logit-lens",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/01-foundations/embeddings_and_unembedding_diagrams.py",
+      "output": "diagrams/theory/01-foundations/logit-lens.svg",
+      "note": "theory/01-foundations/embeddings-and-unembedding.md",
+      "heading": "Reading the model's mind: the logit lens",
+      "status": "done"
+    },
+    {
+      "number": "DT7",
+      "id": "how-history-is-kept",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/01-foundations/before_transformers_diagrams.py",
+      "output": "diagrams/theory/01-foundations/how-history-is-kept.svg",
+      "note": "theory/01-foundations/before-transformers.md",
+      "heading": "The task has not changed",
+      "status": "done"
+    },
+    {
+      "number": "DT8",
+      "id": "lstm-memory-lane",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/01-foundations/before_transformers_diagrams.py",
+      "output": "diagrams/theory/01-foundations/lstm-memory-lane.svg",
+      "note": "theory/01-foundations/before-transformers.md",
+      "heading": "The LSTM: a protected memory lane",
+      "status": "done"
+    },
+    {
+      "number": "DT9",
+      "id": "decoder-only-transformer",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/transformer_overview_diagrams.py",
+      "output": "diagrams/theory/02-architecture/decoder-only-transformer.svg",
+      "note": "theory/02-architecture/transformer-overview.md",
+      "heading": "The big picture",
+      "status": "done"
+    },
+    {
+      "number": "DT10",
+      "id": "multi-head-split-join",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/self_attention_diagrams.py",
+      "output": "diagrams/theory/02-architecture/multi-head-split-join.svg",
+      "note": "theory/02-architecture/self-attention.md",
+      "heading": "Multi-head attention",
+      "status": "done"
+    },
+    {
+      "number": "DT11",
+      "id": "mha-gqa-mqa",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/self_attention_diagrams.py",
+      "output": "diagrams/theory/02-architecture/mha-gqa-mqa.svg",
+      "note": "theory/02-architecture/self-attention.md",
+      "heading": "Sharing keys and values across heads: MQA and GQA",
+      "also_in": [
+        {
+          "note": "theory/02-architecture/long-context-attention-variants.md",
+          "heading": "Sharing keys and values across heads"
+        },
+        {
+          "note": "hardware-engineering/02-inference-optimisation/kv-caching.md",
+          "heading": "Ways to shrink or manage the cache"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT12",
+      "id": "where-position-enters",
+      "kind": "flow",
+      "tier": 3,
+      "source": "src/theory/02-architecture/positional_encoding_diagrams.py",
+      "output": "diagrams/theory/02-architecture/where-position-enters.svg",
+      "note": "theory/02-architecture/positional-encoding.md",
+      "heading": "Two families",
+      "status": "done"
+    },
+    {
+      "number": "DT13",
+      "id": "alibi-penalty",
+      "kind": "grid",
+      "tier": 2,
+      "source": "src/theory/02-architecture/positional_encoding_diagrams.py",
+      "output": "diagrams/theory/02-architecture/alibi-penalty.svg",
+      "note": "theory/02-architecture/positional-encoding.md",
+      "heading": "Method 4: ALiBi (attention with linear biases)",
+      "status": "done"
+    },
+    {
+      "number": "DT14",
+      "id": "layernorm-vs-batchnorm",
+      "kind": "grid",
+      "tier": 2,
+      "source": "src/theory/02-architecture/normalisation_and_residuals_diagrams.py",
+      "output": "diagrams/theory/02-architecture/layernorm-vs-batchnorm.svg",
+      "note": "theory/02-architecture/normalisation-and-residuals.md",
+      "heading": "LayerNorm",
+      "status": "done"
+    },
+    {
+      "number": "DT15",
+      "id": "pre-norm-vs-post-norm",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/normalisation_and_residuals_diagrams.py",
+      "output": "diagrams/theory/02-architecture/pre-norm-vs-post-norm.svg",
+      "note": "theory/02-architecture/normalisation-and-residuals.md",
+      "heading": "Where to put the normalisation: pre-norm vs post-norm",
+      "status": "done"
+    },
+    {
+      "number": "DT16",
+      "id": "activation-curves",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/02-architecture/feed_forward_and_activations_diagrams.py",
+      "output": "diagrams/theory/02-architecture/activation-curves.svg",
+      "note": "theory/02-architecture/feed-forward-and-activations.md",
+      "heading": "Values side by side",
+      "status": "done"
+    },
+    {
+      "number": "DT17",
+      "id": "swiglu-two-branches",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/02-architecture/feed_forward_and_activations_diagrams.py",
+      "output": "diagrams/theory/02-architecture/swiglu-two-branches.svg",
+      "note": "theory/02-architecture/feed-forward-and-activations.md",
+      "heading": "The gated design: SwiGLU",
+      "status": "done"
+    },
+    {
+      "number": "DT18",
+      "id": "three-transformer-shapes",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/encoder_decoder_models_diagrams.py",
+      "output": "diagrams/theory/02-architecture/three-transformer-shapes.svg",
+      "note": "theory/02-architecture/encoder-decoder-models.md",
+      "heading": "The original: encoder-decoder",
+      "status": "done"
+    },
+    {
+      "number": "DT19",
+      "id": "total-vs-active",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/02-architecture/mixture_of_experts_diagrams.py",
+      "output": "diagrams/theory/02-architecture/total-vs-active.svg",
+      "note": "theory/02-architecture/mixture-of-experts.md",
+      "heading": "Total versus active parameters",
+      "status": "done"
+    },
+    {
+      "number": "DT20",
+      "id": "expert-capacity",
+      "kind": "bars",
+      "tier": 3,
+      "source": "src/theory/02-architecture/mixture_of_experts_diagrams.py",
+      "output": "diagrams/theory/02-architecture/expert-capacity.svg",
+      "note": "theory/02-architecture/mixture-of-experts.md",
+      "heading": "Capacity and dropped tokens",
+      "status": "done"
+    },
+    {
+      "number": "DT21",
+      "id": "attention-pattern-gallery",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/theory/02-architecture/long_context_attention_variants_diagrams.py",
+      "output": "diagrams/theory/02-architecture/attention-pattern-gallery.svg",
+      "note": "theory/02-architecture/long-context-attention-variants.md",
+      "heading": "Move 2: selected attention (sparse patterns)",
+      "status": "done"
+    },
+    {
+      "number": "DT22",
+      "id": "latent-cache",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/02-architecture/long_context_attention_variants_diagrams.py",
+      "output": "diagrams/theory/02-architecture/latent-cache.svg",
+      "note": "theory/02-architecture/long-context-attention-variants.md",
+      "heading": "Multi-head latent attention (MLA)",
+      "status": "done"
+    },
+    {
+      "number": "DT23",
+      "id": "pairs-against-length",
+      "kind": "plot",
+      "tier": 3,
+      "source": "src/theory/02-architecture/long_context_attention_variants_diagrams.py",
+      "output": "diagrams/theory/02-architecture/pairs-against-length.svg",
+      "note": "theory/02-architecture/long-context-attention-variants.md",
+      "heading": "The numbers",
+      "status": "done"
+    },
+    {
+      "number": "DT24",
+      "id": "three-length-limits",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/02-architecture/context_window_behaviour_diagrams.py",
+      "output": "diagrams/theory/02-architecture/three-length-limits.svg",
+      "note": "theory/02-architecture/context-window-behaviour.md",
+      "heading": "Three different limits",
+      "status": "done"
+    },
+    {
+      "number": "DT25",
+      "id": "lost-in-the-middle",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/02-architecture/context_window_behaviour_diagrams.py",
+      "output": "diagrams/theory/02-architecture/lost-in-the-middle.svg",
+      "note": "theory/02-architecture/context-window-behaviour.md",
+      "heading": "Lost in the middle",
+      "status": "done"
+    },
+    {
+      "number": "DT26",
+      "id": "position-interpolation",
+      "kind": "strip",
+      "tier": 3,
+      "source": "src/theory/02-architecture/context_window_behaviour_diagrams.py",
+      "output": "diagrams/theory/02-architecture/position-interpolation.svg",
+      "note": "theory/02-architecture/context-window-behaviour.md",
+      "heading": "Going beyond the trained length",
+      "status": "done"
+    },
+    {
+      "number": "DT27",
+      "id": "diffusion-canvas-mask",
+      "kind": "grid",
+      "tier": 3,
+      "source": "src/theory/02-architecture/alternative_sequence_models_diagrams.py",
+      "output": "diagrams/theory/02-architecture/diffusion-canvas-mask.svg",
+      "note": "theory/02-architecture/alternative-sequence-models.md",
+      "heading": "DiffusionGemma as a worked example",
+      "status": "done"
+    },
+    {
+      "number": "DT28",
+      "id": "fixed-state-capacity",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/02-architecture/alternative_sequence_models_diagrams.py",
+      "output": "diagrams/theory/02-architecture/fixed-state-capacity.svg",
+      "note": "theory/02-architecture/alternative-sequence-models.md",
+      "heading": "Seeing it in numbers",
+      "status": "done"
+    },
+    {
+      "number": "DT29",
+      "id": "three-vision-connectors",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/multimodal_architectures_diagrams.py",
+      "output": "diagrams/theory/02-architecture/three-vision-connectors.svg",
+      "note": "theory/02-architecture/multimodal-architectures.md",
+      "heading": "Three ways to connect vision to an LLM",
+      "status": "done"
+    },
+    {
+      "number": "DT30",
+      "id": "vq-codebook",
+      "kind": "grid",
+      "tier": 3,
+      "source": "src/theory/02-architecture/multimodal_architectures_diagrams.py",
+      "output": "diagrams/theory/02-architecture/vq-codebook.svg",
+      "note": "theory/02-architecture/multimodal-architectures.md",
+      "heading": "Vector quantisation",
+      "status": "done"
+    },
+    {
+      "number": "DT31",
+      "id": "three-routes-for-pixels",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/02-architecture/multimodal_architectures_diagrams.py",
+      "output": "diagrams/theory/02-architecture/three-routes-for-pixels.svg",
+      "note": "theory/02-architecture/multimodal-architectures.md",
+      "heading": "What \"early fusion\" means now",
+      "status": "done"
+    },
+    {
+      "number": "DT32",
+      "id": "layer-stripes",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/theory/02-architecture/model_anatomy_case_studies_diagrams.py",
+      "output": "diagrams/theory/02-architecture/layer-stripes.svg",
+      "note": "theory/02-architecture/model-anatomy-case-studies.md",
+      "heading": "Case 5: the 2026 long-context designs",
+      "also_in": [
+        {
+          "note": "theory/02-architecture/long-context-attention-variants.md",
+          "heading": "Where it is used"
+        },
+        {
+          "note": "theory/02-architecture/alternative-sequence-models.md",
+          "heading": "Hybrids: mostly recurrent, some attention"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT33",
+      "id": "where-parameters-sit",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/theory/02-architecture/model_anatomy_case_studies_diagrams.py",
+      "output": "diagrams/theory/02-architecture/where-parameters-sit.svg",
+      "note": "theory/02-architecture/model-anatomy-case-studies.md",
+      "heading": "Counting parameters from a config",
+      "status": "done"
+    },
+    {
+      "number": "DT34",
+      "id": "block-line-up",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/02-architecture/model_anatomy_case_studies_diagrams.py",
+      "output": "diagrams/theory/02-architecture/block-line-up.svg",
+      "note": "theory/02-architecture/model-anatomy-case-studies.md",
+      "heading": "What has converged and what has not",
+      "also_in": [
+        {
+          "note": "theory/02-architecture/transformer-overview.md",
+          "heading": "From the 2017 design to today's models"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT35",
+      "id": "refinedweb-funnel",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/theory/03-training/pretraining_data_pipeline_diagrams.py",
+      "output": "diagrams/theory/03-training/refinedweb-funnel.svg",
+      "note": "theory/03-training/pretraining-data-pipeline.md",
+      "heading": "How much gets thrown away",
+      "status": "done"
+    },
+    {
+      "number": "DT36",
+      "id": "minhash-buckets",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/03-training/pretraining_data_pipeline_diagrams.py",
+      "output": "diagrams/theory/03-training/minhash-buckets.svg",
+      "note": "theory/03-training/pretraining-data-pipeline.md",
+      "heading": "Near-duplicate detection in detail",
+      "status": "done"
+    },
+    {
+      "number": "DT37",
+      "id": "forward-and-reverse-mode",
+      "kind": "flow",
+      "tier": 3,
+      "source": "src/theory/03-training/backpropagation_diagrams.py",
+      "output": "diagrams/theory/03-training/forward-and-reverse-mode.svg",
+      "note": "theory/03-training/backpropagation.md",
+      "heading": "Forward mode against reverse mode",
+      "status": "done"
+    },
+    {
+      "number": "DT38",
+      "id": "activation-memory",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/03-training/backpropagation_diagrams.py",
+      "output": "diagrams/theory/03-training/activation-memory.svg",
+      "note": "theory/03-training/backpropagation.md",
+      "heading": "Why training needs so much memory",
+      "status": "done"
+    },
+    {
+      "number": "DT39",
+      "id": "warmup-and-cosine",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/03-training/optimisers_and_schedules_diagrams.py",
+      "output": "diagrams/theory/03-training/warmup-and-cosine.svg",
+      "note": "theory/03-training/optimisers-and-schedules.md",
+      "heading": "The learning-rate schedule",
+      "status": "done"
+    },
+    {
+      "number": "DT40",
+      "id": "gradient-clipping",
+      "kind": "map",
+      "tier": 3,
+      "source": "src/theory/03-training/optimisers_and_schedules_diagrams.py",
+      "output": "diagrams/theory/03-training/gradient-clipping.svg",
+      "note": "theory/03-training/optimisers-and-schedules.md",
+      "heading": "Gradient clipping",
+      "status": "done"
+    },
+    {
+      "number": "DT41",
+      "id": "power-law-straight-line",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/03-training/scaling_laws_diagrams.py",
+      "output": "diagrams/theory/03-training/power-law-straight-line.svg",
+      "note": "theory/03-training/scaling-laws.md",
+      "heading": "What a power law looks like",
+      "status": "done"
+    },
+    {
+      "number": "DT42",
+      "id": "tokens-per-parameter",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/03-training/scaling_laws_diagrams.py",
+      "output": "diagrams/theory/03-training/tokens-per-parameter.svg",
+      "note": "theory/03-training/scaling-laws.md",
+      "heading": "What practice looks like since",
+      "status": "done"
+    },
+    {
+      "number": "DT43",
+      "id": "where-peft-attaches",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/03-training/fine_tuning_and_peft_diagrams.py",
+      "output": "diagrams/theory/03-training/where-peft-attaches.svg",
+      "note": "theory/03-training/fine-tuning-and-peft.md",
+      "heading": "The parameter-efficient idea",
+      "status": "done"
+    },
+    {
+      "number": "DT44",
+      "id": "template-and-loss-mask",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/theory/03-training/instruction_tuning_and_chat_templates_diagrams.py",
+      "output": "diagrams/theory/03-training/template-and-loss-mask.svg",
+      "note": "theory/03-training/instruction-tuning-and-chat-templates.md",
+      "heading": "How the training loss is applied",
+      "status": "done"
+    },
+    {
+      "number": "DT45",
+      "id": "rlhf-and-dpo",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/03-training/preference_and_alignment_tuning_diagrams.py",
+      "output": "diagrams/theory/03-training/rlhf-and-dpo.svg",
+      "note": "theory/03-training/preference-and-alignment-tuning.md",
+      "heading": "RLHF: the three-step recipe",
+      "status": "done"
+    },
+    {
+      "number": "DT46",
+      "id": "r1-training-stages",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/03-training/reinforcement_learning_for_reasoning_diagrams.py",
+      "output": "diagrams/theory/03-training/r1-training-stages.svg",
+      "note": "theory/03-training/reinforcement-learning-for-reasoning.md",
+      "heading": "From R1-Zero to a usable model",
+      "status": "done"
+    },
+    {
+      "number": "DT47",
+      "id": "teacher-and-student",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/03-training/distillation_and_synthetic_data_diagrams.py",
+      "output": "diagrams/theory/03-training/teacher-and-student.svg",
+      "note": "theory/03-training/distillation-and-synthetic-data.md",
+      "heading": "The training recipe",
+      "status": "done"
+    },
+    {
+      "number": "DT48",
+      "id": "model-collapse",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/03-training/distillation_and_synthetic_data_diagrams.py",
+      "output": "diagrams/theory/03-training/model-collapse.svg",
+      "note": "theory/03-training/distillation-and-synthetic-data.md",
+      "heading": "The hazard: model collapse",
+      "status": "done"
+    },
+    {
+      "number": "DT49",
+      "id": "weight-space-paths",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/theory/03-training/catastrophic_forgetting_diagrams.py",
+      "output": "diagrams/theory/03-training/weight-space-paths.svg",
+      "note": "theory/03-training/catastrophic-forgetting.md",
+      "heading": "How to reduce it",
+      "status": "done"
+    },
+    {
+      "number": "DT50",
+      "id": "alignment-and-uniformity",
+      "kind": "map",
+      "tier": 3,
+      "source": "src/theory/03-training/embedding_model_training_diagrams.py",
+      "output": "diagrams/theory/03-training/alignment-and-uniformity.svg",
+      "note": "theory/03-training/embedding-model-training.md",
+      "heading": "What good embeddings look like",
+      "status": "done"
+    },
+    {
+      "number": "DT51",
+      "id": "matryoshka-prefixes",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/theory/03-training/embedding_model_training_diagrams.py",
+      "output": "diagrams/theory/03-training/matryoshka-prefixes.svg",
+      "note": "theory/03-training/embedding-model-training.md",
+      "heading": "Matryoshka embeddings: one vector, many sizes",
+      "status": "done"
+    },
+    {
+      "number": "DT52",
+      "id": "beam-search-tree",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/04-generation/decoding_and_sampling_diagrams.py",
+      "output": "diagrams/theory/04-generation/beam-search-tree.svg",
+      "note": "theory/04-generation/decoding-and-sampling.md",
+      "heading": "Strategy 2: beam search",
+      "status": "done"
+    },
+    {
+      "number": "DT53",
+      "id": "reliability-diagram",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/04-generation/logprobs_calibration_and_uncertainty_diagrams.py",
+      "output": "diagrams/theory/04-generation/reliability-diagram.svg",
+      "note": "theory/04-generation/logprobs-calibration-and-uncertainty.md",
+      "heading": "Measuring it",
+      "status": "done"
+    },
+    {
+      "number": "DT54",
+      "id": "semantic-entropy",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/theory/04-generation/logprobs_calibration_and_uncertainty_diagrams.py",
+      "output": "diagrams/theory/04-generation/semantic-entropy.svg",
+      "note": "theory/04-generation/logprobs-calibration-and-uncertainty.md",
+      "heading": "Semantic entropy",
+      "status": "done"
+    },
+    {
+      "number": "DT55",
+      "id": "mask-distortion",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/04-generation/structured_output_and_constrained_decoding_diagrams.py",
+      "output": "diagrams/theory/04-generation/mask-distortion.svg",
+      "note": "theory/04-generation/structured-output-and-constrained-decoding.md",
+      "heading": "A subtler cost: the mask distorts probabilities",
+      "status": "done"
+    },
+    {
+      "number": "DT56",
+      "id": "serial-and-parallel",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/04-generation/reasoning_models_and_test_time_compute_diagrams.py",
+      "output": "diagrams/theory/04-generation/serial-and-parallel.svg",
+      "note": "theory/04-generation/reasoning-models-and-test-time-compute.md",
+      "heading": "Serial and parallel compute",
+      "status": "done"
+    },
+    {
+      "number": "DT57",
+      "id": "where-learning-lives",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/05-capabilities/in_context_learning_and_prompting_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/where-learning-lives.svg",
+      "note": "theory/05-capabilities/in-context-learning-and-prompting.md",
+      "heading": "Where the \"learning\" lives",
+      "status": "done"
+    },
+    {
+      "number": "DT58",
+      "id": "error-against-examples",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/05-capabilities/in_context_learning_and_prompting_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/error-against-examples.svg",
+      "note": "theory/05-capabilities/in-context-learning-and-prompting.md",
+      "heading": "In code",
+      "status": "done"
+    },
+    {
+      "number": "DT59",
+      "id": "bm25-saturation",
+      "kind": "plot",
+      "tier": 3,
+      "source": "src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/bm25-saturation.svg",
+      "note": "theory/05-capabilities/retrieval-augmented-generation.md",
+      "heading": "Sparse retrieval (BM25)",
+      "status": "done"
+    },
+    {
+      "number": "DT60",
+      "id": "rank-fusion",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/rank-fusion.svg",
+      "note": "theory/05-capabilities/retrieval-augmented-generation.md",
+      "heading": "Hybrid search and reciprocal rank fusion",
+      "status": "done"
+    },
+    {
+      "number": "DT61",
+      "id": "ivf-and-hnsw",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/ivf-and-hnsw.svg",
+      "note": "theory/05-capabilities/retrieval-augmented-generation.md",
+      "heading": "Vector search at scale",
+      "status": "done"
+    },
+    {
+      "number": "DT62",
+      "id": "encoders-compared",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/encoders-compared.svg",
+      "note": "theory/05-capabilities/retrieval-augmented-generation.md",
+      "heading": "Reranking",
+      "also_in": [
+        {
+          "note": "theory/03-training/embedding-model-training.md",
+          "heading": "The architecture: one encoder, used twice"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT63",
+      "id": "seven-failure-points",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/seven-failure-points.svg",
+      "note": "theory/05-capabilities/retrieval-augmented-generation.md",
+      "heading": "Evaluating a RAG system",
+      "status": "done"
+    },
+    {
+      "number": "DT64",
+      "id": "mcp-participants",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/05-capabilities/tool_use_and_function_calling_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/mcp-participants.svg",
+      "note": "theory/05-capabilities/tool-use-and-function-calling.md",
+      "heading": "The Model Context Protocol (MCP)",
+      "status": "done"
+    },
+    {
+      "number": "DT65",
+      "id": "four-context-moves",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/05-capabilities/context_engineering_and_memory_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/four-context-moves.svg",
+      "note": "theory/05-capabilities/context-engineering-and-memory.md",
+      "heading": "Four moves",
+      "status": "done"
+    },
+    {
+      "number": "DT66",
+      "id": "known-entity-switch",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/05-capabilities/hallucination_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/known-entity-switch.svg",
+      "note": "theory/05-capabilities/hallucination.md",
+      "heading": "What happens inside the model",
+      "status": "done"
+    },
+    {
+      "number": "DT67",
+      "id": "guess-or-abstain",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/05-capabilities/hallucination_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/guess-or-abstain.svg",
+      "note": "theory/05-capabilities/hallucination.md",
+      "heading": "Two of these ideas in code",
+      "status": "done"
+    },
+    {
+      "number": "DT68",
+      "id": "fill-in-the-middle",
+      "kind": "strip",
+      "tier": 3,
+      "source": "src/theory/05-capabilities/code_generation_and_coding_agents_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/fill-in-the-middle.svg",
+      "note": "theory/05-capabilities/code-generation-and-coding-agents.md",
+      "heading": "Completion",
+      "status": "done"
+    },
+    {
+      "number": "DT69",
+      "id": "agent-harness",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/05-capabilities/code_generation_and_coding_agents_diagrams.py",
+      "output": "diagrams/theory/05-capabilities/agent-harness.svg",
+      "note": "theory/05-capabilities/code-generation-and-coding-agents.md",
+      "heading": "Harness or model?",
+      "status": "done"
+    },
+    {
+      "number": "DT70",
+      "id": "paths-through-the-model",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/06-interpretability/residual_stream_and_circuits_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/paths-through-the-model.svg",
+      "note": "theory/06-interpretability/residual-stream-and-circuits.md",
+      "heading": "Paths through the model",
+      "status": "done"
+    },
+    {
+      "number": "DT71",
+      "id": "qk-and-ov",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/06-interpretability/residual_stream_and_circuits_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/qk-and-ov.svg",
+      "note": "theory/06-interpretability/residual-stream-and-circuits.md",
+      "heading": "Inside one attention head: QK and OV",
+      "status": "done"
+    },
+    {
+      "number": "DT72",
+      "id": "three-compositions",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/residual_stream_and_circuits_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/three-compositions.svg",
+      "note": "theory/06-interpretability/residual-stream-and-circuits.md",
+      "heading": "Three ways heads compose",
+      "status": "done"
+    },
+    {
+      "number": "DT73",
+      "id": "sparse-autoencoder",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/superposition_and_sparse_autoencoders_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/sparse-autoencoder.svg",
+      "note": "theory/06-interpretability/superposition-and-sparse-autoencoders.md",
+      "heading": "The architecture",
+      "status": "done"
+    },
+    {
+      "number": "DT74",
+      "id": "rebuilt-but-not-found",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/theory/06-interpretability/superposition_and_sparse_autoencoders_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/rebuilt-but-not-found.svg",
+      "note": "theory/06-interpretability/superposition-and-sparse-autoencoders.md",
+      "heading": "A sparse autoencoder on a toy problem",
+      "status": "done"
+    },
+    {
+      "number": "DT75",
+      "id": "denoising-and-noising",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/probing_patching_and_steering_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/denoising-and-noising.svg",
+      "note": "theory/06-interpretability/probing-patching-and-steering.md",
+      "heading": "Two directions, two meanings",
+      "status": "done"
+    },
+    {
+      "number": "DT76",
+      "id": "steering-vector",
+      "kind": "map",
+      "tier": 3,
+      "source": "src/theory/06-interpretability/probing_patching_and_steering_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/steering-vector.svg",
+      "note": "theory/06-interpretability/probing-patching-and-steering.md",
+      "heading": "The method",
+      "status": "done"
+    },
+    {
+      "number": "DT77",
+      "id": "represented-is-not-used",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/probing_patching_and_steering_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/represented-is-not-used.svg",
+      "note": "theory/06-interpretability/probing-patching-and-steering.md",
+      "heading": "All three on one small network",
+      "status": "done"
+    },
+    {
+      "number": "DT78",
+      "id": "ioi-circuit",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/attention_head_roles_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/ioi-circuit.svg",
+      "note": "theory/06-interpretability/attention-head-roles.md",
+      "heading": "Heads that regulate other heads",
+      "also_in": [
+        {
+          "note": "theory/06-interpretability/residual-stream-and-circuits.md",
+          "heading": "Indirect object identification (IOI)"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT79",
+      "id": "head-pattern-thumbnails",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/attention_head_roles_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/head-pattern-thumbnails.svg",
+      "note": "theory/06-interpretability/attention-head-roles.md",
+      "heading": "Worked example: scoring six heads",
+      "status": "done"
+    },
+    {
+      "number": "DT80",
+      "id": "replacement-layers",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/06-interpretability/attribution_graphs_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/replacement-layers.svg",
+      "note": "theory/06-interpretability/attribution-graphs.md",
+      "heading": "Why cross-layer",
+      "status": "done"
+    },
+    {
+      "number": "DT81",
+      "id": "local-replacement-model",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/06-interpretability/attribution_graphs_diagrams.py",
+      "output": "diagrams/theory/06-interpretability/local-replacement-model.svg",
+      "note": "theory/06-interpretability/attribution-graphs.md",
+      "heading": "Step 2: making one prompt linear",
+      "status": "done"
+    },
+    {
+      "number": "DT82",
+      "id": "one-loss-many-units",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/07-evaluation/intrinsic_metrics_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/one-loss-many-units.svg",
+      "note": "theory/07-evaluation/intrinsic-metrics.md",
+      "heading": "One quantity, many units",
+      "status": "done"
+    },
+    {
+      "number": "DT83",
+      "id": "windows-and-stride",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/theory/07-evaluation/intrinsic_metrics_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/windows-and-stride.svg",
+      "note": "theory/07-evaluation/intrinsic-metrics.md",
+      "heading": "Context windows and stride",
+      "status": "done"
+    },
+    {
+      "number": "DT84",
+      "id": "wrong-keys-ceiling",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/07-evaluation/benchmarks_and_their_failure_modes_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/wrong-keys-ceiling.svg",
+      "note": "theory/07-evaluation/benchmarks-and-their-failure-modes.md",
+      "heading": "Failure mode 3: wrong answer keys and broken tasks",
+      "status": "done"
+    },
+    {
+      "number": "DT85",
+      "id": "score-intervals",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/07-evaluation/benchmarks_and_their_failure_modes_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/score-intervals.svg",
+      "note": "theory/07-evaluation/benchmarks-and-their-failure-modes.md",
+      "heading": "Failure mode 5: too few questions",
+      "status": "done"
+    },
+    {
+      "number": "DT86",
+      "id": "ratings-and-order",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/ratings-and-order.svg",
+      "note": "theory/07-evaluation/human-and-model-graded-evaluation.md",
+      "heading": "From votes to ratings",
+      "status": "done"
+    },
+    {
+      "number": "DT87",
+      "id": "judge-position-bias",
+      "kind": "bars",
+      "tier": 3,
+      "source": "src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/judge-position-bias.svg",
+      "note": "theory/07-evaluation/human-and-model-graded-evaluation.md",
+      "heading": "Known biases",
+      "status": "done"
+    },
+    {
+      "number": "DT88",
+      "id": "agreement-against-kappa",
+      "kind": "grid",
+      "tier": 2,
+      "source": "src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/agreement-against-kappa.svg",
+      "note": "theory/07-evaluation/human-and-model-graded-evaluation.md",
+      "heading": "Agreement is not enough",
+      "status": "done"
+    },
+    {
+      "number": "DT89",
+      "id": "judge-plus-humans",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/07-evaluation/human_and_model_graded_evaluation_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/judge-plus-humans.svg",
+      "note": "theory/07-evaluation/human-and-model-graded-evaluation.md",
+      "heading": "Combining a judge with a few human labels",
+      "status": "done"
+    },
+    {
+      "number": "DT90",
+      "id": "retrieval-by-answer",
+      "kind": "grid",
+      "tier": 3,
+      "source": "src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/retrieval-by-answer.svg",
+      "note": "theory/07-evaluation/evaluating-rag-and-agents.md",
+      "heading": "Measure the stages separately",
+      "status": "done"
+    },
+    {
+      "number": "DT91",
+      "id": "three-answer-checks",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/three-answer-checks.svg",
+      "note": "theory/07-evaluation/evaluating-rag-and-agents.md",
+      "heading": "Faithful, correct and relevant are three different things",
+      "status": "done"
+    },
+    {
+      "number": "DT92",
+      "id": "any-against-all",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/any-against-all.svg",
+      "note": "theory/07-evaluation/evaluating-rag-and-agents.md",
+      "heading": "Reliability: one success is not enough",
+      "status": "done"
+    },
+    {
+      "number": "DT93",
+      "id": "accuracy-against-cost",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/07-evaluation/evaluating_rag_and_agents_diagrams.py",
+      "output": "diagrams/theory/07-evaluation/accuracy-against-cost.svg",
+      "note": "theory/07-evaluation/evaluating-rag-and-agents.md",
+      "heading": "Cost",
+      "status": "done"
+    },
+    {
+      "number": "DT94",
+      "id": "jailbreak-or-injection",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py",
+      "output": "diagrams/theory/08-safety/jailbreak-or-injection.svg",
+      "note": "theory/08-safety/jailbreaks-and-prompt-injection.md",
+      "heading": "Two problems that are often confused",
+      "status": "done"
+    },
+    {
+      "number": "DT95",
+      "id": "retries-at-scale",
+      "kind": "plot",
+      "tier": 3,
+      "source": "src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py",
+      "output": "diagrams/theory/08-safety/retries-at-scale.svg",
+      "note": "theory/08-safety/jailbreaks-and-prompt-injection.md",
+      "heading": "Random variation at scale",
+      "status": "done"
+    },
+    {
+      "number": "DT96",
+      "id": "rule-of-two",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py",
+      "output": "diagrams/theory/08-safety/rule-of-two.svg",
+      "note": "theory/08-safety/jailbreaks-and-prompt-injection.md",
+      "heading": "What makes an agent dangerous",
+      "also_in": [
+        {
+          "note": "theory/05-capabilities/tool-use-and-function-calling.md",
+          "heading": "Security: tool results are untrusted input"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DT97",
+      "id": "defence-layers",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/08-safety/jailbreaks_and_prompt_injection_diagrams.py",
+      "output": "diagrams/theory/08-safety/defence-layers.svg",
+      "note": "theory/08-safety/jailbreaks-and-prompt-injection.md",
+      "heading": "Defences, layer by layer",
+      "status": "done"
+    },
+    {
+      "number": "DT98",
+      "id": "generate-and-rank",
+      "kind": "map",
+      "tier": 3,
+      "source": "src/theory/08-safety/memorisation_and_privacy_diagrams.py",
+      "output": "diagrams/theory/08-safety/generate-and-rank.svg",
+      "note": "theory/08-safety/memorisation-and-privacy.md",
+      "heading": "Generate and rank",
+      "status": "done"
+    },
+    {
+      "number": "DT99",
+      "id": "canary-exposure",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/theory/08-safety/memorisation_and_privacy_diagrams.py",
+      "output": "diagrams/theory/08-safety/canary-exposure.svg",
+      "note": "theory/08-safety/memorisation-and-privacy.md",
+      "heading": "Measuring exposure with canaries",
+      "status": "done"
+    },
+    {
+      "number": "DT100",
+      "id": "clip-and-noise",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/theory/08-safety/memorisation_and_privacy_diagrams.py",
+      "output": "diagrams/theory/08-safety/clip-and-noise.svg",
+      "note": "theory/08-safety/memorisation-and-privacy.md",
+      "heading": "Differential privacy",
+      "status": "done"
+    },
+    {
+      "number": "DT101",
+      "id": "unlearning-undone",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/theory/08-safety/memorisation_and_privacy_diagrams.py",
+      "output": "diagrams/theory/08-safety/unlearning-undone.svg",
+      "note": "theory/08-safety/memorisation-and-privacy.md",
+      "heading": "Why it keeps failing",
+      "status": "done"
+    },
+    {
+      "number": "DT102",
+      "id": "intended-and-learned-goal",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/theory/08-safety/alignment_failure_modes_diagrams.py",
+      "output": "diagrams/theory/08-safety/intended-and-learned-goal.svg",
+      "note": "theory/08-safety/alignment-failure-modes.md",
+      "heading": "What \"aligned\" means, and two ways to miss",
+      "status": "done"
+    },
+    {
+      "number": "DT103",
+      "id": "refusal-threshold",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/theory/08-safety/alignment_failure_modes_diagrams.py",
+      "output": "diagrams/theory/08-safety/refusal-threshold.svg",
+      "note": "theory/08-safety/alignment-failure-modes.md",
+      "heading": "Refusal behaviour",
+      "status": "done"
+    },
+    {
+      "number": "DT104",
+      "id": "where-each-check-acts",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/theory/08-safety/watermarking_and_provenance_diagrams.py",
+      "output": "diagrams/theory/08-safety/where-each-check-acts.svg",
+      "note": "theory/08-safety/watermarking-and-provenance.md",
+      "heading": "Four ways to answer \"did a model write this?\"",
+      "status": "done"
+    },
+    {
+      "number": "DT105",
+      "id": "one-edit-three-scores",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/theory/08-safety/watermarking_and_provenance_diagrams.py",
+      "output": "diagrams/theory/08-safety/one-edit-three-scores.svg",
+      "note": "theory/08-safety/watermarking-and-provenance.md",
+      "heading": "Edits",
+      "status": "done"
+    },
+    {
+      "number": "DT106",
+      "id": "detector-base-rates",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/theory/08-safety/watermarking_and_provenance_diagrams.py",
+      "output": "diagrams/theory/08-safety/detector-base-rates.svg",
+      "note": "theory/08-safety/watermarking-and-provenance.md",
+      "heading": "Base rates",
+      "status": "done"
+    },
+    {
+      "number": "DH1",
+      "id": "inside-the-gpu",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/gpu_architecture_and_roofline_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/inside-the-gpu.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/gpu-architecture-and-roofline.md",
+      "heading": "Memory hierarchy",
+      "status": "done"
+    },
+    {
+      "number": "DH2",
+      "id": "where-the-arithmetic-goes",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/where-the-arithmetic-goes.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/matrix-multiplication-on-accelerators.md",
+      "heading": "Counting it",
+      "status": "done"
+    },
+    {
+      "number": "DH3",
+      "id": "cpu-and-gpu-levels",
+      "kind": "map",
+      "tier": 3,
+      "source": "src/hardware-engineering/01-compute-fundamentals/matrix_multiplication_on_accelerators_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/cpu-and-gpu-levels.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/matrix-multiplication-on-accelerators.md",
+      "heading": "On a GPU",
+      "status": "done"
+    },
+    {
+      "number": "DH4",
+      "id": "bit-layouts",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/number_formats_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/bit-layouts.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/number-formats.md",
+      "heading": "The formats used for LLMs",
+      "also_in": [
+        {
+          "note": "hardware-engineering/04-training-systems/mixed-precision-training.md",
+          "heading": "The number formats"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH5",
+      "id": "scale-per-block",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/01-compute-fundamentals/number_formats_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/scale-per-block.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/number-formats.md",
+      "heading": "Block formats: sharing a scale",
+      "status": "done"
+    },
+    {
+      "number": "DH6",
+      "id": "three-cells",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/three-cells.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/memory-technology.md",
+      "heading": "Three kinds of cell",
+      "status": "done"
+    },
+    {
+      "number": "DH7",
+      "id": "hbm-cross-section",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/hbm-cross-section.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/memory-technology.md",
+      "heading": "How it is built",
+      "also_in": [
+        {
+          "note": "hardware-engineering/06-hardware-landscape/memory-roadmap.md",
+          "heading": "Three ways to make a stack faster or bigger"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH8",
+      "id": "where-data-lives",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/memory_technology_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/where-data-lives.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/memory-technology.md",
+      "heading": "What lives where",
+      "status": "done"
+    },
+    {
+      "number": "DH9",
+      "id": "vector-lanes",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/cpu_inference_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/vector-lanes.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/cpu-inference.md",
+      "heading": "Instructions made for neural networks",
+      "status": "done"
+    },
+    {
+      "number": "DH10",
+      "id": "capacity-and-bandwidth",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/other_accelerators_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/capacity-and-bandwidth.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/other-accelerators.md",
+      "heading": "Comparing them in code",
+      "also_in": [
+        {
+          "note": "hardware-engineering/06-hardware-landscape/inference-specialised-chips.md",
+          "heading": "The main idea: weights in on-chip SRAM"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH11",
+      "id": "power-path",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/power_and_datacentre_constraints_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/power-path.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/power-and-datacentre-constraints.md",
+      "heading": "Delivering the power",
+      "status": "done"
+    },
+    {
+      "number": "DH12",
+      "id": "energy-boundaries",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/hardware-engineering/01-compute-fundamentals/power_and_datacentre_constraints_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/energy-boundaries.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/power-and-datacentre-constraints.md",
+      "heading": "Why boundaries matter",
+      "status": "done"
+    },
+    {
+      "number": "DH13",
+      "id": "transfer-time-by-size",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/transfer-time-by-size.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/interconnects.md",
+      "heading": "A worked comparison",
+      "status": "done"
+    },
+    {
+      "number": "DH14",
+      "id": "server-link-map",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/server-link-map.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/interconnects.md",
+      "heading": "The ladder of links",
+      "status": "done"
+    },
+    {
+      "number": "DH15",
+      "id": "avoiding-lost-packets",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/avoiding-lost-packets.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/interconnects.md",
+      "heading": "Congestion control",
+      "status": "done"
+    },
+    {
+      "number": "DH16",
+      "id": "optics-beside-the-chip",
+      "kind": "map",
+      "tier": 3,
+      "source": "src/hardware-engineering/01-compute-fundamentals/interconnects_diagrams.py",
+      "output": "diagrams/hardware-engineering/01-compute-fundamentals/optics-beside-the-chip.svg",
+      "note": "hardware-engineering/01-compute-fundamentals/interconnects.md",
+      "heading": "Co-packaged optics",
+      "status": "done"
+    },
+    {
+      "number": "DH17",
+      "id": "request-timeline",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/inference_arithmetic_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/request-timeline.svg",
+      "note": "hardware-engineering/02-inference-optimisation/inference-arithmetic.md",
+      "heading": "The metrics",
+      "also_in": [
+        {
+          "note": "theory/04-generation/autoregressive-generation-loop.md",
+          "heading": "Why the loop is affordable: prefill and decode"
+        },
+        {
+          "note": "hardware-engineering/05-serving-systems/serving-engines-compared.md",
+          "heading": "The metrics"
+        },
+        {
+          "note": "hardware-engineering/05-serving-systems/scheduling-and-service-levels.md",
+          "heading": "The targets: service levels"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH18",
+      "id": "cache-size-box",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/kv_caching_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/cache-size-box.svg",
+      "note": "hardware-engineering/02-inference-optimisation/kv-caching.md",
+      "heading": "What it costs: memory",
+      "status": "done"
+    },
+    {
+      "number": "DH19",
+      "id": "scale-granularity",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/quantisation_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/scale-granularity.svg",
+      "note": "hardware-engineering/02-inference-optimisation/quantisation.md",
+      "heading": "Design choices",
+      "status": "done"
+    },
+    {
+      "number": "DH20",
+      "id": "three-ways-to-protect",
+      "kind": "grid",
+      "tier": 2,
+      "source": "src/hardware-engineering/02-inference-optimisation/quantisation_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/three-ways-to-protect.svg",
+      "note": "hardware-engineering/02-inference-optimisation/quantisation.md",
+      "heading": "Main methods for LLMs",
+      "status": "done"
+    },
+    {
+      "number": "DH21",
+      "id": "bytes-per-weight",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/02-inference-optimisation/pruning_and_sparsity_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/bytes-per-weight.svg",
+      "note": "hardware-engineering/02-inference-optimisation/pruning-and-sparsity.md",
+      "heading": "The cost of recording positions",
+      "status": "done"
+    },
+    {
+      "number": "DH22",
+      "id": "launch-gaps",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/launch-gaps.svg",
+      "note": "hardware-engineering/02-inference-optimisation/graph-compilation-and-operator-fusion.md",
+      "heading": "Launch overhead and CUDA graphs",
+      "status": "done"
+    },
+    {
+      "number": "DH23",
+      "id": "graph-break",
+      "kind": "flow",
+      "tier": 3,
+      "source": "src/hardware-engineering/02-inference-optimisation/graph_compilation_and_operator_fusion_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/graph-break.svg",
+      "note": "hardware-engineering/02-inference-optimisation/graph-compilation-and-operator-fusion.md",
+      "heading": "Graph breaks",
+      "status": "done"
+    },
+    {
+      "number": "DH24",
+      "id": "radix-tree",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/radix-tree.svg",
+      "note": "hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md",
+      "heading": "Method 2: a radix tree (SGLang)",
+      "status": "done"
+    },
+    {
+      "number": "DH25",
+      "id": "cost-of-reuse",
+      "kind": "plot",
+      "tier": 3,
+      "source": "src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/cost-of-reuse.svg",
+      "note": "hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md",
+      "heading": "What it saves and what it costs",
+      "status": "done"
+    },
+    {
+      "number": "DH26",
+      "id": "cache-friendly-prompt",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/prompt_and_prefix_caching_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/cache-friendly-prompt.svg",
+      "note": "hardware-engineering/02-inference-optimisation/prompt-and-prefix-caching.md",
+      "heading": "Writing cache-friendly prompts",
+      "also_in": [
+        {
+          "note": "theory/05-capabilities/in-context-learning-and-prompting.md",
+          "heading": "Prompt structure"
+        },
+        {
+          "note": "theory/05-capabilities/context-engineering-and-memory.md",
+          "heading": "The interaction with caching"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH27",
+      "id": "which-tokens-stay",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/kv_cache_compression_and_tiering_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/which-tokens-stay.svg",
+      "note": "hardware-engineering/02-inference-optimisation/kv-cache-compression-and-tiering.md",
+      "heading": "2. Fewer tokens",
+      "status": "done"
+    },
+    {
+      "number": "DH28",
+      "id": "load-or-recompute",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/kv_cache_compression_and_tiering_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/load-or-recompute.svg",
+      "note": "hardware-engineering/02-inference-optimisation/kv-cache-compression-and-tiering.md",
+      "heading": "When does loading beat recomputing?",
+      "status": "done"
+    },
+    {
+      "number": "DH29",
+      "id": "accept-or-resample",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/speculative_decoding_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/accept-or-resample.svg",
+      "note": "hardware-engineering/02-inference-optimisation/speculative-decoding.md",
+      "heading": "Sampling",
+      "status": "done"
+    },
+    {
+      "number": "DH30",
+      "id": "speed-up-curve",
+      "kind": "plot",
+      "tier": 3,
+      "source": "src/hardware-engineering/02-inference-optimisation/speculative_decoding_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/speed-up-curve.svg",
+      "note": "hardware-engineering/02-inference-optimisation/speculative-decoding.md",
+      "heading": "How much faster?",
+      "status": "done"
+    },
+    {
+      "number": "DH31",
+      "id": "draft-tree",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/speculative_decoding_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/draft-tree.svg",
+      "note": "hardware-engineering/02-inference-optimisation/speculative-decoding.md",
+      "heading": "Drafting a tree, not a line",
+      "status": "done"
+    },
+    {
+      "number": "DH32",
+      "id": "router-or-cascade",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/model_routing_and_cascades_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/router-or-cascade.svg",
+      "note": "hardware-engineering/02-inference-optimisation/model-routing-and-cascades.md",
+      "heading": "The two patterns",
+      "status": "done"
+    },
+    {
+      "number": "DH33",
+      "id": "early-exit-in-a-batch",
+      "kind": "grid",
+      "tier": 3,
+      "source": "src/hardware-engineering/02-inference-optimisation/model_routing_and_cascades_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/early-exit-in-a-batch.svg",
+      "note": "hardware-engineering/02-inference-optimisation/model-routing-and-cascades.md",
+      "heading": "Why this is harder to deploy than it looks",
+      "status": "done"
+    },
+    {
+      "number": "DH34",
+      "id": "better-than-random",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/model_routing_and_cascades_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/better-than-random.svg",
+      "note": "hardware-engineering/02-inference-optimisation/model-routing-and-cascades.md",
+      "heading": "A simulation",
+      "status": "done"
+    },
+    {
+      "number": "DH35",
+      "id": "vocabulary-trie",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/hardware-engineering/02-inference-optimisation/cost_of_constrained_decoding_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/vocabulary-trie.svg",
+      "note": "hardware-engineering/02-inference-optimisation/cost-of-constrained-decoding.md",
+      "heading": "Walk a trie of the vocabulary",
+      "status": "done"
+    },
+    {
+      "number": "DH36",
+      "id": "masks-per-batch",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/02-inference-optimisation/cost_of_constrained_decoding_diagrams.py",
+      "output": "diagrams/hardware-engineering/02-inference-optimisation/masks-per-batch.svg",
+      "note": "hardware-engineering/02-inference-optimisation/cost-of-constrained-decoding.md",
+      "heading": "The batch problem",
+      "status": "done"
+    },
+    {
+      "number": "DH37",
+      "id": "warp-divergence",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/cuda_execution_model_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/warp-divergence.svg",
+      "note": "hardware-engineering/03-gpu-kernels/cuda-execution-model.md",
+      "heading": "Step 2: warps and SIMT",
+      "status": "done"
+    },
+    {
+      "number": "DH38",
+      "id": "latency-hiding",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/cuda_execution_model_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/latency-hiding.svg",
+      "note": "hardware-engineering/03-gpu-kernels/cuda-execution-model.md",
+      "heading": "Step 3: hiding latency by switching warps",
+      "status": "done"
+    },
+    {
+      "number": "DH39",
+      "id": "occupancy-limits",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/cuda_execution_model_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/occupancy-limits.svg",
+      "note": "hardware-engineering/03-gpu-kernels/cuda-execution-model.md",
+      "heading": "Step 5: occupancy",
+      "status": "done"
+    },
+    {
+      "number": "DH40",
+      "id": "what-tiling-buys",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/tiling_for_matrix_multiplication_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/what-tiling-buys.svg",
+      "note": "hardware-engineering/03-gpu-kernels/tiling-for-matrix-multiplication.md",
+      "heading": "What each step buys in practice",
+      "status": "done"
+    },
+    {
+      "number": "DH41",
+      "id": "padded-tile",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/padded-tile.svg",
+      "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
+      "heading": "When the two rules collide",
+      "status": "done"
+    },
+    {
+      "number": "DH42",
+      "id": "cache-dimension-order",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/cache-dimension-order.svg",
+      "note": "hardware-engineering/03-gpu-kernels/shared-memory-bank-conflicts-and-coalescing.md",
+      "heading": "Where LLM kernels meet this",
+      "status": "done"
+    },
+    {
+      "number": "DH43",
+      "id": "operand-paths",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/tensor_core_instructions_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/operand-paths.svg",
+      "note": "hardware-engineering/03-gpu-kernels/tensor-core-instructions.md",
+      "heading": "Three generations",
+      "status": "done"
+    },
+    {
+      "number": "DH44",
+      "id": "instruction-name",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/tensor_core_instructions_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/instruction-name.svg",
+      "note": "hardware-engineering/03-gpu-kernels/tensor-core-instructions.md",
+      "heading": "Reading an instruction name",
+      "status": "done"
+    },
+    {
+      "number": "DH45",
+      "id": "swizzle-address-bits",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/swizzling_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/swizzle-address-bits.svg",
+      "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
+      "heading": "How it appears in real code",
+      "status": "done"
+    },
+    {
+      "number": "DH46",
+      "id": "pointer-swizzling",
+      "kind": "flow",
+      "tier": 3,
+      "source": "src/hardware-engineering/03-gpu-kernels/swizzling_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/pointer-swizzling.svg",
+      "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
+      "heading": "The classic definition",
+      "status": "done"
+    },
+    {
+      "number": "DH47",
+      "id": "loaders-and-multipliers",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/asynchronous_data_movement_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/loaders-and-multipliers.svg",
+      "note": "hardware-engineering/03-gpu-kernels/asynchronous-data-movement.md",
+      "heading": "Step 4: who loads and who multiplies",
+      "status": "done"
+    },
+    {
+      "number": "DH48",
+      "id": "who-decides-what",
+      "kind": "grid",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/kernel_languages_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/who-decides-what.svg",
+      "note": "hardware-engineering/03-gpu-kernels/kernel-languages.md",
+      "heading": "The spectrum",
+      "status": "done"
+    },
+    {
+      "number": "DH49",
+      "id": "one-tile-four-layouts",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/kernel_languages_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/one-tile-four-layouts.svg",
+      "note": "hardware-engineering/03-gpu-kernels/kernel-languages.md",
+      "heading": "A runnable imitation",
+      "status": "done"
+    },
+    {
+      "number": "DH50",
+      "id": "overlapped-softmax",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/03-gpu-kernels/attention_kernels_in_practice_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/overlapped-softmax.svg",
+      "note": "hardware-engineering/03-gpu-kernels/attention-kernels-in-practice.md",
+      "heading": "What each version did about it",
+      "also_in": [
+        {
+          "note": "hardware-engineering/02-inference-optimisation/flash-attention.md",
+          "heading": "Later versions"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH51",
+      "id": "paged-cache-arrays",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/attention_kernels_in_practice_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/paged-cache-arrays.svg",
+      "note": "hardware-engineering/03-gpu-kernels/attention-kernels-in-practice.md",
+      "heading": "Reading a paged cache",
+      "status": "done"
+    },
+    {
+      "number": "DH52",
+      "id": "page-table-as-matrix",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/attention_kernels_in_practice_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/page-table-as-matrix.svg",
+      "note": "hardware-engineering/03-gpu-kernels/attention-kernels-in-practice.md",
+      "heading": "A page table is a sparse matrix",
+      "status": "done"
+    },
+    {
+      "number": "DH53",
+      "id": "busy-is-not-used",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/profiling_and_utilisation_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/busy-is-not-used.svg",
+      "note": "hardware-engineering/03-gpu-kernels/profiling-and-utilisation.md",
+      "heading": "The number everyone watches",
+      "status": "done"
+    },
+    {
+      "number": "DH54",
+      "id": "timeline-patterns",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/03-gpu-kernels/profiling_and_utilisation_diagrams.py",
+      "output": "diagrams/hardware-engineering/03-gpu-kernels/timeline-patterns.svg",
+      "note": "hardware-engineering/03-gpu-kernels/profiling-and-utilisation.md",
+      "heading": "What the timeline usually shows",
+      "status": "done"
+    },
+    {
+      "number": "DH55",
+      "id": "bytes-per-parameter",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/training_memory_accounting_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/bytes-per-parameter.svg",
+      "note": "hardware-engineering/04-training-systems/training-memory-accounting.md",
+      "heading": "Why different sources quote different numbers",
+      "status": "done"
+    },
+    {
+      "number": "DH56",
+      "id": "seven-billion-budget",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/training_memory_accounting_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/seven-billion-budget.svg",
+      "note": "hardware-engineering/04-training-systems/training-memory-accounting.md",
+      "heading": "A worked estimate",
+      "status": "done"
+    },
+    {
+      "number": "DH57",
+      "id": "precision-through-a-step",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/mixed_precision_training_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/precision-through-a-step.svg",
+      "note": "hardware-engineering/04-training-systems/mixed-precision-training.md",
+      "heading": "How it looks in PyTorch",
+      "status": "done"
+    },
+    {
+      "number": "DH58",
+      "id": "selective-recomputation",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/selective-recomputation.svg",
+      "note": "hardware-engineering/04-training-systems/activation-checkpointing-and-gradient-accumulation.md",
+      "heading": "Selective recomputation",
+      "status": "done"
+    },
+    {
+      "number": "DH59",
+      "id": "accumulation-timeline",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/activation_checkpointing_and_gradient_accumulation_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/accumulation-timeline.svg",
+      "note": "hardware-engineering/04-training-systems/activation-checkpointing-and-gradient-accumulation.md",
+      "heading": "How it works, step by step",
+      "status": "done"
+    },
+    {
+      "number": "DH60",
+      "id": "bucket-overlap",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/bucket-overlap.svg",
+      "note": "hardware-engineering/04-training-systems/data-parallelism-and-fsdp.md",
+      "heading": "Two tricks that make it fast",
+      "status": "done"
+    },
+    {
+      "number": "DH61",
+      "id": "zero-stages",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/data_parallelism_and_fsdp_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/zero-stages.svg",
+      "note": "hardware-engineering/04-training-systems/data-parallelism-and-fsdp.md",
+      "heading": "Part 2: ZeRO, removing the redundancy",
+      "status": "done"
+    },
+    {
+      "number": "DH62",
+      "id": "four-ways-to-split",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/four-ways-to-split.svg",
+      "note": "hardware-engineering/04-training-systems/tensor-pipeline-and-expert-parallelism.md",
+      "heading": "The problem they solve",
+      "also_in": [
+        {
+          "note": "hardware-engineering/04-training-systems/data-parallelism-and-fsdp.md",
+          "heading": "When data parallelism stops scaling"
+        },
+        {
+          "note": "hardware-engineering/05-serving-systems/multi-gpu-inference.md",
+          "heading": "Three ways to use more than one GPU"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH63",
+      "id": "pipeline-schedules",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/pipeline-schedules.svg",
+      "note": "hardware-engineering/04-training-systems/tensor-pipeline-and-expert-parallelism.md",
+      "heading": "Schedules",
+      "status": "done"
+    },
+    {
+      "number": "DH64",
+      "id": "expert-exchange",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/expert-exchange.svg",
+      "note": "hardware-engineering/04-training-systems/tensor-pipeline-and-expert-parallelism.md",
+      "heading": "How it works, step by step",
+      "status": "done"
+    },
+    {
+      "number": "DH65",
+      "id": "gpu-grid",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/tensor_pipeline_and_expert_parallelism_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/gpu-grid.svg",
+      "note": "hardware-engineering/04-training-systems/tensor-pipeline-and-expert-parallelism.md",
+      "heading": "Combining them",
+      "status": "done"
+    },
+    {
+      "number": "DH66",
+      "id": "six-collectives",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/collective_communication_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/six-collectives.svg",
+      "note": "hardware-engineering/04-training-systems/collective-communication.md",
+      "heading": "The vocabulary",
+      "status": "done"
+    },
+    {
+      "number": "DH67",
+      "id": "all-reduce-shapes",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/collective_communication_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/all-reduce-shapes.svg",
+      "note": "hardware-engineering/04-training-systems/collective-communication.md",
+      "heading": "Trees and hierarchies",
+      "status": "done"
+    },
+    {
+      "number": "DH68",
+      "id": "padding-against-packing",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/data_loading_and_storage_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/padding-against-packing.svg",
+      "note": "hardware-engineering/04-training-systems/data-loading-and-storage.md",
+      "heading": "Step 4: cut into windows (packing)",
+      "status": "done"
+    },
+    {
+      "number": "DH69",
+      "id": "step-to-batch",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/data_loading_and_storage_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/step-to-batch.svg",
+      "note": "hardware-engineering/04-training-systems/data-loading-and-storage.md",
+      "heading": "Step 5: shuffle, shard across GPUs, and stay resumable",
+      "status": "done"
+    },
+    {
+      "number": "DH70",
+      "id": "failure-time-against-size",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/failure-time-against-size.svg",
+      "note": "hardware-engineering/04-training-systems/checkpointing-and-fault-tolerance.md",
+      "heading": "The problem: failures grow with job size",
+      "status": "done"
+    },
+    {
+      "number": "DH71",
+      "id": "async-checkpoint",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/04-training-systems/checkpointing_and_fault_tolerance_diagrams.py",
+      "output": "diagrams/hardware-engineering/04-training-systems/async-checkpoint.svg",
+      "note": "hardware-engineering/04-training-systems/checkpointing-and-fault-tolerance.md",
+      "heading": "Asynchronous checkpoints",
+      "status": "done"
+    },
+    {
+      "number": "DH72",
+      "id": "request-path",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/serving_engines_compared_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/request-path.svg",
+      "note": "hardware-engineering/05-serving-systems/serving-engines-compared.md",
+      "heading": "What a serving engine does",
+      "status": "done"
+    },
+    {
+      "number": "DH73",
+      "id": "software-layers",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/serving_engines_compared_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/software-layers.svg",
+      "note": "hardware-engineering/05-serving-systems/serving-engines-compared.md",
+      "heading": "Three kinds of software",
+      "status": "done"
+    },
+    {
+      "number": "DH74",
+      "id": "throughput-and-goodput",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/serving_engines_compared_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/throughput-and-goodput.svg",
+      "note": "hardware-engineering/05-serving-systems/serving-engines-compared.md",
+      "heading": "A metrics harness",
+      "status": "done"
+    },
+    {
+      "number": "DH75",
+      "id": "split-pools",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/split-pools.svg",
+      "note": "hardware-engineering/05-serving-systems/disaggregated-prefill-and-decode.md",
+      "heading": "The idea, step by step",
+      "also_in": [
+        {
+          "note": "hardware-engineering/06-hardware-landscape/inference-specialised-chips.md",
+          "heading": "Why they are paired with GPUs"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH76",
+      "id": "chunked-prefill",
+      "kind": "strip",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/disaggregated_prefill_and_decode_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/chunked-prefill.svg",
+      "note": "hardware-engineering/05-serving-systems/disaggregated-prefill-and-decode.md",
+      "heading": "The cheaper alternative: chunked prefill",
+      "status": "done"
+    },
+    {
+      "number": "DH77",
+      "id": "file-layouts",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/file-layouts.svg",
+      "note": "hardware-engineering/05-serving-systems/model-file-formats-and-loading.md",
+      "heading": "Side by side",
+      "status": "done"
+    },
+    {
+      "number": "DH78",
+      "id": "memory-mapping",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/memory-mapping.svg",
+      "note": "hardware-engineering/05-serving-systems/model-file-formats-and-loading.md",
+      "heading": "Memory mapping",
+      "also_in": [
+        {
+          "note": "hardware-engineering/03-gpu-kernels/swizzling.md",
+          "heading": "Relevance to LLMs: designing the problem away"
+        },
+        {
+          "note": "hardware-engineering/04-training-systems/data-loading-and-storage.md",
+          "heading": "Step 3: read by memory mapping"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH79",
+      "id": "cold-start-stages",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/model_file_formats_and_loading_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/cold-start-stages.svg",
+      "note": "hardware-engineering/05-serving-systems/model-file-formats-and-loading.md",
+      "heading": "Cold start: where the seconds go",
+      "also_in": [
+        {
+          "note": "hardware-engineering/05-serving-systems/scheduling-and-service-levels.md",
+          "heading": "The cold-start problem"
+        },
+        {
+          "note": "hardware-engineering/05-serving-systems/multi-tenant-serving.md",
+          "heading": "The cost is cold starts"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH80",
+      "id": "pooled-queues",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/scheduling_and_service_levels_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/pooled-queues.svg",
+      "note": "hardware-engineering/05-serving-systems/scheduling-and-service-levels.md",
+      "heading": "Load and waiting",
+      "status": "done"
+    },
+    {
+      "number": "DH81",
+      "id": "ordering-policies",
+      "kind": "strip",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/scheduling_and_service_levels_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/ordering-policies.svg",
+      "note": "hardware-engineering/05-serving-systems/scheduling-and-service-levels.md",
+      "heading": "Deciding the order",
+      "status": "done"
+    },
+    {
+      "number": "DH82",
+      "id": "endpoint-picker",
+      "kind": "flow",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/scheduling_and_service_levels_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/endpoint-picker.svg",
+      "note": "hardware-engineering/05-serving-systems/scheduling-and-service-levels.md",
+      "heading": "Deciding the machine: routing",
+      "status": "done"
+    },
+    {
+      "number": "DH83",
+      "id": "room-for-cache",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/multi_gpu_inference_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/room-for-cache.svg",
+      "note": "hardware-engineering/05-serving-systems/multi-gpu-inference.md",
+      "heading": "What it buys: memory first",
+      "status": "done"
+    },
+    {
+      "number": "DH84",
+      "id": "link-share",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/multi_gpu_inference_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/link-share.svg",
+      "note": "hardware-engineering/05-serving-systems/multi-gpu-inference.md",
+      "heading": "The link matters",
+      "status": "done"
+    },
+    {
+      "number": "DH85",
+      "id": "swap-loads",
+      "kind": "plot",
+      "tier": 3,
+      "source": "src/hardware-engineering/05-serving-systems/multi_tenant_serving_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/swap-loads.svg",
+      "note": "hardware-engineering/05-serving-systems/multi-tenant-serving.md",
+      "heading": "The cost is cold starts",
+      "status": "done"
+    },
+    {
+      "number": "DH86",
+      "id": "sharing-one-gpu",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/multi_tenant_serving_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/sharing-one-gpu.svg",
+      "note": "hardware-engineering/05-serving-systems/multi-tenant-serving.md",
+      "heading": "Running several models on one GPU at once",
+      "status": "done"
+    },
+    {
+      "number": "DH87",
+      "id": "speed-against-cost",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/speed-against-cost.svg",
+      "note": "hardware-engineering/05-serving-systems/inference-economics.md",
+      "heading": "Speed for one user costs throughput for all",
+      "also_in": [
+        {
+          "note": "hardware-engineering/02-inference-optimisation/inference-arithmetic.md",
+          "heading": "Latency against throughput"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH88",
+      "id": "one-request-cost",
+      "kind": "bars",
+      "tier": 3,
+      "source": "src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/one-request-cost.svg",
+      "note": "hardware-engineering/05-serving-systems/inference-economics.md",
+      "heading": "Input and output tokens cost different amounts",
+      "status": "done"
+    },
+    {
+      "number": "DH89",
+      "id": "rent-or-pay",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/inference_economics_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/rent-or-pay.svg",
+      "note": "hardware-engineering/05-serving-systems/inference-economics.md",
+      "heading": "Rent or pay per token",
+      "status": "done"
+    },
+    {
+      "number": "DH90",
+      "id": "fit-and-speed",
+      "kind": "grid",
+      "tier": 1,
+      "source": "src/hardware-engineering/05-serving-systems/on_device_inference_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/fit-and-speed.svg",
+      "note": "hardware-engineering/05-serving-systems/on-device-inference.md",
+      "heading": "Constraint 2: memory bandwidth",
+      "status": "done"
+    },
+    {
+      "number": "DH91",
+      "id": "sustained-speed",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/on_device_inference_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/sustained-speed.svg",
+      "note": "hardware-engineering/05-serving-systems/on-device-inference.md",
+      "heading": "Constraint 3: power and heat",
+      "status": "done"
+    },
+    {
+      "number": "DH92",
+      "id": "phase-split",
+      "kind": "bars",
+      "tier": 2,
+      "source": "src/hardware-engineering/05-serving-systems/on_device_inference_diagrams.py",
+      "output": "diagrams/hardware-engineering/05-serving-systems/phase-split.svg",
+      "note": "hardware-engineering/05-serving-systems/on-device-inference.md",
+      "heading": "CPU, GPU or NPU",
+      "status": "done"
+    },
+    {
+      "number": "DH93",
+      "id": "three-network-scales",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/three-network-scales.svg",
+      "note": "hardware-engineering/06-hardware-landscape/cluster-networking.md",
+      "heading": "Scale-up, scale-out and scale-across",
+      "status": "done"
+    },
+    {
+      "number": "DH94",
+      "id": "fat-tree",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/fat-tree.svg",
+      "note": "hardware-engineering/06-hardware-landscape/cluster-networking.md",
+      "heading": "How far it scales",
+      "status": "done"
+    },
+    {
+      "number": "DH95",
+      "id": "rail-wiring",
+      "kind": "flow",
+      "tier": 1,
+      "source": "src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/rail-wiring.svg",
+      "note": "hardware-engineering/06-hardware-landscape/cluster-networking.md",
+      "heading": "Rail-optimised wiring",
+      "status": "done"
+    },
+    {
+      "number": "DH96",
+      "id": "rack-scale-unit",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/06-hardware-landscape/cluster_networking_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/rack-scale-unit.svg",
+      "note": "hardware-engineering/06-hardware-landscape/cluster-networking.md",
+      "heading": "The rack as the scale-up unit",
+      "also_in": [
+        {
+          "note": "hardware-engineering/01-compute-fundamentals/power-and-datacentre-constraints.md",
+          "heading": "Power density: the rack"
+        },
+        {
+          "note": "hardware-engineering/06-hardware-landscape/nvidia-gpu-generations.md",
+          "heading": "The product became the rack"
+        }
+      ],
+      "status": "done"
+    },
+    {
+      "number": "DH97",
+      "id": "six-years-of-growth",
+      "kind": "plot",
+      "tier": 1,
+      "source": "src/hardware-engineering/06-hardware-landscape/nvidia_gpu_generations_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/six-years-of-growth.svg",
+      "note": "hardware-engineering/06-hardware-landscape/nvidia-gpu-generations.md",
+      "heading": "What the pattern shows",
+      "status": "done"
+    },
+    {
+      "number": "DH98",
+      "id": "pins-times-speed",
+      "kind": "bars",
+      "tier": 1,
+      "source": "src/hardware-engineering/06-hardware-landscape/memory_roadmap_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/pins-times-speed.svg",
+      "note": "hardware-engineering/06-hardware-landscape/memory-roadmap.md",
+      "heading": "The story so far",
+      "status": "done"
+    },
+    {
+      "number": "DH99",
+      "id": "stack-height-limit",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/hardware-engineering/06-hardware-landscape/memory_roadmap_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/stack-height-limit.svg",
+      "note": "hardware-engineering/06-hardware-landscape/memory-roadmap.md",
+      "heading": "Why stacks cannot simply grow taller",
+      "status": "done"
+    },
+    {
+      "number": "DH100",
+      "id": "bump-or-bond",
+      "kind": "map",
+      "tier": 2,
+      "source": "src/hardware-engineering/06-hardware-landscape/memory_roadmap_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/bump-or-bond.svg",
+      "note": "hardware-engineering/06-hardware-landscape/memory-roadmap.md",
+      "heading": "How the dies are joined",
+      "status": "done"
+    },
+    {
+      "number": "DH101",
+      "id": "balance-points",
+      "kind": "plot",
+      "tier": 2,
+      "source": "src/hardware-engineering/06-hardware-landscape/inference_specialised_chips_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/balance-points.svg",
+      "note": "hardware-engineering/06-hardware-landscape/inference-specialised-chips.md",
+      "heading": "The balance point",
+      "status": "done"
+    },
+    {
+      "number": "DH102",
+      "id": "where-weights-sit",
+      "kind": "map",
+      "tier": 1,
+      "source": "src/hardware-engineering/06-hardware-landscape/inference_specialised_chips_diagrams.py",
+      "output": "diagrams/hardware-engineering/06-hardware-landscape/where-weights-sit.svg",
+      "note": "hardware-engineering/06-hardware-landscape/inference-specialised-chips.md",
+      "heading": "The main idea: weights in on-chip SRAM",
+      "status": "done"
+    }
   ]
 }

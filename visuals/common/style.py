@@ -9,15 +9,7 @@ import numpy as np
 from manim import *
 import manimpango
 
-# ---- Palette (classic 3Blue1Brown on a dark background) ----
-BG = "#1C1C1C"
-INK = "#ECECEC"        # main text
-MUTED = "#8A8A8A"      # secondary text, idle outlines
-PRIMARY = "#58C4DD"    # blue: the thing being explained
-GOOD = "#83C167"       # green: kept, cached, fast path
-BAD = "#FC6255"        # red: wasted work, conflicts, slow path
-HOT = "#FFD84A"        # yellow: "happening right now"
-VIOLET = "#B189F5"     # extra category colour when four are needed
+from common.palette import *   # the colours, shared with the diagrams
 
 # ---- Type ----
 _INSTALLED = set(manimpango.list_fonts())
@@ -59,9 +51,6 @@ def cell(width, height, color=MUTED, fill=None, fill_opacity=0.0, stroke_width=2
                            stroke_color=color, stroke_width=stroke_width)
     box.set_fill(fill if fill is not None else color, opacity=fill_opacity)
     return box
-
-
-DARK_BLUE = "#22343A"   # the low end of the scale used to shade a cell by its value
 
 
 def shade(value, low, high):
