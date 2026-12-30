@@ -191,6 +191,10 @@ Boehm's measurements, 32-bit floats on an A6000, CUDA cores only (no tensor core
 | Warp tiles | 21,779 | 93.7% |
 | cuBLAS | 23,250 | 100% |
 
+![Diagram: nine horizontal bars of measured speed, from 309 GFLOP/s for the naive kernel to 21,779 with warp tiles and 23,250 for cuBLAS. The two longest steps are thread tiles in one dimension, which add 5,495, and thread tiles in two dimensions, which add 7,497.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/what-tiling-buys.svg)
+
+Diagram: the table drawn to scale. The two steps in which threads start to reuse their registers (yellow) add more speed than any others (my subtraction). In proportion, the first step is the larger one: coalesced reads are 6.4 times as fast as the naive kernel. That gain looks small here only because it starts from so little. Source: [tiling_for_matrix_multiplication_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/tiling_for_matrix_multiplication_diagrams.py).
+
 Points to notice:
 
 - Shared memory alone gives little. The large jumps come when each thread starts reusing register values.

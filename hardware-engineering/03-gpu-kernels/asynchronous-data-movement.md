@@ -122,6 +122,10 @@ Two designs are in use.
 - **Consumer** warps only multiply. They wait for a stage to be full, run `wgmma` on it, and mark it empty.
 - The two sides communicate only through the barriers.
 
+![Diagram: two timelines of the same four steps. In the multistage design, warp 0 and warp 1 both start the next load and then multiply the current tile, while the copy runs in the background. In the warp-specialised design, producer warps only start loads and consumer warps only multiply. An arrow marked buffer full leads from the copy of tile 1 to its multiply, and an arrow marked buffer empty leads from that multiply to load 3](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/loaders-and-multipliers.svg)
+
+Diagram: both designs in the middle of a run with two buffers. Look at who starts the loads (yellow): in the first design every warp stops multiplying to do it, and in the second only the producers do. The two signals are drawn for tile 1 alone, but every tile sends them. The steps are equally long in both designs for easy comparison, so the picture says nothing about speed. Source: [asynchronous_data_movement_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/asynchronous_data_movement_diagrams.py).
+
 Why specialisation suits Hopper, according to the Colfax tutorial:
 
 1. TMA needs very few registers, and only one thread, to load a whole tile.

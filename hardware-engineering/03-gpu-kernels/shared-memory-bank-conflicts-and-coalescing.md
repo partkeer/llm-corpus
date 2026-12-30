@@ -175,6 +175,10 @@ __shared__ float transposedTile[TILE_DIM][TILE_DIM + 1];
 - As the table above shows, 33 behaves like 1. The conflicts vanish.
 - The price is one unused column: 32 extra words.
 
+![Diagram: two grids of shared-memory words shaded by bank. In the tile 32 words wide, every row starts at bank 0, so column 3 is bank 3 in every row. In the tile 33 wide, each row starts one bank later, so column 3 meets banks 3, 4, 5 and so on. Below, bars show 12.8 GB/s without a tile, 140.2 with the 32-wide tile and 199.4 with the 33-wide one.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/padded-tile.svg)
+
+Diagram: the shade of a cell stands for its bank, from 0 (dark) to 31 (bright). A warp writes one column (yellow), and the numbers in it are the banks it meets. Padding moves each row along by one bank, so no two threads want the same one. The cycles are for all 32 rows, from the stride table. The bandwidths are the guide's measurements for the whole kernel, so padding gains 1.4 times (my arithmetic), not 32. Source: [shared_memory_bank_conflicts_and_coalescing_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing_diagrams.py).
+
 The overall gain is 15.6 times (my arithmetic), with not one multiplication added or removed.
 
 The guide lists three reasons to use shared memory at all: to make global accesses coalesce, to avoid loading the same data from global memory more than once, and to avoid wasted bandwidth.
@@ -224,6 +228,10 @@ Reading them:
 - An attention kernel for one head wants that head's keys for consecutive tokens. In HND they are neighbours in memory. In NHD they are separated by the other heads.
 - The documentation says HND is friendlier to the GPU when the cache is stored in 8-bit values, and that the authors saw no significant difference at 16-bit, so NHD is the default for readability.
 - The documentation does not explain the 8-bit result further. The practical lesson is that layout effects are measured, not assumed.
+
+![Diagram: two memory strips holding the same 24 keys, for 6 tokens and 4 heads. With the token first, the keys of head 1 are in six separate places, one per token. With the head first, they are six neighbours in one block.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/cache-dimension-order.svg)
+
+Diagram: a cache of 6 tokens and 4 heads, small enough to draw and made up for this picture. Memory runs from left to right, and each cell is one whole key of D numbers. An attention kernel working on head 1 needs the yellow cells. The gaps between groups are only there to make the picture easier to read: in memory there are none. Source: [shared_memory_bank_conflicts_and_coalescing_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/shared_memory_bank_conflicts_and_coalescing_diagrams.py).
 
 **Paged KV caches.**
 

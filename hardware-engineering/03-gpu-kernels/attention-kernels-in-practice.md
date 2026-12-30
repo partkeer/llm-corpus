@@ -90,6 +90,10 @@ Three ideas from this table deserve a closer look.
 - Two groups of consumer warps take turns. While one group runs matrix products for the next tiles, the other runs the softmax of the previous tile.
 - The tensor cores and the ordinary units are then both busy most of the time.
 
+![Diagram: two timelines, each with one lane for the tensor cores and one for the ordinary units. In turn: the tensor cores multiply a tile while the ordinary units are idle, and then the reverse, for four tiles. Overlapped: two groups of warps alternate, so that the softmax of one tile runs while the next tile is multiplied, and the same four tiles finish sooner](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/overlapped-softmax.svg)
+
+Diagram: the softmax (yellow) takes as long in both timelines. Overlapping hides it behind the next tile's matrix products, which belong to the other group. All steps are drawn equally long, and "multiply" stands for both products of the loop. A real kernel gains less: for one setting, the [FlashAttention-3 paper](https://arxiv.org/pdf/2407.08608) reports a rise from 570 to between 620 and 640 TFLOPs/s. Source: [attention_kernels_in_practice_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/attention_kernels_in_practice_diagrams.py).
+
 **Software exponentials (version 4).**
 
 - From H100 to B200, tensor-core speed for 16-bit products rose from about 1 to 2.25 PFLOPs/s. The paper states that shared-memory bandwidth, the exponential units and ordinary arithmetic units grew more slowly or not at all.
@@ -135,6 +139,10 @@ A serving engine stores each sequence's keys and values in fixed-size pages, not
 - Queries and outputs are packed the same way, end to end with no padding. FlashInfer calls this a ragged tensor.
 - The kernel follows the page list, reads each page (contiguous inside), and carries the running softmax across pages.
 
+![Diagram: the start marks 0, 3, 4 and 8 point at the cuts in the page list 5, 2, 9, 0, 7, 3, 12, 1, which split it into three requests. Arrows lead from the entries 5, 2 and 9 of request 0 to those pages in a pool of 16. An arrow from the first last-page length, 3, leads to page 9, where three of the four slots are in use](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/paged-cache-arrays.svg)
+
+Diagram: follow request 0 (yellow). The marks 0 and 3 cut out its part of the list, which names pages 5, 2 and 9 in reading order. The last-page length says that only 3 slots of page 9 are in use, so the request has 4 + 4 + 3 = 11 tokens. The other requests are drawn without arrows. The pool is the one in the code below. Source: [attention_kernels_in_practice_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/attention_kernels_in_practice_diagrams.py).
+
 The cost of the indirection is real but modest. The [vLLM paper](https://arxiv.org/pdf/2309.06180) (Kwon et al., 2023) measured its original paged kernel at 20 to 26% slower than a contiguous one, from the table lookups, extra branches and variable lengths. The authors judged this acceptable because it affects only attention and buys much better memory use.
 
 ### A page table is a sparse matrix
@@ -151,6 +159,10 @@ The same picture covers:
 - Prefix trees, where several requests share the same early pages. See [Prompt and prefix caching](../02-inference-optimisation/prompt-and-prefix-caching.md).
 - Tree-shaped attention in [speculative decoding](../02-inference-optimisation/speculative-decoding.md).
 - Masks that drop unimportant tokens from the cache. See [KV cache compression and tiering](../02-inference-optimisation/kv-cache-compression-and-tiering.md).
+
+![Diagram: four grids with one row per query and one column per cache slot. A paged cache fills scattered blocks. A shared prefix fills the same two blocks in every row. A draft tree fills the prompt in every row and then one branch per row. Dropped tokens leave gaps inside the blocks of the first grid](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/page-table-as-matrix.svg)
+
+Diagram: the four cases on the same grid, with the slots each query reads in blue. The first is the page table from the previous section: request 0 reads pages 5, 2 and 9, and uses 3 slots of the last one. The other three are examples made up for this picture. Source: [attention_kernels_in_practice_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/attention_kernels_in_practice_diagrams.py).
 
 One kernel template that understands block-sparse input then serves all of them. Its inner step is: gather the needed rows from scattered global memory into a contiguous tile in shared memory, then run ordinary dense tensor-core arithmetic on the tile.
 

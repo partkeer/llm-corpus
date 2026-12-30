@@ -40,6 +40,10 @@ What it is good for:
 - **A low or sawtooth reading is informative.** It means the GPU is waiting, usually for data or for the CPU.
 - **A high reading is not.** It only says that something was always running.
 
+![Diagram: three panels, each showing one second across and the 132 SMs of an H100 upwards. One tiny kernel is a thin line along the bottom: reported 100%, real 1%. Big kernels that stall are four tall bars with gaps: reported 40%, real 36%; those that run steadily fill nine tenths of the panel: reported 100%, real 90%](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/busy-is-not-used.svg)
+
+Diagram: the reported figure (yellow) only measures how long something was running. The real figure is the blue share of the panel. That is why the first and third jobs both read 100%. The jobs are the made-up ones from the code later in this note. Share of peak is drawn as if it were share of SMs, and when the stalls happen is invented. Source: [profiling_and_utilisation_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/profiling_and_utilisation_diagrams.py).
+
 A [Systalyze blog post](https://www.systalyze.com/blog/your-gpu-dashboard-is-lying-to-you) (2026) notes that the same number is what cloud dashboards and experiment trackers display, and claims real throughput can be as low as 1% of capacity while it reads 100%. That post promotes the company's own tool, but the definition it quotes matches NVIDIA's.
 
 The "memory utilisation" figure beside it has the same character: it is the share of time memory was being read or written, not how full the memory is.
@@ -179,6 +183,10 @@ Its use is finding gaps: stretches where the GPU rows are empty while a CPU thre
 | Copies between CPU and GPU inside the step | A tensor created on the wrong device, or a value read back too often | This note |
 | A CPU-side stage between GPU stages | Sampling, tokenising or grammar masking on the CPU | [Cost of constrained decoding](../02-inference-optimisation/cost-of-constrained-decoding.md) |
 | Periodic long pauses | Checkpoint writes | [Checkpointing and fault tolerance](../04-training-systems/checkpointing-and-fault-tolerance.md) |
+
+![Diagram: six short timelines, each with a CPU lane and a GPU lane. Data loading leaves gaps between steps, unfused operations leave many slivers, communication leaves waits at the end of each step, and copies interrupt a step on both lanes. Sampling leaves a CPU block after each token's kernels, and checkpoint writes leave a long pause after many steps](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/timeline-patterns.svg)
+
+Diagram: look for what the GPU waits for (yellow) and where it falls: between steps, inside one, or after many. With tiny kernels, the launches themselves are the wait. All timings are made up, and each timeline has its own scale. Real traces are messier, with many more rows and often several of these patterns at once. Source: [profiling_and_utilisation_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/profiling_and_utilisation_diagrams.py).
 
 A case study from a [Trainy blog post](https://www.trainy.ai/blog/gpu-utilization-misleading-metric) (2025) shows the sequence:
 

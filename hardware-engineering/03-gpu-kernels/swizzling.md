@@ -162,6 +162,10 @@ Reading it against the 128-byte example:
 2. `bbits = 3` means three bits take part: enough to number eight sectors.
 3. `sshift = 3` takes the three bits just above (the row number) and XORs them into the sector bits.
 
+![Diagram: the ten bits of byte address 736 in three groups: row 5 is 101, sector 6 is 110, and the place in the sector is 0000. The row bits are copied three places to the right and XORed into the sector bits, which become 011. The result is byte address 688: still row 5, but sector 3.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/swizzle-address-bits.svg)
+
+Diagram: the last case in the code, row 5 and sector 6, one bit per cell. The row bits (blue) stay where they are, and a copy of them changes the sector bits (yellow). The data moves from byte 736 to byte 688, so it is read from other banks. The byte addresses and bank numbers are my arithmetic. Real kernels often count in elements instead of bytes, which changes the parameters. Source: [swizzling_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/swizzling_diagrams.py).
+
 So with these parameters on byte offsets, the general formula reduces to "sector XOR row". This parameter choice is a worked illustration here, checked by running the code. Real kernels pick parameters to match their element size and tile shape.
 
 ### Where LLMs meet this
@@ -243,6 +247,10 @@ From [Wikipedia](https://en.wikipedia.org/wiki/Pointer_swizzling):
 - Addresses are meaningless once saved to disk, because the data will sit somewhere else next time.
 - **Unswizzling** (on save): replace each pointer with something stable, such as an ID or an offset in the file.
 - **Swizzling** (on load): convert those IDs or offsets back into real memory addresses.
+
+![Diagram: three linked objects, A to B to C, shown three times. In memory they sit at addresses 5000, 5400 and 5200, and each stores the address of the next. In the file they sit at offsets 0, 100 and 200 and store offsets. Loaded again at 9000, 9100 and 9200, they store the new addresses.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/pointer-swizzling.svg)
+
+Diagram: three objects of 100 bytes, each of which records where the next one is (yellow). Saving replaces the addresses with offsets from the start of the file. Loading adds the new starting address, 9000 here, to every offset, and the links (blue arrows) work again. All the numbers are made up. A program may also place each object separately, and then it needs a table of new addresses. Source: [swizzling_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/swizzling_diagrams.py).
 
 Swizzling costs time on every load, in proportion to the number of references.
 

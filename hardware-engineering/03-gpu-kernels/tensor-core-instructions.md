@@ -35,6 +35,10 @@ These instructions belong to **PTX**, NVIDIA's assembly-level language for GPUs.
 | `wgmma.mma_async` | Hopper | One warpgroup, 128 threads | $64 \times 256 \times 16$ | Shared memory ($A$ may be in registers) | No |
 | `tcgen05.mma` | Blackwell | One thread issues it | Set by a descriptor, not by the name | Shared memory or tensor memory | No |
 
+![Diagram: three panels, one per generation. For mma.sync, the inputs A and B go from shared memory to registers and then to the tensor core, started by 32 threads. For wgmma they go straight from shared memory, started by 128 threads, and only the running total is in registers. For tcgen05 they also go straight from shared memory, one thread starts it, and the running total is in tensor memory.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/operand-paths.svg)
+
+Diagram: the path of the inputs A and B (yellow) inside one SM. From Hopper on, they no longer need to pass through the registers. "Total" is the accumulator, C and D in the formula above. Each small square is a thread, and each row of them a warp. Only the usual path is drawn: A may also come from registers in `wgmma`, and from tensor memory in `tcgen05`. Source: [tensor_core_instructions_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/tensor_core_instructions_diagrams.py).
+
 Notes:
 
 - There is also an older, higher-level `wmma` interface with $16 \times 16 \times 16$ tiles, introduced with CUDA 9. Fast kernels use `mma.sync` directly.
@@ -56,6 +60,10 @@ Piece by piece:
 5. `row.col`: $A$ is given row by row and $B$ column by column.
 6. `f32.f16.f16.f32`: the types of $D$, $A$, $B$ and $C$. Here, 16-bit inputs with a 32-bit accumulator, the usual choice for LLM kernels. The accumulator is wider so that rounding errors do not build up over a long sum (see [Number formats](../01-compute-fundamentals/number-formats.md)).
 7. `d, a, b, c`: lists of registers. Each thread passes its own registers.
+
+![Diagram: the instruction name cut into seven boxes with a short label under each: multiply then add, threads meet first, whole warp, shape, A by row and B by column, types of D, A, B and C, and each thread's registers. Below, the shape is drawn as three grids: A is 16 by 16, B is 16 by 8, and C and D are 16 by 8.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/instruction-name.svg)
+
+Diagram: the seven pieces of the list above, in the same order. The shape (yellow) gives only three numbers, and together they fix the size of all four matrices: A and B share k, and the result keeps m from A and n from B. Each square is one number. The product of A and B is added to C to give D, which is the same size. Source: [tensor_core_instructions_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/tensor_core_instructions_diagrams.py).
 
 Work done: $16 \times 8 \times 16 = 2{,}048$ multiply-adds in one instruction, 64 per thread.
 

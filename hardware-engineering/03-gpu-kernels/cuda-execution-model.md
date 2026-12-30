@@ -87,6 +87,10 @@ Two consequences follow.
 - Then the roles swap for the `else` part.
 - This is **warp divergence**. Each instruction in the divergent region is paid for by the whole warp but used by only some lanes.
 
+![Diagram: a grid with the 32 lanes of a warp across and ten instructions down. All lanes work before and after a branch. On the three instructions of the if side 16 lanes work and 16 are masked off, and on the three of the else side the two groups swap.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/warp-divergence.svg)
+
+Diagram: one warp going through an `if` and its `else`. Every row is an instruction issued to all 32 lanes, but inside the branch only half of them have work to do (yellow). Both sides take their full time, one after the other. The split and the three instructions per side match the simulation below. Which lanes go which way is made up. Source: [cuda_execution_model_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/cuda_execution_model_diagrams.py).
+
 The `if (i < n)` in the kernel above is harmless: it is false only for a few spare threads at the very end, and those then have nothing else to do.
 
 SIMT differs from the SIMD vector instructions on CPUs in one respect. SIMD code follows a single path of control. SIMT lets each thread take its own path, and the hardware handles the masking. The programmer writes ordinary scalar code.
@@ -108,6 +112,10 @@ A worked example from the [Modal GPU Glossary](https://modal.com/gpu-glossary/pe
 - A short instruction sequence contains one memory load of 400 cycles and 16 cycles of arithmetic: 416 cycles from start to finish.
 - To complete one such sequence per cycle on average, 416 threads must be in flight at once.
 - That is 416 / 32 = 13 warps.
+
+![Diagram: two timelines of 416 cycles. With one warp, the SM is busy for the first 16 cycles and then has nothing to do. With thirteen warps, each works for 16 cycles in turn while the others wait, so the SM is busy for 208 cycles and idle for the other 208.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/latency-hiding.svg)
+
+Diagram: each warp computes for 16 cycles (blue) and waits for 400 (grey), and the pattern repeats. With thirteen warps the SM has work (yellow) for 208 of the 416 cycles instead of 16 (my arithmetic). So "one sequence per cycle" does not mean fully busy: it counts finished threads, 13 × 32 every 416 cycles. The picture assumes that the SM serves one warp at a time and that the arithmetic comes first. Source: [cuda_execution_model_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/cuda_execution_model_diagrams.py).
 
 So a kernel whose warps spend most of their time waiting on memory needs many warps resident on each SM. How many can be resident is the subject of step 5.
 
@@ -145,6 +153,10 @@ A register is 4 bytes, so 65,536 registers is the "256 kB of registers per SM" q
 
 - A kernel using many registers per thread fits fewer threads.
 - A kernel using a lot of shared memory per block fits fewer blocks.
+
+![Diagram: three groups of bars, one per kernel, showing how full the shared memory, registers and warp slots of an SM are. With 19 blocks the shared memory is full and occupancy is 30%. With 4 blocks the registers are full and occupancy is 50%. With 16 blocks the registers and warp slots are both full and occupancy is 100%.](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/occupancy-limits.svg)
+
+Diagram: the three kernels from the simulation at the end of this note, on one H100 SM. Each segment is one resident block, except where 19 of them would be too thin to draw. Blocks are added until something is full (yellow). In the third kernel, registers and warp slots run out together. Occupancy is the length of the warp-slot bar. The shares are my arithmetic, and the limit of 32 blocks, never reached here, is left out. Source: [cuda_execution_model_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/cuda_execution_model_diagrams.py).
 
 High occupancy is not a goal in itself.
 

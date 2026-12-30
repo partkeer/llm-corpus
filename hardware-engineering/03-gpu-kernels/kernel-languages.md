@@ -26,6 +26,10 @@ Background needed: [CUDA execution model](cuda-execution-model.md), [Tiling for 
 
 Reading down the table, effort falls and control falls with it.
 
+![Diagram: a grid with five decisions as rows and six languages as columns. In CUDA C++, CuTe and CuTe DSL almost every cell says you, and the layouts of the two CuTe languages say shared. In Triton and CUDA Tile the compiler decides threads, shared memory, layouts and instructions, and you decide tile sizes. In TVM most cells say either](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/who-decides-what.svg)
+
+Diagram: control does not fall evenly. Most of it changes hands in one step (yellow), where you stop describing a thread and start describing a block. "Shared" means that you choose the layout and the library works out the addresses. "Either" means that you write the decision into the schedule or let a search find it ([TVM paper](https://arxiv.org/pdf/1802.04799)). The storage of tiles in CUDA Tile comes from [NVIDIA's guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html). Source: [kernel_languages_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/kernel_languages_diagrams.py).
+
 ## Triton
 
 Triton is a language and compiler from OpenAI, embedded in Python. The original paper is by Tillet, Kung and Cox (2019).
@@ -245,6 +249,10 @@ column-major: memory [1, 5, 2, 6, 3, 7, 4, 8] -> row sums [10, 26]
 element (9,3) of C is held by lane, slot: (5, 3)
 all 128 elements covered once: True
 ```
+
+![Diagram: a tile of two rows and four columns, with its elements lettered a to h, above four strips of 16 memory slots. Column-major stores a e b f c g d h. Row-major stores a to h in order. Padded stores a to d in slots 0 to 3 and e to h in slots 12 to 15. Nested stores a c b d e g f h. A sum under each strip gives the slot of element f: 3, 5, 13 and 6](../../visuals/diagrams/hardware-engineering/03-gpu-kernels/one-tile-four-layouts.svg)
+
+Diagram: the four layouts of blocks 1 to 3, with letters for the elements so that they are not confused with slot numbers. Follow f (yellow), at row 1, column 1. The sum under each strip multiplies its coordinate by the strides and gives its slot. In the nested layout, column 1 is first split into the pair (1, 0), so there are three terms. Source: [kernel_languages_diagrams.py](../../visuals/src/hardware-engineering/03-gpu-kernels/kernel_languages_diagrams.py).
 
 Walking through it:
 
