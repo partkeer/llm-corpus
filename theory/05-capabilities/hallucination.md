@@ -97,6 +97,10 @@ Anthropic's [tracing study](https://www.anthropic.com/research/tracing-thoughts-
 4. A hallucination is a **misfire**: the name is familiar enough to trigger "known entity", but the model has no actual facts. The refusal is suppressed and a plausible answer is produced.
 5. Switching these features on or off artificially makes the model hallucinate about an unknown person on demand.
 
+![Diagram: the same circuit in three rows. For an unknown name, the known entity feature is off, the default refusal stays on and the model says it does not know. For a known name, the feature switches the refusal off and stored facts give the right answer. For a familiar name, the feature also switches the refusal off, but there are no facts and the answer is made up](../../visuals/diagrams/theory/05-capabilities/known-entity-switch.svg)
+
+Diagram: the same circuit in three cases. Lines that end in a bar switch off what they point at. In the last row the off-switch fires (yellow) although there are no facts. Nothing feeds the output box, yet the model still has to write something. The circuit is simplified: the real one has many features, and they are more or less active, not just on or off. Source: [hallucination_diagrams.py](../../visuals/src/theory/05-capabilities/hallucination_diagrams.py).
+
 Independent work on open models found the same kind of structure. [Ferrando et al.](https://arxiv.org/abs/2411.14257) used [sparse autoencoders](../06-interpretability/superposition-and-sparse-autoencoders.md) to find directions that encode whether the model recognises an entity. Steering along them made the model refuse questions about entities it knew, or invent attributes for ones it did not.
 
 The practical reading: models carry an internal signal of "do I know this", it is imperfect, and hallucination is what happens when familiarity is mistaken for knowledge.
@@ -166,6 +170,10 @@ Walking through it:
 7. With no penalty for wrong answers, the best policy is the first row: answer everything. That scores 0.498 with half of all answers wrong.
 8. With a penalty of 3 points per wrong answer, answering everything scores below zero, and the best policy is to answer only above 75% confidence. The wrong-answer rate falls from 50.2% to 2.7%.
 9. The threshold of 0.75 is not a coincidence. A penalty of $t/(1-t)$ makes answering worthwhile only when confidence exceeds $t$, and $0.75/0.25 = 3$. This is the scoring rule Kalai and colleagues propose stating openly in benchmark instructions.
+
+![Diagram: average score against the confidence required before answering. When wrong answers cost nothing the score falls steadily from 0.498 at 0%. When they cost 3 points it rises from -1.009 at 0% to a peak of 0.206 at 75%, then falls](../../visuals/diagrams/theory/05-capabilities/guess-or-abstain.svg)
+
+Diagram: part 2 of the code as two curves, with the best policy on each marked (yellow). The same simulated model does best by always answering under one rule, and by answering less than a third of the time under the other. The dots are the five rows of the output. The lines between them use the same data, with the threshold moved in steps of 1%. Source: [hallucination_diagrams.py](../../visuals/src/theory/05-capabilities/hallucination_diagrams.py).
 
 This is a toy: real models are not perfectly calibrated, and their confidence is not directly visible. See [logprobs, calibration and uncertainty](../04-generation/logprobs-calibration-and-uncertainty.md).
 

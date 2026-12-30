@@ -307,6 +307,10 @@ The **Model Context Protocol** is an open standard for that connection. The deta
 | Client | A component inside the host that holds the connection to one server. The host creates one client per server. |
 | Server | A program that offers tools and data. It may run locally or remotely. |
 
+![Diagram: a host box holds a model, the host's program and three clients. The model is joined only to the program. The program is joined to the three clients, and each client has its own connection to one server: a local files server over standard input and output, and remote database and code review servers over HTTP](../../visuals/diagrams/theory/05-capabilities/mcp-participants.svg)
+
+Diagram: the host keeps one client, with its own connection, for each server (yellow). The model is joined only to the host's program, so it never talks to a server itself. The three servers are made up. Each shows one kind of thing it offers, but a real server can offer several. The model is drawn inside the host because the host calls it, though it may run elsewhere. Source: [tool_use_and_function_calling_diagrams.py](../../visuals/src/theory/05-capabilities/tool_use_and_function_calling_diagrams.py).
+
 **Two layers**
 
 - **Data layer:** messages in JSON-RPC 2.0, a simple format for requests and responses with a method name and parameters.

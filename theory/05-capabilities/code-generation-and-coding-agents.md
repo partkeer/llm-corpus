@@ -33,6 +33,10 @@ That gap shows something still true today: sampling many candidates and filterin
 
 Editor completion needs one more ability. The cursor is usually in the middle of a file, with code after it as well as before. **Fill-in-the-middle** training handles this by moving a span from the middle of a document to the end, so a left-to-right model learns to generate the middle given both sides ([Bavarian et al., 2022](https://arxiv.org/abs/2207.14255)). The paper found this did not harm ordinary left-to-right generation.
 
+![Diagram: one line of code cut at the cursor into a prefix, a missing middle and a suffix. Below, the same pieces are reordered as prefix, suffix, middle, with a marker token before each. The prefix and suffix are given to the model, and it writes the middle last](../../visuals/diagrams/theory/05-capabilities/fill-in-the-middle.svg)
+
+Diagram: the code after the cursor (yellow) is moved in front of the gap, so the model has read both sides before it writes the middle. The markers `<PRE>`, `<SUF>` and `<MID>` are the paper's names, and other models use their own. In training the middle is known. In the editor it is what the model has to supply. The line of code is made up. Source: [code_generation_and_coding_agents_diagrams.py](../../visuals/src/theory/05-capabilities/code_generation_and_coding_agents_diagrams.py).
+
 ### From snippets to repositories
 
 Writing one function from a description is far from real software work. [SWE-bench](https://arxiv.org/abs/2310.06770) (2023) made the task realistic:
@@ -212,6 +216,10 @@ Both matter, and they interact.
 - The eleven-system study notes that a deliberately minimal agent, with one tool and one loop, reports results in the same range as systems a thousand times larger. It flags these comparisons as self-reported, with different models and dates.
 
 A reasonable reading: as models improve, they need less scaffolding to stay on track, and the harness's job shifts from steering the model to giving it good tools, managing its context and keeping it safe.
+
+![Diagram: a loop inside a large box labelled harness. The context, with the task, the list of tools and the conversation so far, goes into the model. The model writes a tool call as text, which passes a permission check and reaches one of five tools: read file, search, edit file, shell and sub-agent. File contents, errors and test results go back into the context](../../visuals/diagrams/theory/05-capabilities/agent-harness.svg)
+
+Diagram: what the model decides (yellow) and what the harness decides (blue). The model's only output is text. The harness chooses what the model reads, whether a call may run and what comes back from it. The step limit, and the final reply that ends the loop, are left out. Source: [code_generation_and_coding_agents_diagrams.py](../../visuals/src/theory/05-capabilities/code_generation_and_coding_agents_diagrams.py).
 
 **Cost is a harness property too.** A 2026 systems study found that re-reading existing context is the largest cost in agent runs even with caching, up to 73% of the total, and that agents later use only 27% of the tool output they collect ([Park et al., 2026](https://arxiv.org/html/2611.12122v1)). See [context engineering and memory](context-engineering-and-memory.md).
 

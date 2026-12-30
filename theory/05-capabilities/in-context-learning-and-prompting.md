@@ -53,6 +53,10 @@ The word "learning" is used loosely here. Compare the two ways a model can acqui
 
 So the "knowledge" gained from a prompt lives in the intermediate vectors that [self-attention](../02-architecture/self-attention.md) computes from the context. Remove the examples from the prompt and it is gone.
 
+![Diagram: the same model before, during and after it sees some examples. Fine-tuning adjusts the weights over and over, and the changed weights remain afterwards. In-context learning leaves the weights alone and produces activations during one pass, which are gone afterwards](../../visuals/diagrams/theory/05-capabilities/where-learning-lives.svg)
+
+Diagram: follow the yellow, which marks where the task is held. Fine-tuning leaves it in the weights (cells), and it is still there afterwards. A prompt leaves it only in the activations (dots) of one request, over weights that never change. Fine-tuning produces activations too (grey), but discards them after each step. The cells and dots are illustrative. Source: [in_context_learning_and_prompting_diagrams.py](../../visuals/src/theory/05-capabilities/in_context_learning_and_prompting_diagrams.py).
+
 This is why the GPT-3 paper describes two loops. The outer loop is pretraining, which slowly shapes the weights. The inner loop is in-context learning, which happens "within the forward-pass upon each sequence".
 
 ## Why it works
@@ -174,6 +178,10 @@ shots   mean squared error over 2,000 fresh tasks
   256     0.265
  1024     0.070
 ```
+
+![Diagram: mean squared error against the number of examples in the prompt, both on log scales. The error falls in a nearly straight line from 17.330 with 4 examples to 0.070 with 1,024. A dashed line marks 8.075, the error with no examples, and only the result with 4 examples lies above it](../../visuals/diagrams/theory/05-capabilities/error-against-examples.svg)
+
+Diagram: the table above as a line. Every point uses the same weights, yet the error falls to about a quarter each time the examples increase fourfold (my arithmetic). Four examples (yellow) do worse than none, which is the dashed line. Zero has no place on a log scale, so that result is not a point. Source: [in_context_learning_and_prompting_diagrams.py](../../visuals/src/theory/05-capabilities/in_context_learning_and_prompting_diagrams.py).
 
 Walking through it:
 

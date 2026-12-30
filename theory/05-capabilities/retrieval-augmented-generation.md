@@ -108,6 +108,10 @@ The document's score is the sum over query words. Three ideas are packed in, all
 2. **Repeats saturate.** The fraction approaches 1 however large $tf$ gets, so the tenth mention adds far less than the first.
 3. **Length is normalised.** A long document contains more words by chance, so its counts are scaled down.
 
+![Diagram: two plots of the fraction in the BM25 formula against how often a word appears. On the left the curves for k1 of 1.2 and 2 rise steeply and then level off below 1, while plain counting climbs in a straight line. On the right the curve for a document three times the average length runs below the one for average length](../../visuals/diagrams/theory/05-capabilities/bm25-saturation.svg)
+
+Diagram: the fraction in the formula, calculated for b = 0.75. On the left, the first mention of a word adds 0.45 and the tenth adds 0.01 (yellow, for k₁ = 1.2). A larger k₁ only slows the levelling off. On the right, k₁ is 1.2 for both lines, and the same count is worth less in a longer document. Source: [retrieval_augmented_generation_diagrams.py](../../visuals/src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py).
+
 ### Dense retrieval
 
 **Dense retrieval** embeds the query and every chunk as vectors and returns the chunks whose vectors are closest to the query's. How those models are built is covered in [Embedding model training](../03-training/embedding-model-training.md).
@@ -127,6 +131,10 @@ Its strength is matching by meaning: "forgot my password" can find "recover logi
 $$\text{RRF}(d) = \sum_{\text{each ranked list}} \frac{1}{k + \text{rank of } d \text{ in that list}}$$
 
 with $k = 60$, a value the authors fixed in a pilot study and never tuned. A document near the top of either list scores well; a document near the top of both scores best.
+
+![Diagram: two queries, each with a BM25 list on the left, a dense list on the right and the merged list between them. Every line into the merged list carries 1 divided by 60 plus the rank. For the error code, both methods find the right document and it comes first. For the forgotten password, BM25 misses it, the dense list has it first, and it comes second in the merged list](../../visuals/diagrams/theory/05-capabilities/rank-fusion.svg)
+
+Diagram: the two queries that the code below runs. The right document (yellow) comes second for the password query although BM25 never found it. For the error code the two documents score exactly the same, because each is first in one list and second in the other. The code then keeps the BM25 order. Document names are shortened, and the scores are my sums. Source: [retrieval_augmented_generation_diagrams.py](../../visuals/src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py).
 
 ### In code: BM25, a dense stand-in and RRF
 
@@ -237,6 +245,10 @@ Comparing the query with every stored vector is exact but slow once there are mi
 | HNSW | A layered graph linking each vector to its neighbours; walk the graph towards the query | Fast, accurate search when memory is plentiful | Extra memory for the links |
 | PQ (product quantisation) | Compress each vector into a short code | Collections too large for memory | Distances become approximate |
 
+![Diagram: the same 46 dots searched in two ways. On the left the map is cut into clusters, and only the two nearest the query are opened, so three of its four nearest dots are found and one in the next cluster is missed. On the right the dots form three layers of linked graphs, and a walk moves from a far dot at the top down to the dots around the query](../../visuals/diagrams/theory/05-capabilities/ivf-and-hnsw.svg)
+
+Diagram: yellow marks the dots that the query is compared with, and the walk that finds them. The rings mark its four true nearest neighbours. IVF misses one because its cluster stays shut. HNSW can miss some too, though not here. The dots are made up, and far too few to show how much work is saved. IVF also compares the query with each cluster's centre, which is not drawn. Source: [retrieval_augmented_generation_diagrams.py](../../visuals/src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py).
+
 Details worth knowing:
 
 - **IVF.** The number of clusters searched is called `nprobe`. The [Faiss guidelines](https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index) suggest between $4\sqrt{N}$ and $16\sqrt{N}$ clusters for up to a million vectors.
@@ -325,6 +337,10 @@ Evidence:
 
 **Late interaction** sits between the two. [ColBERT (Khattab and Zaharia, 2020)](https://arxiv.org/pdf/2004.12832) keeps one vector per token instead of one per passage, and scores by matching each query token to its best document token. Documents can still be encoded in advance, but the index is much larger: 20 GB against 3 GB for a single-vector model in BEIR's table.
 
+![Diagram: three designs side by side. In a bi-encoder, the query and the passage pass through encoders separately, and only their two finished vectors are compared. In late interaction they are also encoded separately, but every query token is matched with one passage token. In a cross-encoder, both texts go through one encoder together. Search gets slower and judgement sharper from left to right](../../visuals/diagrams/theory/05-capabilities/encoders-compared.svg)
+
+Diagram: yellow marks where the query and the passage first meet. The bi-encoder and late interaction encode passages in advance (dashed), so a search only compares vectors. In late interaction each query token is matched with its best passage token, and the matches add up to the score. A cross-encoder must read every pair afresh. Links within each text are left out. Source: [retrieval_augmented_generation_diagrams.py](../../visuals/src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py).
+
 ## Improving the query
 
 Users' questions are often poor search queries: short, vague or dependent on earlier turns.
@@ -399,6 +415,10 @@ Measure the two halves separately. A good answer from bad retrieval is luck; a b
 7. **Incomplete**: part of the available answer was left out.
 
 Points 1 to 3 are retrieval problems. Points 4 to 7 are generation problems.
+
+![Diagram: a pipeline from question through retrieval, prompt assembly and generation to the answer, with the seven failures pinned to its stages. Missing content belongs to the documents, missed the top ranked to retrieval and not in context to assembly. Not extracted and wrong format belong to generation, and incorrect specificity and incomplete to the answer. A dashed line separates the first three from the rest](../../visuals/diagrams/theory/05-capabilities/seven-failure-points.svg)
+
+Diagram: the seven failures, each at the stage where it happens. To tell the two kinds apart, look at the prompt that the model received (yellow). If the right text is not there, the fault lies to the left. If it is, the fault lies to the right. The stage given to each failure is my reading of its description in the paper. Source: [retrieval_augmented_generation_diagrams.py](../../visuals/src/theory/05-capabilities/retrieval_augmented_generation_diagrams.py).
 
 ## What one vector cannot do
 

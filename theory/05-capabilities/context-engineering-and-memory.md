@@ -34,6 +34,10 @@ The guiding idea from Anthropic's guide is an **attention budget**: the model ha
 
 A widely used way to organise the techniques, from the [LangChain team](https://blog.langchain.com/context-engineering-for-agents/), is by four verbs: **write** information outside the window, **select** what to bring in, **compress** what is there, and **isolate** work in separate windows.
 
+![Diagram: a context window in the middle, holding a stack of text blocks, with four arrows. Write goes from the window out to notes and files. Select goes from search and memory into the window. Compress goes from a long block of old turns to a short summary. Isolate goes from a second window back to the first, carrying only a summary](../../visuals/diagrams/theory/05-capabilities/four-context-moves.svg)
+
+Diagram: the four moves (yellow) and what each does to the window. Writing copies something out so that it can be dropped later. Compressing puts a short block in place of a long one, so in practice the two are never there together. With isolation, a second window does the reading and sends back only its summary. Block heights are not to scale. Source: [context_engineering_and_memory_diagrams.py](../../visuals/src/theory/05-capabilities/context_engineering_and_memory_diagrams.py).
+
 ### 1. Write: keep information outside the window
 
 - **Scratchpads and notes.** The agent writes progress, decisions and open questions to a file and re-reads it when needed. Anthropic calls this structured note-taking.
