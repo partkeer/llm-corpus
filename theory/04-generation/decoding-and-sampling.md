@@ -32,6 +32,7 @@ The loop itself is animated in [Autoregressive generation loop](autoregressive-g
 - Keep several candidate sequences (beams) alive at once.
 - At each step, extend every beam and keep the ones with the highest overall probability.
 - It can find a sequence that greedy misses, because a slightly less likely first token may lead to a much more likely continuation.
+- For example, take the start "The" ([Hugging Face: How to generate text](https://huggingface.co/blog/how-to-generate)). Greedy picks "nice" (0.5) and then "woman" (0.4), an overall probability of $0.5 \times 0.4 = 0.20$. Two beams also keep "dog" (0.4), which leads to "has" (0.9). That sequence scores $0.4 \times 0.9 = 0.36$, so it wins.
 - It suits tasks where the output is tightly tied to the input, such as speech recognition or image captioning ([Hugging Face generation guide](https://huggingface.co/docs/transformers/generation_strategies)).
 
 ### Why maximising probability fails for open-ended text
@@ -162,3 +163,4 @@ def sample_next(logits, temperature=1.0, top_k=None, top_p=None, min_p=None, rng
 - [Hierarchical Neural Story Generation](https://arxiv.org/pdf/1805.04833) (Fan, Lewis, Dauphin, 2018)
 - [Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs](https://arxiv.org/pdf/2407.01082) (Nguyen et al., 2025)
 - [Generation strategies, Hugging Face Transformers documentation](https://huggingface.co/docs/transformers/generation_strategies)
+- [How to generate text: using different decoding methods for language generation with Transformers](https://huggingface.co/blog/how-to-generate) (von Platen, 2020)

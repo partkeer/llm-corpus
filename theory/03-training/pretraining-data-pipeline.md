@@ -101,7 +101,9 @@ The text is then [tokenised](../01-foundations/tokenisation.md), shuffled and cu
 | Pipeline | What survives | Source |
 |---|---|---|
 | GPT-3's Common Crawl filtering | 45 TB of compressed text reduced to 570 GB | [Brown et al. (2020)](https://arxiv.org/pdf/2005.14165) |
-| RefinedWeb | Nearly 90% of documents removed: about 50% not English, then 24% of the rest for low quality, then 12% as duplicates | [Penedo et al. (2023)](https://arxiv.org/pdf/2306.01116) |
+| RefinedWeb | Nearly 90% of documents removed: about 50% for not being English, 24% for low quality and 12% as duplicates | [Penedo et al. (2023)](https://arxiv.org/pdf/2306.01116) |
+
+The RefinedWeb figures are shares of the original total, although the paper's caption says "24% of remaining". The chart in [Figure 2](https://arxiv.org/pdf/2306.01116) shows 47.5% left after the language filter, 23.3% after quality filtering and 11.7% after removing duplicates. So each of the last two steps roughly halves what is left.
 
 ## Near-duplicate detection in detail
 
